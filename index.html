@@ -2,923 +2,953 @@
 <html lang="fr">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="description" content="NEXTORA Ebooks — Guides éducatifs sur les peptides, la santé, le bien-être et le mindset. Téléchargement instantané après achat.">
-<meta property="og:title" content="NEXTORA Ebooks — Born to evolve">
-<meta property="og:description" content="Guides éducatifs premium sur les peptides, la nutrition et le développement personnel.">
-<meta property="og:type" content="website">
-<meta property="og:url" content="https://ebooks.nextora.fr">
-<meta property="og:image" content="https://ebooks.nextora.fr/og-image.jpg">
-<title>NEXTORA Ebooks — Born to evolve</title>
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700;800&family=Montserrat:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<meta name="theme-color" content="#0A0A1E">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="description" content="NEXTORA PepsGuide — Votre guide interactif de protocoles peptidiques. Fiches, dosages, calculateur, suivi et stacks.">
+<link rel="manifest" href="manifest.json">
+<title>NEXTORA PepsGuide</title>
 <style>
 *{margin:0;padding:0;box-sizing:border-box}
 :root{
---bg:#060612;--bg2:#0E0E24;--bg3:#161638;--bg4:#1E1E4A;
---gold:#D4A843;--gold2:#E8C46A;--gold3:#C49835;--gold-glow:rgba(212,168,67,0.08);
---txt:#F5F5F5;--txt2:#B0B0C8;--txt3:#707090;
---green:#34D399;--blue:#60A5FA;--purple:#A78BFA;--pink:#EC4899;
---turquoise:#2DD4BF;--teal-bg:#0B1D3A;
---radius:16px;--radius-sm:10px;
---max-w:1200px;
+--bg:#0A0A1E;--bg2:#12122B;--bg3:#1A1A3A;--bg4:#222250;
+--gold:#D4A843;--gold2:#E8C46A;--gold3:#C49835;
+--txt:#F0F0F0;--txt2:#A0A0C0;--txt3:#707090;
+--green:#34D399;--red:#F87171;--blue:#60A5FA;--purple:#A78BFA;
+--radius:12px;--radius-sm:8px;
 }
-body{font-family:'Montserrat',system-ui,sans-serif;background:var(--bg);color:var(--txt);min-height:100vh;overflow-x:hidden;-webkit-font-smoothing:antialiased}
-a{color:var(--gold);text-decoration:none;transition:color .3s}
-a:hover{color:var(--gold2)}
-img{max-width:100%;display:block}
+body{font-family:'Segoe UI',system-ui,-apple-system,sans-serif;background:var(--bg);color:var(--txt);min-height:100vh;overflow-x:hidden}
+a{color:var(--gold);text-decoration:none}
 
 /* HEADER */
-.header{position:fixed;top:0;left:0;right:0;z-index:100;background:rgba(6,6,18,0.92);backdrop-filter:blur(16px);border-bottom:1px solid rgba(212,168,67,0.1);padding:0 24px;height:64px;display:flex;align-items:center;justify-content:space-between}
-.header-left{display:flex;align-items:center;gap:12px}
-.header-logo{font-family:'Playfair Display',serif;font-size:22px;font-weight:800;letter-spacing:2px;background:linear-gradient(135deg,var(--gold),var(--gold2));-webkit-background-clip:text;-webkit-text-fill-color:transparent}
-.header-sub{font-size:11px;color:var(--txt3);letter-spacing:3px;text-transform:uppercase}
-.header-nav{display:flex;gap:24px;align-items:center}
-.header-nav a{font-size:13px;font-weight:500;color:var(--txt2);letter-spacing:0.5px}
-.header-nav a:hover{color:var(--gold)}
-.header-nav a.active{color:var(--gold)}
-.header-cta{padding:8px 20px;background:linear-gradient(135deg,var(--gold),var(--gold3));color:var(--bg);border-radius:20px;font-size:13px;font-weight:700;letter-spacing:0.5px}
-.header-cta:hover{opacity:0.9;color:var(--bg)}
-.menu-toggle{display:none;background:none;border:none;color:var(--gold);cursor:pointer;padding:8px}
+.header{position:fixed;top:0;left:0;right:0;z-index:100;background:rgba(10,10,30,0.95);backdrop-filter:blur(12px);border-bottom:1px solid rgba(212,168,67,0.15);padding:12px 20px;display:flex;align-items:center;justify-content:space-between}
+.header-logo{display:flex;align-items:center;gap:8px}
+.header-logo svg{width:28px;height:28px}
+.header-logo span{font-weight:700;font-size:18px;letter-spacing:1px;background:linear-gradient(135deg,var(--gold),var(--gold2));-webkit-background-clip:text;-webkit-text-fill-color:transparent}
+.header-search{flex:1;max-width:300px;margin:0 16px}
+.header-search input{width:100%;background:var(--bg3);border:1px solid rgba(212,168,67,0.2);border-radius:20px;padding:8px 16px;color:var(--txt);font-size:14px;outline:none;transition:border-color .3s}
+.header-search input:focus{border-color:var(--gold)}
+.header-search input::placeholder{color:var(--txt3)}
+.header-lang{background:var(--bg3);border:1px solid rgba(212,168,67,0.2);border-radius:var(--radius-sm);padding:6px 10px;color:var(--txt);font-size:13px;cursor:pointer;outline:none}
+
+/* NAV BOTTOM */
+.nav{position:fixed;bottom:0;left:0;right:0;z-index:100;background:rgba(10,10,30,0.98);backdrop-filter:blur(12px);border-top:1px solid rgba(212,168,67,0.15);display:flex;justify-content:space-around;padding:8px 0 max(8px,env(safe-area-inset-bottom))}
+.nav-item{display:flex;flex-direction:column;align-items:center;gap:2px;padding:4px 12px;cursor:pointer;color:var(--txt3);transition:color .3s;font-size:10px;-webkit-tap-highlight-color:transparent}
+.nav-item.active{color:var(--gold)}
+.nav-item svg{width:22px;height:22px}
+
+/* MAIN */
+.main{padding:68px 16px 80px}
+.page{display:none}
+.page.active{display:block}
 
 /* HERO */
-.hero{padding:120px 24px 80px;text-align:center;position:relative;overflow:hidden}
-.hero::before{content:'';position:absolute;top:0;left:50%;transform:translateX(-50%);width:600px;height:600px;background:radial-gradient(circle,rgba(212,168,67,0.06) 0%,transparent 70%);pointer-events:none}
-.hero-badge{display:inline-block;padding:6px 16px;border:1px solid rgba(212,168,67,0.3);border-radius:20px;font-size:11px;font-weight:600;color:var(--gold);letter-spacing:2px;text-transform:uppercase;margin-bottom:24px}
-.hero h1{font-family:'Playfair Display',serif;font-size:clamp(36px,5vw,56px);font-weight:800;line-height:1.15;margin-bottom:20px}
-.hero h1 .gold{background:linear-gradient(135deg,var(--gold),var(--gold2));-webkit-background-clip:text;-webkit-text-fill-color:transparent}
-.hero p{font-size:17px;color:var(--txt2);max-width:600px;margin:0 auto 32px;line-height:1.7}
-.hero-actions{display:flex;gap:16px;justify-content:center;flex-wrap:wrap}
-.btn-primary{padding:14px 32px;background:linear-gradient(135deg,var(--gold),var(--gold3));color:var(--bg);border-radius:var(--radius-sm);font-size:15px;font-weight:700;border:none;cursor:pointer;transition:all .3s;letter-spacing:0.5px}
-.btn-primary:hover{opacity:0.9;transform:translateY(-1px);color:var(--bg)}
-.btn-secondary{padding:14px 32px;border:1px solid rgba(212,168,67,0.3);color:var(--gold);border-radius:var(--radius-sm);font-size:15px;font-weight:600;cursor:pointer;transition:all .3s;background:transparent}
-.btn-secondary:hover{border-color:var(--gold);background:rgba(212,168,67,0.05)}
-.hero-stats{display:flex;gap:48px;justify-content:center;margin-top:48px;flex-wrap:wrap}
-.hero-stat{text-align:center}
-.hero-stat .num{font-family:'Playfair Display',serif;font-size:32px;font-weight:800;color:var(--gold)}
-.hero-stat .label{font-size:12px;color:var(--txt3);margin-top:4px;text-transform:uppercase;letter-spacing:1px}
+.hero{text-align:center;padding:24px 0 32px}
+.hero h1{font-size:28px;font-weight:800;background:linear-gradient(135deg,var(--gold),var(--gold2),#fff);-webkit-background-clip:text;-webkit-text-fill-color:transparent;margin-bottom:8px}
+.hero p{color:var(--txt2);font-size:14px;line-height:1.5}
 
-/* SECTION */
-.section{padding:80px 24px;max-width:var(--max-w);margin:0 auto}
-.section-label{font-size:11px;font-weight:600;color:var(--gold);letter-spacing:3px;text-transform:uppercase;margin-bottom:12px}
-.section-title{font-family:'Playfair Display',serif;font-size:clamp(28px,3.5vw,40px);font-weight:700;margin-bottom:16px}
-.section-desc{font-size:15px;color:var(--txt2);max-width:560px;line-height:1.7;margin-bottom:40px}
+/* CATEGORIES */
+.cat-scroll{display:flex;gap:8px;overflow-x:auto;padding:8px 0 16px;-webkit-overflow-scrolling:touch;scrollbar-width:none}
+.cat-scroll::-webkit-scrollbar{display:none}
+.cat-pill{flex-shrink:0;padding:8px 16px;border-radius:20px;font-size:13px;font-weight:500;cursor:pointer;transition:all .3s;border:1px solid rgba(212,168,67,0.2);background:var(--bg2);color:var(--txt2);-webkit-tap-highlight-color:transparent}
+.cat-pill.active{background:linear-gradient(135deg,var(--gold),var(--gold3));color:var(--bg);border-color:var(--gold)}
+.cat-pill:hover{border-color:var(--gold)}
 
-/* COLLECTION TABS */
-.coll-tabs{display:flex;gap:8px;margin-bottom:32px;overflow-x:auto;scrollbar-width:none;-webkit-overflow-scrolling:touch}
-.coll-tabs::-webkit-scrollbar{display:none}
-.coll-tab{flex-shrink:0;padding:10px 20px;border-radius:24px;font-size:13px;font-weight:600;cursor:pointer;border:1px solid rgba(212,168,67,0.15);background:var(--bg2);color:var(--txt3);transition:all .3s}
-.coll-tab.active{background:linear-gradient(135deg,var(--gold),var(--gold3));color:var(--bg);border-color:var(--gold)}
-.coll-tab:hover{border-color:var(--gold)}
+/* CARDS */
+.cards{display:grid;grid-template-columns:1fr;gap:12px}
+@media(min-width:600px){.cards{grid-template-columns:1fr 1fr}}
+@media(min-width:900px){.cards{grid-template-columns:1fr 1fr 1fr}}
 
-/* PRODUCT GRID */
-.products{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:20px}
-.product{background:var(--bg2);border:1px solid rgba(212,168,67,0.08);border-radius:var(--radius);overflow:hidden;transition:all .3s;cursor:pointer;position:relative}
-.product:hover{border-color:rgba(212,168,67,0.3);transform:translateY(-4px);box-shadow:0 16px 48px rgba(212,168,67,0.08)}
-.product-cover{width:100%;aspect-ratio:3/4;background:var(--bg3);display:flex;align-items:center;justify-content:center;position:relative;overflow:hidden}
-.product-cover canvas{width:100%;height:100%}
-.product-badge{position:absolute;top:12px;left:12px;padding:4px 10px;border-radius:12px;font-size:10px;font-weight:700;text-transform:uppercase;letter-spacing:0.5px}
-.product-badge.peptide{background:rgba(212,168,67,0.2);color:var(--gold)}
-.product-badge.bienetre{background:rgba(45,212,191,0.2);color:var(--turquoise)}
-.product-badge.guide{background:rgba(167,139,250,0.2);color:var(--purple)}
-.product-badge.best{position:absolute;top:12px;right:12px;left:auto;background:rgba(52,211,153,0.2);color:var(--green)}
-.product-info{padding:16px}
-.product-info h3{font-size:15px;font-weight:700;margin-bottom:4px;line-height:1.3}
-.product-info .sub{font-size:12px;color:var(--txt3);margin-bottom:12px;line-height:1.4}
-.product-bottom{display:flex;align-items:center;justify-content:space-between}
-.product-price{font-family:'Playfair Display',serif;font-size:20px;font-weight:800;color:var(--gold)}
-.product-btn{padding:8px 16px;background:linear-gradient(135deg,var(--gold),var(--gold3));color:var(--bg);border-radius:8px;font-size:12px;font-weight:700;border:none;cursor:pointer;transition:opacity .3s}
-.product-btn:hover{opacity:0.9}
+.card{background:var(--bg2);border:1px solid rgba(212,168,67,0.1);border-radius:var(--radius);padding:16px;cursor:pointer;transition:all .3s;position:relative;overflow:hidden}
+.card:hover{border-color:var(--gold);transform:translateY(-2px);box-shadow:0 8px 24px rgba(212,168,67,0.1)}
+.card-cat{display:inline-block;padding:4px 10px;border-radius:12px;font-size:11px;font-weight:600;margin-bottom:10px}
+.card-cat.reparation{background:rgba(52,211,153,0.15);color:var(--green)}
+.card-cat.perte{background:rgba(248,113,113,0.15);color:var(--red)}
+.card-cat.antiage{background:rgba(167,139,250,0.15);color:var(--purple)}
+.card-cat.cognition{background:rgba(96,165,250,0.15);color:var(--blue)}
+.card-cat.gh{background:rgba(251,191,36,0.15);color:#FBBF24}
+.card-cat.beaute{background:rgba(236,72,153,0.15);color:#EC4899}
+.card-cat.immunite{background:rgba(45,212,191,0.15);color:#2DD4BF}
+.card-cat.sexual{background:rgba(244,114,182,0.15);color:#F472B6}
+.card-cat.sommeil{background:rgba(129,140,248,0.15);color:#818CF8}
+.card-cat.stack{background:rgba(212,168,67,0.2);color:var(--gold)}
+.card h3{font-size:16px;font-weight:700;margin-bottom:4px}
+.card-sub{font-size:12px;color:var(--txt3);margin-bottom:10px}
+.card-meta{display:flex;gap:16px;font-size:12px;color:var(--txt2)}
+.card-meta span{display:flex;align-items:center;gap:4px}
+.card-route{position:absolute;top:12px;right:12px;padding:3px 8px;border-radius:6px;font-size:10px;font-weight:700}
+.card-route.inj{background:rgba(96,165,250,0.15);color:var(--blue)}
+.card-route.oral{background:rgba(52,211,153,0.15);color:var(--green)}
+.card-route.topique{background:rgba(236,72,153,0.15);color:#EC4899}
+.card-route.nasal{background:rgba(167,139,250,0.15);color:var(--purple)}
 
-/* FEATURES */
-.features{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:20px;margin-top:40px}
-.feature{background:var(--bg2);border:1px solid rgba(212,168,67,0.06);border-radius:var(--radius);padding:28px;text-align:center;transition:all .3s}
-.feature:hover{border-color:rgba(212,168,67,0.2)}
-.feature-icon{font-size:32px;margin-bottom:12px}
-.feature h3{font-size:16px;font-weight:700;margin-bottom:8px}
-.feature p{font-size:13px;color:var(--txt2);line-height:1.6}
+/* DETAIL PAGE */
+.detail-back{display:flex;align-items:center;gap:8px;color:var(--gold);cursor:pointer;margin-bottom:16px;font-size:14px}
+.detail-header{text-align:center;padding:16px 0 24px}
+.detail-header h2{font-size:24px;font-weight:800;margin-bottom:4px}
+.detail-header .detail-fullname{font-size:13px;color:var(--txt3);margin-bottom:12px}
+.detail-badges{display:flex;flex-wrap:wrap;justify-content:center;gap:8px;margin-bottom:16px}
+.detail-badge{padding:4px 12px;border-radius:12px;font-size:12px;font-weight:600}
+.detail-section{background:var(--bg2);border-radius:var(--radius);padding:16px;margin-bottom:12px;border:1px solid rgba(212,168,67,0.08)}
+.detail-section h3{font-size:15px;font-weight:700;margin-bottom:12px;color:var(--gold);display:flex;align-items:center;gap:8px}
+.detail-section p,.detail-section li{font-size:14px;line-height:1.6;color:var(--txt2)}
+.detail-section ul{list-style:none;padding:0}
+.detail-section li{padding:6px 0;padding-left:20px;position:relative}
+.detail-section li::before{content:"▸";position:absolute;left:0;color:var(--gold)}
+.detail-table{width:100%;border-collapse:collapse;font-size:13px}
+.detail-table th{text-align:left;padding:8px;color:var(--gold);font-weight:600;border-bottom:1px solid var(--bg4);font-size:12px}
+.detail-table td{padding:8px;color:var(--txt2);border-bottom:1px solid rgba(255,255,255,0.03)}
 
-/* APP CTA */
-.app-cta{background:linear-gradient(135deg,var(--bg3),var(--bg2));border:1px solid rgba(212,168,67,0.15);border-radius:var(--radius);padding:48px;display:flex;align-items:center;gap:40px;margin-top:40px}
-.app-cta-text{flex:1}
-.app-cta-text h3{font-family:'Playfair Display',serif;font-size:28px;font-weight:700;margin-bottom:12px}
-.app-cta-text p{font-size:14px;color:var(--txt2);line-height:1.7;margin-bottom:20px}
-.app-cta-preview{flex:0 0 280px;height:400px;background:var(--bg);border-radius:var(--radius-sm);border:1px solid rgba(212,168,67,0.1);overflow:hidden;display:flex;align-items:center;justify-content:center;color:var(--txt3);font-size:13px}
+/* CALCULATOR */
+.calc-box{background:var(--bg2);border-radius:var(--radius);padding:20px;border:1px solid rgba(212,168,67,0.1)}
+.calc-box h3{font-size:16px;color:var(--gold);margin-bottom:16px}
+.calc-row{display:flex;flex-direction:column;gap:6px;margin-bottom:14px}
+.calc-row label{font-size:13px;color:var(--txt2);font-weight:500}
+.calc-row input,.calc-row select{background:var(--bg3);border:1px solid rgba(212,168,67,0.2);border-radius:var(--radius-sm);padding:10px 14px;color:var(--txt);font-size:15px;outline:none;transition:border-color .3s}
+.calc-row input:focus,.calc-row select:focus{border-color:var(--gold)}
+.calc-btn{width:100%;padding:12px;border:none;border-radius:var(--radius-sm);background:linear-gradient(135deg,var(--gold),var(--gold3));color:var(--bg);font-size:15px;font-weight:700;cursor:pointer;margin-top:8px;transition:opacity .3s}
+.calc-btn:hover{opacity:.9}
+.calc-result{margin-top:16px;padding:16px;background:var(--bg3);border-radius:var(--radius-sm);border:1px solid rgba(212,168,67,0.15);text-align:center}
+.calc-result .big{font-size:28px;font-weight:800;color:var(--gold);margin-bottom:4px}
+.calc-result .sub{font-size:13px;color:var(--txt2)}
 
-/* NEWSLETTER */
-.newsletter{background:var(--bg2);border:1px solid rgba(212,168,67,0.1);border-radius:var(--radius);padding:48px;text-align:center;margin-top:60px}
-.newsletter h3{font-family:'Playfair Display',serif;font-size:24px;font-weight:700;margin-bottom:8px}
-.newsletter p{font-size:14px;color:var(--txt2);margin-bottom:24px}
-.newsletter-form{display:flex;gap:12px;max-width:400px;margin:0 auto}
-.newsletter-form input{flex:1;padding:12px 16px;background:var(--bg3);border:1px solid rgba(212,168,67,0.2);border-radius:var(--radius-sm);color:var(--txt);font-size:14px;outline:none}
-.newsletter-form input:focus{border-color:var(--gold)}
-.newsletter-form button{padding:12px 24px;background:linear-gradient(135deg,var(--gold),var(--gold3));color:var(--bg);border:none;border-radius:var(--radius-sm);font-weight:700;font-size:14px;cursor:pointer}
+/* CALC TABS */
+.calc-tabs{display:flex;gap:6px;margin-bottom:16px;overflow-x:auto;scrollbar-width:none;-webkit-overflow-scrolling:touch}
+.calc-tabs::-webkit-scrollbar{display:none}
+.calc-tab{flex-shrink:0;padding:10px 16px;border-radius:var(--radius-sm);font-size:13px;font-weight:600;cursor:pointer;border:1px solid rgba(212,168,67,0.2);background:var(--bg2);color:var(--txt2);transition:all .3s}
+.calc-tab.active{background:linear-gradient(135deg,var(--gold),var(--gold3));color:var(--bg);border-color:var(--gold)}
+.calc-panel{display:none}
+.calc-panel.active{display:block}
 
-/* FOOTER */
-.footer{border-top:1px solid rgba(212,168,67,0.08);padding:48px 24px 24px;margin-top:80px}
-.footer-content{max-width:var(--max-w);margin:0 auto;display:grid;grid-template-columns:2fr 1fr 1fr 1fr;gap:40px}
-.footer-brand .footer-logo{font-family:'Playfair Display',serif;font-size:20px;font-weight:800;color:var(--gold);margin-bottom:8px}
-.footer-brand p{font-size:13px;color:var(--txt3);line-height:1.6;margin-bottom:16px}
-.footer-social{display:flex;gap:12px}
-.footer-social a{width:36px;height:36px;border-radius:50%;border:1px solid rgba(212,168,67,0.2);display:flex;align-items:center;justify-content:center;color:var(--txt3);font-size:14px;transition:all .3s}
-.footer-social a:hover{border-color:var(--gold);color:var(--gold)}
-.footer-col h4{font-size:12px;font-weight:700;color:var(--gold);text-transform:uppercase;letter-spacing:1.5px;margin-bottom:16px}
-.footer-col a{display:block;font-size:13px;color:var(--txt3);margin-bottom:10px;transition:color .3s}
-.footer-col a:hover{color:var(--gold)}
-.footer-bottom{max-width:var(--max-w);margin:32px auto 0;padding-top:24px;border-top:1px solid rgba(255,255,255,0.04);display:flex;justify-content:space-between;font-size:12px;color:var(--txt3)}
+/* CALC RESULTS GRID */
+.result-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.result-item{background:var(--bg);border-radius:var(--radius-sm);padding:12px;text-align:center}
+.result-label{font-size:11px;color:var(--txt3);text-transform:uppercase;letter-spacing:0.5px;margin-bottom:4px}
+.result-value{font-size:20px;font-weight:800;color:var(--gold)}
 
-/* MODAL */
-.modal-overlay{display:none;position:fixed;top:0;left:0;right:0;bottom:0;background:rgba(0,0,0,0.8);backdrop-filter:blur(8px);z-index:200;align-items:center;justify-content:center;padding:20px}
-.modal-overlay.active{display:flex}
-.modal{background:var(--bg2);border:1px solid rgba(212,168,67,0.15);border-radius:var(--radius);max-width:800px;width:100%;max-height:90vh;overflow-y:auto;position:relative}
-.modal-close{position:absolute;top:16px;right:16px;width:36px;height:36px;border-radius:50%;border:1px solid rgba(212,168,67,0.2);background:var(--bg3);color:var(--txt);display:flex;align-items:center;justify-content:center;cursor:pointer;font-size:18px;z-index:10}
-.modal-cover{width:100%;aspect-ratio:16/9;background:var(--bg3);display:flex;align-items:center;justify-content:center;border-radius:var(--radius) var(--radius) 0 0;overflow:hidden}
-.modal-body{padding:32px}
-.modal-body h2{font-family:'Playfair Display',serif;font-size:28px;font-weight:800;margin-bottom:8px}
-.modal-body .modal-sub{font-size:14px;color:var(--txt3);margin-bottom:20px}
-.modal-body .modal-desc{font-size:14px;color:var(--txt2);line-height:1.7;margin-bottom:24px}
-.modal-tabs{display:flex;gap:0;margin-bottom:24px;border-bottom:1px solid rgba(212,168,67,0.15)}
-.modal-tab{padding:12px 24px;font-size:13px;font-weight:600;color:var(--txt3);cursor:pointer;border-bottom:2px solid transparent;transition:all .3s}
-.modal-tab.active{color:var(--gold);border-bottom-color:var(--gold)}
-.modal-tab:hover{color:var(--gold2)}
-.modal-tab-content{display:none}
-.modal-tab-content.active{display:block}
-.preview-pages{display:flex;flex-direction:column;gap:20px}
-.preview-page{background:var(--bg3);border-radius:var(--radius-sm);padding:24px;border-left:3px solid var(--gold);position:relative}
-.preview-page-num{position:absolute;top:12px;right:16px;font-size:10px;color:var(--txt3);font-weight:600;letter-spacing:1px;text-transform:uppercase}
-.preview-page h4{font-family:'Playfair Display',serif;font-size:18px;font-weight:700;color:var(--gold);margin-bottom:12px}
-.preview-page p{font-size:13px;color:var(--txt2);line-height:1.8;margin-bottom:8px}
-.preview-page.bienetre{border-left-color:var(--turquoise)}
-.preview-page.bienetre h4{color:var(--turquoise)}
-.preview-blur{position:relative;overflow:hidden;max-height:120px}
-.preview-blur::after{content:'';position:absolute;bottom:0;left:0;right:0;height:80px;background:linear-gradient(transparent,var(--bg3))}
-.preview-cta{text-align:center;padding:20px;background:var(--bg3);border-radius:var(--radius-sm);margin-top:16px}
-.preview-cta p{font-size:14px;color:var(--txt2);margin-bottom:12px}
-.preview-cta .btn-primary{font-size:14px;padding:12px 28px}
-.modal-body .modal-chapters{background:var(--bg3);border-radius:var(--radius-sm);padding:20px;margin-bottom:24px}
-.modal-body .modal-chapters h4{font-size:13px;font-weight:700;color:var(--gold);margin-bottom:12px;text-transform:uppercase;letter-spacing:1px}
-.modal-body .modal-chapters li{font-size:13px;color:var(--txt2);padding:6px 0;padding-left:16px;position:relative;list-style:none}
-.modal-body .modal-chapters li::before{content:"▸";position:absolute;left:0;color:var(--gold)}
-.modal-cta{display:flex;align-items:center;justify-content:space-between;padding:20px 32px;border-top:1px solid rgba(212,168,67,0.1);background:var(--bg3);border-radius:0 0 var(--radius) var(--radius)}
-.modal-price{font-family:'Playfair Display',serif;font-size:28px;font-weight:800;color:var(--gold)}
-.modal-buy{padding:14px 32px;background:linear-gradient(135deg,var(--gold),var(--gold3));color:var(--bg);border:none;border-radius:var(--radius-sm);font-size:15px;font-weight:700;cursor:pointer;transition:all .3s}
-.modal-buy:hover{opacity:0.9;transform:translateY(-1px)}
+/* CALC STEPS */
+.calc-step{margin-top:16px;padding:16px;background:var(--bg3);border-radius:var(--radius-sm);border-left:3px solid var(--gold)}
+.step-title{font-size:14px;font-weight:700;color:var(--gold);margin-bottom:6px}
+.step-desc{font-size:12px;color:var(--txt3);margin-bottom:12px}
 
-/* TOAST */
-.toast{position:fixed;bottom:24px;right:24px;padding:16px 24px;background:var(--bg3);border:1px solid rgba(52,211,153,0.3);border-radius:var(--radius-sm);color:var(--green);font-size:14px;font-weight:600;z-index:300;transform:translateY(100px);opacity:0;transition:all .4s}
-.toast.show{transform:translateY(0);opacity:1}
+/* CALC SECONDARY BUTTON */
+.calc-btn-secondary{padding:10px 20px;border:1px solid var(--gold);border-radius:var(--radius-sm);background:transparent;color:var(--gold);font-size:13px;font-weight:600;cursor:pointer;transition:all .3s}
+.calc-btn-secondary:hover{background:rgba(212,168,67,0.1)}
 
-/* RESPONSIVE */
-@media(max-width:768px){
-.header-nav{display:none}
-.menu-toggle{display:block}
-.hero{padding:100px 20px 60px}
-.hero-stats{gap:24px}
-.products{grid-template-columns:1fr 1fr}
-.app-cta{flex-direction:column;padding:28px;text-align:center}
-.app-cta-preview{flex:none;width:100%;height:300px}
-.footer-content{grid-template-columns:1fr 1fr}
-.modal-cta{flex-direction:column;gap:16px;text-align:center}
-.newsletter-form{flex-direction:column}
-}
-@media(max-width:480px){
-.products{grid-template-columns:1fr}
-.footer-content{grid-template-columns:1fr}
-}
+/* GUIDE STEPS */
+.guide-steps{display:flex;flex-direction:column;gap:12px;margin-bottom:16px}
+.guide-step{display:flex;gap:12px;align-items:flex-start}
+.guide-num{width:28px;height:28px;border-radius:50%;background:linear-gradient(135deg,var(--gold),var(--gold3));color:var(--bg);display:flex;align-items:center;justify-content:center;font-weight:800;font-size:14px;flex-shrink:0}
+.guide-step p{font-size:13px;color:var(--txt2);margin-top:4px}
+.guide-example{background:var(--bg3);border-radius:var(--radius-sm);padding:16px;margin-top:12px}
+.guide-example p{font-size:13px;color:var(--txt2);margin:6px 0}
+.guide-calc{margin-top:10px;font-size:13px;color:var(--txt2);line-height:1.8}
+
+/* FAQ */
+.faq-item{border-bottom:1px solid rgba(212,168,67,0.1);padding:12px 0;cursor:pointer}
+.faq-q{font-size:14px;font-weight:600;color:var(--txt);display:flex;align-items:center;justify-content:space-between}
+.faq-q::after{content:"▸";color:var(--gold);transition:transform .3s}
+.faq-item.open .faq-q::after{transform:rotate(90deg)}
+.faq-a{display:none;font-size:13px;color:var(--txt2);line-height:1.6;padding-top:8px}
+.faq-item.open .faq-a{display:block}
+
+/* SYRINGE VISUAL */
+.syringe-visual{margin-top:12px;display:flex;justify-content:center;flex-direction:column;align-items:center}
+.syringe-svg{max-width:280px}
+
+/* STACKS */
+.stack-card{background:var(--bg3);border-radius:var(--radius-sm);padding:12px;margin-bottom:8px;border-left:3px solid var(--gold)}
+.stack-card h4{font-size:14px;font-weight:700;margin-bottom:6px}
+.stack-card p{font-size:13px;color:var(--txt2);line-height:1.5}
+
+/* EBOOK CTA */
+.ebook-cta{background:linear-gradient(135deg,rgba(212,168,67,0.1),rgba(212,168,67,0.05));border:1px solid rgba(212,168,67,0.3);border-radius:var(--radius);padding:20px;text-align:center;margin-top:16px}
+.ebook-cta h4{color:var(--gold);margin-bottom:8px}
+.ebook-cta p{font-size:13px;color:var(--txt2);margin-bottom:12px}
+.ebook-cta a{display:inline-block;padding:10px 24px;background:linear-gradient(135deg,var(--gold),var(--gold3));color:var(--bg);border-radius:var(--radius-sm);font-weight:700;font-size:14px}
+
+/* COUNT BADGE */
+.count-badge{text-align:center;margin-bottom:16px;font-size:13px;color:var(--txt3)}
+.count-badge strong{color:var(--gold)}
+
+/* DISCLAIMER */
+.disclaimer{margin-top:24px;padding:16px;background:rgba(248,113,113,0.05);border:1px solid rgba(248,113,113,0.15);border-radius:var(--radius-sm);font-size:12px;color:var(--txt3);line-height:1.6;text-align:center}
+
+/* OBJECTIVES PAGE */
+.obj-card{background:var(--bg2);border:1px solid rgba(212,168,67,0.1);border-radius:var(--radius);padding:20px;margin-bottom:12px;cursor:pointer;transition:all .3s}
+.obj-card:hover{border-color:var(--gold);transform:translateY(-2px)}
+.obj-card h3{font-size:16px;margin-bottom:4px}
+.obj-card p{font-size:13px;color:var(--txt2)}
+.obj-card .obj-count{color:var(--gold);font-size:12px;font-weight:600;margin-top:8px}
+
+/* ABOUT PAGE */
+.about-section{background:var(--bg2);border-radius:var(--radius);padding:20px;margin-bottom:12px;border:1px solid rgba(212,168,67,0.08)}
+.about-section h3{color:var(--gold);margin-bottom:12px;font-size:16px}
+.about-section p{font-size:14px;color:var(--txt2);line-height:1.6;margin-bottom:10px}
+
+/* ANIMATIONS */
+@keyframes fadeIn{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:translateY(0)}}
+.card,.detail-section,.calc-box,.obj-card{animation:fadeIn .4s ease}
 </style>
 </head>
 <body>
 
 <!-- HEADER -->
 <header class="header">
-<div class="header-left">
-<a href="/" class="header-logo">NEXTORA</a>
-<span class="header-sub">Ebooks</span>
+<div class="header-logo">
+<svg viewBox="0 0 28 28" fill="none"><circle cx="14" cy="14" r="13" stroke="#D4A843" stroke-width="1.5"/><path d="M14 6L14 22M8 10L14 6L20 10M8 18L14 22L20 18" stroke="#D4A843" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+<span>NEXTORA</span>
 </div>
-<nav class="header-nav">
-<a href="#collections" class="active">Collections</a>
-<a href="#bienetre">Bien-être</a>
-<a href="#peptides">Peptides</a>
-</nav>
-<button class="menu-toggle" onclick="toggleMenu()">☰</button>
+<div class="header-search">
+<input type="text" id="searchInput" placeholder="Rechercher un peptide...">
+</div>
+<select class="header-lang" id="langSelect">
+<option value="fr">FR</option>
+<option value="en">EN</option>
+<option value="de">DE</option>
+<option value="es">ES</option>
+</select>
 </header>
 
-<!-- HERO -->
-<section class="hero">
-<div class="hero-badge">Born to evolve</div>
-<h1>Tes guides pour devenir<br>ta <span class="gold">meilleure version</span></h1>
-<p>Des ebooks éducatifs fondés sur la science — peptides, nutrition, mindset et développement personnel. Téléchargement instantané.</p>
-<div class="hero-actions">
-<a href="#collections" class="btn-primary">Découvrir les collections</a>
-</div>
-<div class="hero-stats">
-<div class="hero-stat"><div class="num" id="statBooks">73</div><div class="label">Ebooks</div></div>
-<div class="hero-stat"><div class="num">4</div><div class="label">Langues</div></div>
-<div class="hero-stat"><div class="num">à partir de 4,99€</div><div class="label">Prix accessible</div></div>
-</div>
-</section>
+<!-- MAIN CONTENT -->
+<div class="main">
 
-<!-- COLLECTIONS -->
-<section class="section" id="collections">
-<div class="section-label">Collections</div>
-<div class="section-title">Choisis ta collection</div>
-<div class="section-desc">Des guides éducatifs structurés, faciles à lire, avec des références scientifiques vérifiables.</div>
-
-<div class="coll-tabs">
-<div class="coll-tab active" onclick="filterCollection('all',this)">Tous</div>
-<div class="coll-tab" onclick="filterCollection('bienetre',this)">Bien-être</div>
-<div class="coll-tab" onclick="filterCollection('peptide',this)">Peptides</div>
-<div class="coll-tab" onclick="filterCollection('stack',this)">Stacks</div>
-<div class="coll-tab" onclick="filterCollection('guide',this)">Guide complet</div>
-<div class="coll-tab" onclick="filterCollection('perte',this)">Perte de poids</div>
-<div class="coll-tab" onclick="filterCollection('beaute',this)">Beauté</div>
-<div class="coll-tab" onclick="filterCollection('cognition',this)">Cognition</div>
-<div class="coll-tab" onclick="filterCollection('longevite',this)">Longévité</div>
-<div class="coll-tab" onclick="filterCollection('immunite',this)">Immunité</div>
-<div class="coll-tab" onclick="filterCollection('muscle',this)">Muscle</div>
-<div class="coll-tab" onclick="filterCollection('gh',this)">Hormone de croissance</div>
+<!-- PAGE: PEPTIDES LIST -->
+<div class="page active" id="pagePeptides">
+<div class="hero">
+<h1>PepsGuide</h1>
+<p>Votre guide interactif de protocoles peptidiques.<br>Fiches completes, dosages indicatifs, calculateur et stacks.</p>
+</div>
+<div class="cat-scroll" id="catScroll"></div>
+<div class="count-badge" id="countBadge"></div>
+<div class="cards" id="cardsContainer"></div>
+<div class="disclaimer">
+⚠️ NEXTORA PepsGuide est un guide educatif. Il ne donne pas d'avis medical et ne remplace pas un professionnel de sante. Les dosages sont indicatifs. Consultez toujours un medecin qualifie.
+</div>
 </div>
 
-<div class="products" id="productsGrid"></div>
-</section>
+<!-- PAGE: DETAIL -->
+<div class="page" id="pageDetail">
+<div id="detailContent"></div>
+</div>
 
-<!-- FEATURES -->
-<section class="section">
-<div class="section-label">Pourquoi NEXTORA</div>
-<div class="section-title">Ce qui nous distingue</div>
-<div class="features">
-<div class="feature">
-<div class="feature-icon">📚</div>
-<h3>Contenu éducatif</h3>
-<p>Chaque ebook est fondé sur des études cliniques publiées et des données scientifiques vérifiables.</p>
+<!-- PAGE: OBJECTIVES -->
+<div class="page" id="pageObjectives">
+<div class="hero">
+<h1>Par Objectifs</h1>
+<p>Trouvez les peptides adaptes a votre objectif.</p>
 </div>
-<div class="feature">
-<div class="feature-icon">⚡</div>
-<h3>Téléchargement instantané</h3>
-<p>Paiement sécurisé via Stripe. Ton ebook est disponible immédiatement après l'achat.</p>
+<div id="objectivesContainer"></div>
 </div>
-<div class="feature">
-<div class="feature-icon">🌍</div>
-<h3>4 langues</h3>
-<p>Chaque guide est disponible en français, anglais, allemand et espagnol.</p>
-</div>
-<div class="feature">
-<div class="feature-icon">🛡️</div>
-<h3>Avertissement éducatif</h3>
-<p>Nos guides sont à but strictement éducatif. Consultez un professionnel de santé avant toute démarche.</p>
-</div>
-</div>
-</section>
 
+<!-- PAGE: CALCULATOR -->
+<div class="page" id="pageCalc">
+<div class="hero">
+<h1>Calculateur de Peptides</h1>
+<p>Reconstitution, dosage et conversion — Outil éducatif NEXTORA</p>
+</div>
 
-<!-- NEWSLETTER -->
-<section class="section">
-<div class="newsletter">
-<h3>Reste informé</h3>
-<p>Reçois les nouveaux guides et les offres exclusives.</p>
-<div class="newsletter-form">
-<input type="email" id="emailInput" placeholder="Ton email">
-<button onclick="subscribeNewsletter()">S'inscrire</button>
+<!-- CALC TABS -->
+<div class="calc-tabs">
+<button class="calc-tab active" onclick="switchCalcTab('reconst',this)">Reconstitution</button>
+<button class="calc-tab" onclick="switchCalcTab('dose2ui',this)">Dose → UI</button>
+<button class="calc-tab" onclick="switchCalcTab('ui2dose',this)">UI → Dose</button>
+<button class="calc-tab" onclick="switchCalcTab('convert',this)">Convertisseur</button>
 </div>
-</div>
-</section>
 
-<!-- FOOTER -->
-<footer class="footer">
-<div class="footer-content">
-<div class="footer-brand">
-<div class="footer-logo">NEXTORA</div>
-<p>Born to evolve — Des guides éducatifs pour devenir ta meilleure version.</p>
-<div class="footer-social">
-<a href="#" id="linkTiktok" title="TikTok">T</a>
-<a href="#" id="linkInsta" title="Instagram">I</a>
-<a href="#" id="linkFb" title="Facebook">F</a>
-</div>
-</div>
-<div class="footer-col">
-<h4>Collections</h4>
-<a href="#" onclick="filterCollection('bienetre');return false">Bien-être</a>
-<a href="#" onclick="filterCollection('peptide');return false">Peptides</a>
-<a href="#" onclick="filterCollection('stack');return false">Stacks</a>
-<a href="#" onclick="filterCollection('guide');return false">Guide complet</a>
-</div>
-<div class="footer-col">
-<h4>Aide</h4>
-<a href="#" onclick="showLegal('faq')">FAQ</a>
-<a href="mailto:contact@nextora.fr">Contact</a>
-</div>
-<div class="footer-col">
-<h4>Légal</h4>
-<a href="#" onclick="showLegal('cgv')">CGV</a>
-<a href="#" onclick="showLegal('mentions')">Mentions légales</a>
-<a href="#" onclick="showLegal('confidentialite')">Confidentialité</a>
-<a href="#" onclick="showLegal('disclaimer')">Avertissement</a>
-</div>
-</div>
-<div class="footer-bottom">
-<span>© 2027 NEXTORA. Tous droits réservés.</span>
-<span>Paiement sécurisé par Stripe</span>
-</div>
-</footer>
+<!-- TAB 1: RECONSTITUTION -->
+<div class="calc-panel active" id="panelReconst">
+<div class="calc-box">
+<h3>Calculateur de reconstitution</h3>
+<p style="font-size:13px;color:var(--txt3);margin-bottom:16px">Calculez la concentration, le volume à injecter et la lecture seringue.</p>
 
-<!-- PRODUCT MODAL -->
-<div class="modal-overlay" id="productModal" onclick="if(event.target===this)closeModal()">
-<div class="modal">
-<button class="modal-close" onclick="closeModal()">✕</button>
-<div class="modal-cover" id="modalCover"></div>
-<div class="modal-body">
-<h2 id="modalTitle"></h2>
-<div class="modal-sub" id="modalSub"></div>
-<div class="modal-desc" id="modalDesc"></div>
-<div class="modal-tabs">
-<div class="modal-tab active" onclick="switchTab('sommaire')">Sommaire</div>
-<div class="modal-tab" onclick="switchTab('apercu')">Feuilleter</div>
+<div class="calc-row">
+<label>Nom du peptide (référence)</label>
+<input type="text" id="calcName" placeholder="Ex: BPC-157, GHK-Cu">
 </div>
-<div class="modal-tab-content active" id="tab-sommaire">
-<div class="modal-chapters">
-<h4>Sommaire</h4>
-<ul id="modalChapters"></ul>
+<div class="calc-row">
+<label>Quantité en mg indiquée sur le flacon (mg)</label>
+<input type="number" id="calcPeptide" placeholder="5" step="0.1" value="">
 </div>
+<div class="calc-row">
+<label>Dose par injection (mg)</label>
+<input type="number" id="calcDoseMg" placeholder="0.25" step="0.01" value="">
 </div>
-<div class="modal-tab-content" id="tab-apercu">
-<div class="preview-pages" id="previewPages"></div>
-<div class="preview-cta">
-<p>Tu veux lire la suite ?</p>
-<button class="btn-primary" onclick="buyEbook()">Acheter maintenant</button>
+<div class="calc-row">
+<label>Capacité du flacon</label>
+<select id="calcVialCap">
+<option value="3">3 mL (par défaut)</option>
+<option value="5">5 mL</option>
+<option value="10">10 mL</option>
+</select>
 </div>
+<div class="calc-row">
+<label>Eau bactériostatique ajoutée (mL)</label>
+<input type="number" id="calcWater" placeholder="2" step="0.1" value="">
+<span style="font-size:11px;color:var(--txt3)">Volume réel injecté dans le flacon.</span>
 </div>
+
+<div class="calc-step" id="stepReconst" style="display:none">
+<div class="step-title">Étape 1 — Reconstitution du flacon</div>
+<p class="step-desc">Seringue 5 mL — pour injecter l'eau dans le flacon de poudre</p>
+<div class="syringe-visual" id="syringeReconst"></div>
 </div>
-<div class="modal-cta">
-<div class="modal-price" id="modalPrice"></div>
-<button class="modal-buy" id="modalBuy" onclick="buyEbook()">Acheter maintenant</button>
+
+<div class="calc-row" style="margin-top:12px">
+<label>Seringue d'injection</label>
+<select id="calcSyringe" onchange="calculate()">
+<option value="30">30 U</option>
+<option value="50">50 U</option>
+<option value="100" selected>100 U</option>
+</select>
+<span style="font-size:11px;color:var(--txt3)">Seringue insuline — pour prélever la dose dans le flacon reconstitué</span>
+</div>
+
+<button class="calc-btn" onclick="calculate()">Calculer</button>
+
+<div class="calc-result" id="calcResult" style="display:none">
+<div class="result-grid">
+<div class="result-item">
+<div class="result-label">Concentration</div>
+<div class="result-value" id="rConc"></div>
+</div>
+<div class="result-item">
+<div class="result-label">Volume / dose</div>
+<div class="result-value" id="rVol"></div>
+</div>
+<div class="result-item">
+<div class="result-label">Unités seringue</div>
+<div class="result-value" id="rUnits"></div>
+</div>
+<div class="result-item">
+<div class="result-label">Nombre de doses / flacon</div>
+<div class="result-value" id="rDoses"></div>
 </div>
 </div>
 </div>
 
-<!-- TOAST -->
-<div class="toast" id="toast"></div>
+<div class="calc-step" id="stepInject" style="display:none">
+<div class="step-title">Étape 2 — Seringue d'injection</div>
+<p class="step-desc" id="stepInjectDesc"></p>
+<div class="syringe-visual" id="syringeInject"></div>
+</div>
+
+<div class="calc-actions" id="calcActions" style="display:none;margin-top:12px;display:none">
+<button class="calc-btn-secondary" onclick="printLabel()">Étiquette 40×20 mm</button>
+</div>
+</div>
+</div>
+
+<!-- TAB 2: DOSE → UI -->
+<div class="calc-panel" id="panelDose2ui">
+<div class="calc-box">
+<h3>Dose → Unités seringue</h3>
+<p style="font-size:13px;color:var(--txt3);margin-bottom:16px">Convertissez une dose en mg vers les unités à tirer sur votre seringue.</p>
+<div class="calc-row">
+<label>Quantité dans le flacon (mg)</label>
+<input type="number" id="d2uPeptide" placeholder="5" step="0.1">
+</div>
+<div class="calc-row">
+<label>Eau bactériostatique ajoutée (mL)</label>
+<input type="number" id="d2uWater" placeholder="2" step="0.1">
+</div>
+<div class="calc-row">
+<label>Dose souhaitée (mg)</label>
+<input type="number" id="d2uDose" placeholder="0.25" step="0.01">
+</div>
+<div class="calc-row">
+<label>Type de seringue</label>
+<select id="d2uSyringe">
+<option value="30">30 U</option>
+<option value="50">50 U</option>
+<option value="100" selected>100 U</option>
+</select>
+</div>
+<button class="calc-btn" onclick="calcDose2UI()">Calculer</button>
+<div class="calc-result" id="d2uResult" style="display:none">
+<div class="big" id="d2uOut"></div>
+<div class="sub" id="d2uExplain"></div>
+</div>
+<div class="syringe-visual" id="d2uSyringe"></div>
+</div>
+</div>
+
+<!-- TAB 3: UI → DOSE -->
+<div class="calc-panel" id="panelUi2dose">
+<div class="calc-box">
+<h3>Unités → Dose en mg</h3>
+<p style="font-size:13px;color:var(--txt3);margin-bottom:16px">Convertissez les unités lues sur votre seringue vers la dose en mg.</p>
+<div class="calc-row">
+<label>Quantité dans le flacon (mg)</label>
+<input type="number" id="u2dPeptide" placeholder="5" step="0.1">
+</div>
+<div class="calc-row">
+<label>Eau bactériostatique ajoutée (mL)</label>
+<input type="number" id="u2dWater" placeholder="2" step="0.1">
+</div>
+<div class="calc-row">
+<label>Unités tirées sur la seringue</label>
+<input type="number" id="u2dUnits" placeholder="10" step="1">
+</div>
+<div class="calc-row">
+<label>Type de seringue</label>
+<select id="u2dSyringe">
+<option value="30">30 U</option>
+<option value="50">50 U</option>
+<option value="100" selected>100 U</option>
+</select>
+</div>
+<button class="calc-btn" onclick="calcUI2Dose()">Calculer</button>
+<div class="calc-result" id="u2dResult" style="display:none">
+<div class="big" id="u2dOut"></div>
+<div class="sub" id="u2dExplain"></div>
+</div>
+</div>
+</div>
+
+<!-- TAB 4: CONVERTISSEUR -->
+<div class="calc-panel" id="panelConvert">
+<div class="calc-box">
+<h3>Conversion rapide</h3>
+<div class="calc-row">
+<label>Valeur</label>
+<input type="number" id="convValue" placeholder="Entrez une valeur" step="0.001">
+</div>
+<div class="calc-row">
+<label>Conversion</label>
+<select id="convType">
+<option value="mg2mcg">mg → mcg</option>
+<option value="mcg2mg">mcg → mg</option>
+<option value="ml2units">mL → Unités (U-100)</option>
+<option value="units2ml">Unités → mL (U-100)</option>
+<option value="mg2iu">mg → IU (selon peptide)</option>
+</select>
+</div>
+<button class="calc-btn" onclick="convert()">Convertir</button>
+<div class="calc-result" id="convResult" style="display:none">
+<div class="big" id="convOut"></div>
+</div>
+</div>
+</div>
+
+<!-- GUIDE D'UTILISATION -->
+<div class="calc-box" style="margin-top:16px">
+<h3>Guide d'utilisation</h3>
+<div class="guide-steps">
+<div class="guide-step">
+<div class="guide-num">1</div>
+<div>
+<strong>Quantité du flacon</strong>
+<p>Renseignez le total en mg inscrit sur l'étiquette de votre flacon lyophilisé.</p>
+</div>
+</div>
+<div class="guide-step">
+<div class="guide-num">2</div>
+<div>
+<strong>Volume d'eau</strong>
+<p>Indiquez le volume d'eau bactériostatique réellement injecté dans le flacon.</p>
+</div>
+</div>
+<div class="guide-step">
+<div class="guide-num">3</div>
+<div>
+<strong>Dose cible</strong>
+<p>Entrez la dose souhaitée par injection, toujours en mg.</p>
+</div>
+</div>
+<div class="guide-step">
+<div class="guide-num">4</div>
+<div>
+<strong>Résultat</strong>
+<p>L'outil calcule la concentration, le volume à prélever, les unités seringue et le nombre de doses.</p>
+</div>
+</div>
+</div>
+
+<div class="guide-example">
+<strong>Exemple de calcul</strong>
+<p>Flacon de 5 mg, reconstitué avec 2 mL d'eau, dose cible : 0,25 mg.</p>
+<div class="guide-calc">
+<div>Concentration : <strong>5 ÷ 2 = 2,5 mg/mL</strong></div>
+<div>Volume / dose : <strong>0,25 ÷ 2,5 = 0,1 mL</strong></div>
+<div>Unités U-100 : <strong>0,1 × 100 = 10 U</strong></div>
+<div style="color:var(--green)">✓ Résultat : tirez jusqu'à 10 unités sur la seringue.</div>
+</div>
+</div>
+</div>
+
+<!-- FAQ -->
+<div class="calc-box" style="margin-top:16px">
+<h3>Questions fréquentes</h3>
+<div class="faq-item" onclick="toggleFaq(this)">
+<div class="faq-q">Comment reconstituer un peptide correctement ?</div>
+<div class="faq-a">Injectez l'eau bactériostatique lentement le long de la paroi du flacon, sans viser directement la poudre. Faites rouler doucement le flacon entre vos mains — ne secouez jamais. Attendez que la solution soit parfaitement claire avant utilisation.</div>
+</div>
+<div class="faq-item" onclick="toggleFaq(this)">
+<div class="faq-q">Pourquoi cet outil utilise uniquement les mg ?</div>
+<div class="faq-a">Le mg est l'unité standard des flacons de peptides. Les mcg (microgrammes) sont 1000× plus petits (1 mg = 1000 mcg). Certains protocoles utilisent les mcg — divisez simplement par 1000 pour convertir en mg, ou utilisez l'onglet Convertisseur.</div>
+</div>
+<div class="faq-item" onclick="toggleFaq(this)">
+<div class="faq-q">Comment lire les unités sur une seringue à insuline ?</div>
+<div class="faq-a">Les seringues U-100 ont 100 graduations pour 1 mL total. Chaque graduation = 0,01 mL. Sur une U-50, chaque graduation = 0,02 mL. Sur une U-30, chaque graduation = 0,033 mL. La flèche dans notre visualisation indique exactement où tirer.</div>
+</div>
+<div class="faq-item" onclick="toggleFaq(this)">
+<div class="faq-q">Quel volume d'eau choisir ?</div>
+<div class="faq-a">Moins d'eau = plus concentré = moins de volume à injecter (moins douloureux). Plus d'eau = plus dilué = mesure plus précise. Règle générale : 1-2 mL pour un flacon de 5 mg est un bon compromis.</div>
+</div>
+<div class="faq-item" onclick="toggleFaq(this)">
+<div class="faq-q">Quelle est la durée de conservation après reconstitution ?</div>
+<div class="faq-a">Au réfrigérateur (2-8°C) : 4 à 6 semaines maximum. Ne jamais congeler une fois reconstitué. Utiliser de l'eau bactériostatique (pas de l'eau stérile simple) prolonge la durée de vie.</div>
+</div>
+</div>
+
+<div class="disclaimer">
+⚠️ À TITRE ÉDUCATIF UNIQUEMENT — Vérifiez toujours les calculs, les unités et la cohérence des volumes. Consultez un professionnel de santé.
+</div>
+</div>
+
+<!-- PAGE: ABOUT -->
+<div class="page" id="pageAbout">
+<div class="hero">
+<h1>A propos</h1>
+<p>NEXTORA — Deviens ta meilleure version.</p>
+</div>
+<div class="about-section">
+<h3>NEXTORA PepsGuide</h3>
+<p>PepsGuide est votre compagnon educatif pour comprendre les protocoles peptidiques. Il regroupe des fiches detaillees, des dosages indicatifs issus de la litterature scientifique, un calculateur de reconstitution et des stacks par objectif.</p>
+<p><strong>Cette application est un guide educatif, pas un avis medical.</strong></p>
+</div>
+<div class="about-section">
+<h3>Nos ebooks</h3>
+<p>Retrouvez nos guides complets sur chaque peptide, avec protocoles detailles, etudes scientifiques et conseils pratiques.</p>
+<p><a href="https://ebooks.nextora.fr" target="_blank">Découvrir tous nos ebooks sur ebooks.nextora.fr →</a></p>
+</div>
+<div class="about-section">
+<h3>Suivez-nous</h3>
+<p><a href="https://www.instagram.com/nextora.biohacking/" target="_blank">Instagram @nextora.biohacking</a> · <a href="https://www.facebook.com/profile.php?id=nextora" target="_blank">Facebook</a> · TikTok</p>
+<p>Pour des conseils quotidiens sur la santé, le bien-être et les peptides.</p>
+</div>
+<div class="about-section">
+<h3>Vos donnees</h3>
+<p>PepsGuide ne collecte aucune donnee personnelle. Pas de compte, pas de serveur, pas de cookies de tracking. Votre vie privee est respectee.</p>
+</div>
+</div>
+
+</div>
+
+<!-- BOTTOM NAV -->
+<nav class="nav">
+<div class="nav-item active" data-page="pagePeptides">
+<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M19.5 14.25v-2.625a3.375 3.375 0 00-3.375-3.375h-1.5A1.125 1.125 0 0113.5 7.125v-1.5a3.375 3.375 0 00-3.375-3.375H8.25m5.231 13.481L15 17.25m-4.5-15H5.625c-.621 0-1.125.504-1.125 1.125v16.5c0 .621.504 1.125 1.125 1.125h12.75c.621 0 1.125-.504 1.125-1.125V11.25a9 9 0 00-9-9z"/></svg>
+Peptides
+</div>
+<div class="nav-item" data-page="pageObjectives">
+<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3.75 12h16.5m-16.5 3.75h16.5M3.75 19.5h16.5M5.625 4.5h12.75a1.875 1.875 0 010 3.75H5.625a1.875 1.875 0 010-3.75z"/></svg>
+Objectifs
+</div>
+<div class="nav-item" data-page="pageCalc">
+<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M15.75 15.75V18m-7.5-6.75h.008v.008H8.25v-.008zm0 2.25h.008v.008H8.25V13.5zm0 2.25h.008v.008H8.25v-.008zm0 2.25h.008v.008H8.25V18zm2.498-6.75h.007v.008h-.007v-.008zm0 2.25h.007v.008h-.007V13.5zm0 2.25h.007v.008h-.007v-.008zm0 2.25h.007v.008h-.007V18zm2.504-6.75h.008v.008h-.008v-.008zm0 2.25h.008v.008h-.008V13.5zm0 2.25h.008v.008h-.008v-.008zm0 2.25h.008v.008h-.008V18zm2.498-6.75h.008v.008h-.008v-.008zm0 2.25h.008v.008h-.008V13.5zM8.25 6h7.5v2.25h-7.5V6zM3.75 20.25V3.75A2.25 2.25 0 016 1.5h12A2.25 2.25 0 0120.25 3.75v16.5A2.25 2.25 0 0118 22.5H6a2.25 2.25 0 01-2.25-2.25z"/></svg>
+Calculateur
+</div>
+<div class="nav-item" data-page="pageAbout">
+<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M11.25 11.25l.041-.02a.75.75 0 011.063.852l-.708 2.836a.75.75 0 001.063.853l.041-.021M21 12a9 9 0 11-18 0 9 9 0 0118 0zm-9-3.75h.008v.008H12V8.25z"/></svg>
+A propos
+</div>
+</nav>
 
 <script>
-// ========== STRIPE CONFIG ==========
-// REMPLACE PAR TA CLÉ PUBLIQUE STRIPE
-
-// ========== EBOOK DATABASE ==========
-const ebooks = [
-// GUIDE PRINCIPAL
-{id:'peptides-decoded',name:'Peptides Decoded',sub:'Le guide complet des protocoles peptidiques',cat:'guide',tags:['guide'],price:29.99,best:true,
-desc:'Le guide ultime pour comprendre les peptides — 55 molécules décryptées, protocoles indicatifs, références scientifiques.',
-chapters:['Introduction aux peptides','Classification et familles','Mécanismes d\'action','Protocoles indicatifs','Reconstitution et conservation','Stacks populaires','Sécurité et effets secondaires','Cadre réglementaire','Glossaire scientifique','Références et études']},
-
-// STACKS
-{id:'wolverine',name:'Wolverine',sub:'Stack régénération — TB-500 + BPC-157',cat:'stack',tags:['stack','reparation'],price:4.99,best:true,
-desc:'Le stack de régénération ultime : TB-500 + BPC-157. Deux peptides complémentaires pour une récupération accélérée.',
-chapters:['Pourquoi ce stack','TB-500 : mécanisme','BPC-157 : mécanisme','Synergie des deux','Protocole indicatif','Reconstitution','Résultats attendus','Effets secondaires','Études cliniques','FAQ']},
-
-{id:'glow',name:'Glow',sub:'Stack beauté — GHK-Cu + BPC-157 + TB-500',cat:'stack',tags:['stack','beaute'],price:4.99,best:true,
-desc:'Le stack beauté de l\'intérieur : GHK-Cu + BPC-157 + TB-500. Collagène, élasticité, éclat.',
-chapters:['La peau de l\'intérieur','GHK-Cu : le chef d\'orchestre','BPC-157 : réparation dermique','TB-500 : migration cellulaire','Synergie du trio','Protocole indicatif','Routine complémentaire','Résultats attendus','Études','FAQ']},
-
-{id:'klow',name:'KLOW',sub:'Stack réparation — GHK-Cu + BPC-157 + TB-500 + KPV',cat:'stack',tags:['stack','reparation'],price:4.99,
-desc:'Le stack réparation complète : 4 peptides synergiques pour une régénération optimale avec action anti-inflammatoire.',
-chapters:['Philosophie du stack','GHK-Cu','BPC-157','TB-500','KPV : anti-inflammatoire','Synergie des 4','Protocole indicatif','Conservation','Études','FAQ']},
-
-// PEPTIDES POPULAIRES
-{id:'bpc-157',name:'BPC-157',sub:'Body Protection Compound-157',cat:'peptide',tags:['reparation'],price:4.99,best:true,
-desc:'Le peptide de réparation par excellence — gastrique à l\'origine, régénérateur universel.',
-chapters:['Qu\'est-ce que le BPC-157','Découverte et origine','Mécanismes d\'action','Applications','Voie orale vs injectable','Protocole indicatif','Reconstitution','Effets secondaires','Études cliniques','FAQ']},
-
-{id:'ghk-cu',name:'GHK-Cu',sub:'Glycyl-L-Histidyl-L-Lysine Copper',cat:'peptide',tags:['beaute','antiage'],price:4.99,
-desc:'Le peptide cuivré anti-âge — stimule le collagène, réduit les rides, accélère la cicatrisation.',
-chapters:['Découverte','Structure moléculaire','Mécanismes','Applications cutanées','Voies d\'administration','Protocole indicatif','Effets secondaires','Études','Stacks','FAQ']},
-
-{id:'tb-500',name:'TB-500',sub:'Thymosin Beta-4',cat:'peptide',tags:['reparation'],price:4.99,
-desc:'Le peptide de migration cellulaire — tendons, ligaments, muscles, récupération sportive.',
-chapters:['Qu\'est-ce que TB-500','Thymosin Beta-4 complète','Mécanismes','Applications','Protocole indicatif','Reconstitution','Effets secondaires','Études','Stacks','FAQ']},
-
-{id:'semaglutide',name:'Sémaglutide',sub:'Agoniste GLP-1 (Ozempic/Wegovy)',cat:'peptide',tags:['perte'],price:4.99,best:true,
-desc:'La révolution GLP-1 — perte de poids, contrôle glycémique, protection cardiovasculaire.',
-chapters:['La révolution GLP-1','Mécanisme d\'action','Essais STEP','Protocole indicatif','Titration','Effets secondaires','Alimentation sous GLP-1','Exercice','Études','FAQ']},
-
-{id:'tirzepatide',name:'Tirzépatide',sub:'Double agoniste GIP/GLP-1 (Mounjaro)',cat:'peptide',tags:['perte'],price:4.99,
-desc:'Le double agoniste GIP/GLP-1 — record de perte de poids (-22,5% en essai SURMOUNT).',
-chapters:['Au-delà du GLP-1','Mécanisme dual','Essais SURMOUNT','Comparatif sémaglutide','Protocole indicatif','Effets secondaires','Nutrition','Études','Stacks','FAQ']},
-
-{id:'retatrutide',name:'Rétatrutide',sub:'Triple agoniste GIP/GLP-1/Glucagon',cat:'peptide',tags:['perte'],price:4.99,
-desc:'Le triple agoniste — 3 récepteurs, record absolu de perte de poids en essai clinique.',
-chapters:['Le triple play','3 récepteurs','Phase 2 résultats','Comparatif','Protocole indicatif','Effets secondaires','Avenir','Études','Stacks','FAQ']},
-
-{id:'epithalon',name:'Épithalon',sub:'Peptide de longévité — Télomères',cat:'peptide',tags:['antiage','longevite'],price:4.99,
-desc:'Le peptide de l\'immortalité — active la télomérase, rallonge les télomères, école Khavinson.',
-chapters:['Télomères et vieillissement','Découverte','Mécanisme','Essais Khavinson','Protocole indicatif','Conservation','Effets secondaires','Études','Stacks longévité','FAQ']},
-
-{id:'cjc-ipamorelin',name:'CJC-1295 + Ipamorelin',sub:'Stack hormone de croissance',cat:'peptide',tags:['gh'],price:4.99,
-desc:'Le combo GH par excellence — sécrétagogue + GHRH pour une libération pulsatile optimale.',
-chapters:['L\'axe GH','CJC-1295 : mécanisme','Ipamorelin : mécanisme','Synergie','Protocole indicatif','Reconstitution','Effets secondaires','vs HGH exogène','Études','FAQ']},
-
-{id:'selank',name:'Selank',sub:'Peptide anxiolytique nootropique',cat:'peptide',tags:['cognition'],price:4.99,
-desc:'L\'anxiolytique peptidique sans accoutumance — GABA, BDNF, anti-stress cognitif.',
-chapters:['Anxiété et peptides','Découverte','Mécanismes GABA/BDNF','Applications','Voie nasale','Protocole indicatif','Effets secondaires','vs benzodiazépines','Études','FAQ']},
-
-{id:'mots-c',name:'MOTS-c',sub:'Peptide mitochondrial — Exercice mimétique',cat:'peptide',tags:['longevite'],price:4.99,
-desc:'Le peptide de l\'exercice — mime les bienfaits du sport au niveau cellulaire, AMPK, métabolisme.',
-chapters:['Mitochondries et vieillissement','Découverte','Mécanisme AMPK','Exercice mimétique','Protocole indicatif','Effets secondaires','Études','vs Metformine','Stacks','FAQ']},
-
-{id:'dsip',name:'DSIP',sub:'Delta Sleep Inducing Peptide',cat:'peptide',tags:['sommeil'],price:4.99,
-desc:'Le peptide du sommeil profond — restaure l\'architecture du sommeil, ondes delta.',
-chapters:['Le sommeil profond','Découverte','Mécanismes','Applications','Protocole indicatif','Effets secondaires','vs mélatonine','Études','Stacks sommeil','FAQ']},
-
-{id:'ss-31',name:'SS-31',sub:'Elamipretide — Peptide mitochondrial',cat:'peptide',tags:['longevite','antiage'],price:4.99,
-desc:'Le protecteur mitochondrial — cible la cardiolipine, restaure la fonction énergétique cellulaire.',
-chapters:['Mitochondries et énergie','Mécanisme cardiolipine','Applications','Myopathie de Barth','Protocole indicatif','Effets secondaires','Études','vs CoQ10','Stacks','FAQ']},
-
-{id:'pt-141',name:'PT-141',sub:'Bremelanotide — Santé sexuelle',cat:'peptide',tags:['sexual'],price:4.99,
-desc:'Le seul peptide approuvé FDA pour le désir — agit sur le cerveau, pas sur la circulation.',
-chapters:['Au-delà du Viagra','Mécanisme central','Approbation FDA','Protocole indicatif','Effets secondaires','vs PDE5i','Études','Stacks','FAQ']},
-
-{id:'thymosin-alpha1',name:'Thymosin Alpha-1',sub:'Immunomodulateur thymique',cat:'peptide',tags:['immunite'],price:4.99,
-desc:'Le chef d\'orchestre immunitaire — approuvé dans 35+ pays, hépatite B, immunodéficience.',
-chapters:['Le thymus','Mécanisme','Applications','Approuvé dans 35 pays','Protocole indicatif','Effets secondaires','Études','Cancer','Stacks','FAQ']},
-
-{id:'mk-677',name:'MK-677',sub:'Ibutamoren — Sécrétagogue GH oral',cat:'peptide',tags:['gh'],price:4.99,
-desc:'Le sécrétagogue GH oral — pas d\'injection, stimule la GH et l\'IGF-1 pendant le sommeil.',
-chapters:['GH sans injection','Mécanisme ghréline','Applications','Protocole indicatif','Rétention d\'eau','Glycémie','Effets secondaires','vs peptides GH','Études','FAQ']},
-
-{id:'aod-9604',name:'AOD-9604',sub:'Fragment HGH lipolytique',cat:'peptide',tags:['perte'],price:4.99,
-desc:'Le fragment brûle-graisse de l\'hormone de croissance — lipolyse sans les risques de la HGH complète.',
-chapters:['Fragment 176-191','Mécanisme lipolytique','vs HGH complète','Protocole indicatif','Effets secondaires','Études','Stacks perte de poids','FAQ']},
-
-{id:'dihexa',name:'Dihexa',sub:'Nootropique puissant — HGF',cat:'peptide',tags:['cognition'],price:4.99,
-desc:'Le nootropique le plus puissant jamais découvert — 10 millions de fois plus actif que le BDNF.',
-chapters:['Découverte','Mécanisme HGF/c-Met','Synaptogenèse','Applications cognitives','Protocole indicatif','Risques','Études','Stacks cognition','FAQ']},
-
-{id:'kpv',name:'KPV',sub:'Tripeptide anti-inflammatoire',cat:'peptide',tags:['immunite','reparation'],price:4.99,
-desc:'Le tripeptide anti-inflammatoire dérivé de l\'alpha-MSH — MICI, peau, inflammation systémique.',
-chapters:['Alpha-MSH et KPV','Mécanisme NF-κB','Applications','Voies d\'administration','Protocole indicatif','Effets secondaires','Études','Stacks','FAQ']},
-
-{id:'ll-37',name:'LL-37',sub:'Cathélicidine antimicrobienne',cat:'peptide',tags:['immunite'],price:4.99,
-desc:'Le peptide antimicrobien naturel — défense innée, biofilms, Lyme, infections chroniques.',
-chapters:['Immunité innée','Mécanisme','Anti-biofilm','Applications','Protocole indicatif','Effets secondaires','Études','Stacks immunité','FAQ']},
-
-{id:'pe-22-28',name:'PE-22-28',sub:'Nootropique — Récepteur sigma-1',cat:'peptide',tags:['cognition'],price:4.99,
-desc:'Le peptide cognitif ciblant le récepteur sigma-1 — mémoire, neuroprotection, neuroplasticité.',
-chapters:['Récepteur sigma-1','Mécanisme','Applications cognitives','Protocole indicatif','Effets secondaires','Études','Stacks nootropiques','FAQ']},
-
-{id:'5amino1mq',name:'5-Amino-1MQ',sub:'Inhibiteur NNMT — Métabolisme',cat:'peptide',tags:['perte'],price:4.99,
-desc:'La petite molécule qui réactive le métabolisme — inhibe NNMT, oral, sans injection.',
-chapters:['NNMT et métabolisme','Mécanisme','vs Autres','Protocole indicatif','Forme orale','Effets secondaires','Études','Stacks','FAQ']},
-
-{id:'melanotan2',name:'Melanotan II',sub:'Bronzage et libido',cat:'peptide',tags:['beaute','sexual'],price:4.99,
-desc:'Le peptide du bronzage sans UV — activation mélanocytes + effets sur la libido.',
-chapters:['Mélanocortines','Mécanisme MC1R/MC4R','Bronzage','Libido','Protocole indicatif','Risques (naevi)','Effets secondaires','Études','FAQ']},
-
-{id:'cerebrolysin',name:'Cerebrolysin',sub:'Neuropeptides porcins',cat:'peptide',tags:['cognition'],price:4.99,
-desc:'Le cocktail neurotrophique — 50+ ans d\'utilisation clinique, AVC, Alzheimer, TBI.',
-chapters:['Origine','Composition','Mécanismes BDNF/NGF','Applications cliniques','Protocole indicatif','Effets secondaires','Études (30 000+ patients)','Stacks','FAQ']},
-
-{id:'follistatin344',name:'Follistatin 344',sub:'Inhibiteur myostatine',cat:'peptide',tags:['muscle'],price:4.99,
-desc:'Le peptide anti-myostatine — libère le frein génétique sur la croissance musculaire.',
-chapters:['Myostatine et muscle','Mécanisme','Follistatin 315 vs 344','Protocole indicatif','Risques','Études','Stacks muscle','FAQ']},
-
-{id:'kisspeptin',name:'Kisspeptin',sub:'Régulateur axe HPG',cat:'peptide',tags:['sexual'],price:4.99,
-desc:'Le peptide qui commande la fertilité — active GnRH, régule testostérone et œstrogènes.',
-chapters:['Axe HPG','Mécanisme Kiss1R','Fertilité','Applications','Protocole indicatif','Effets secondaires','Études','FAQ']},
-
-{id:'vip',name:'VIP',sub:'Vasoactive Intestinal Peptide',cat:'peptide',tags:['immunite'],price:4.99,
-desc:'Le peptide vasoactif intestinal — CIRS/mold illness, neuroprotection, régulation immunitaire.',
-chapters:['Découverte','Mécanisme','CIRS et moisissures','Protocole Shoemaker','Voie nasale','Effets secondaires','Études','FAQ']},
-
-{id:'oxytocin',name:'Ocytocine',sub:'L\'hormone de l\'amour',cat:'peptide',tags:['cognition','sexual'],price:4.99,
-desc:'Bien plus que l\'hormone de l\'amour — confiance, lien social, anti-stress, régénération.',
-chapters:['Au-delà de l\'amour','Mécanismes','Confiance (Kosfeld 2005)','Anti-stress','Cardioprotection','Cognition sociale','Méthodes naturelles','Études','FAQ']},
-
-{id:'pinealon',name:'Pinealon',sub:'Biorégulateur pinéal (Glu-Asp-Arg)',cat:'peptide',tags:['sommeil','antiage'],price:4.99,
-desc:'Le tripeptide biorégulateur russe — restaure la glande pinéale et la production de mélatonine.',
-chapters:['Glande pinéale','Biorégulateurs Khavinson','Mécanisme','vs Mélatonine','Protocole indicatif','Effets secondaires','Études','Stacks sommeil','FAQ']},
-
-{id:'igf1-lr3',name:'IGF-1 LR3',sub:'Insulin-like Growth Factor longue durée',cat:'peptide',tags:['muscle','gh'],price:4.99,
-desc:'La version longue durée de l\'IGF-1 — hyperplasie musculaire, nouvelles fibres permanentes.',
-chapters:['Axe GH/IGF-1','Structure LR3','Hyperplasie vs hypertrophie','Protocole indicatif','Risques (hypoglycémie)','Interdit WADA','Études','Stacks','FAQ']},
-
-{id:'tesofensine',name:'Tesofensine',sub:'Triple inhibiteur recaptage',cat:'peptide',tags:['perte'],price:4.99,
-desc:'Le triple inhibiteur dopamine/sérotonine/noradrénaline — découverte accidentelle, -12,8% en 24 sem.',
-chapters:['Découverte accidentelle','Mécanisme triple','Essai TIPO-1','vs GLP-1','Forme orale','Interactions ISRS','Effets secondaires','Études','FAQ']},
-
-{id:'tesamorelin',name:'Tesamorelin',sub:'Analogue GHRH approuvé FDA',cat:'peptide',tags:['gh','perte'],price:4.99,
-desc:'Le seul analogue GHRH approuvé FDA — graisse viscérale, foie gras, cognition chez les âgés.',
-chapters:['GHRH et GH','Approbation FDA','Graisse viscérale','Stéatose hépatique','Cognition (Baker 2019)','Protocole indicatif','Effets secondaires','Études','FAQ']},
-
-{id:'humanin',name:'Humanin',sub:'Peptide mitochondrial neuroprotecteur',cat:'peptide',tags:['longevite','cognition'],price:4.99,
-desc:'Découvert dans un cerveau résistant à l\'Alzheimer — anti-apoptose, centenaires, cardioprotection.',
-chapters:['Découverte (Hashimoto 2001)','Mécanisme JAK2/STAT3','Centenaires','Cardioprotection','vs MOTS-c','Protocole indicatif','Études','Stacks longévité','FAQ']},
-
-{id:'snap8',name:'Snap-8',sub:'Octapeptide anti-rides topique',cat:'peptide',tags:['beaute'],price:4.99,
-desc:'Le "Botox topique" — inhibition SNARE, rides d\'expression -63% en 28 jours.',
-chapters:['Vieillissement cutané','Mécanisme SNARE','Rides -63%','vs Botox/Argireline','Routine matin/soir','Recette DIY','Études','FAQ']},
-
-{id:'p21',name:'P21',sub:'Nootropique BDNF — Dérivé CNTF',cat:'peptide',tags:['cognition'],price:4.99,
-desc:'Le dérivé CNTF sans les effets secondaires — BDNF, neurogenèse hippocampique, anti-Alzheimer.',
-chapters:['CNTF et P21','Mécanisme BDNF','Neurogenèse','Anti-amyloïde','vs Semax/Selank','Protocole indicatif','Études','Stacks cognition','FAQ']},
-
-{id:'pps',name:'Pentosan Polysulfate',sub:'Régénérateur de cartilage',cat:'peptide',tags:['reparation'],price:4.99,
-desc:'Le régénérateur de cartilage — 40 ans en vétérinaire, FDA pour cystite, anti-arthrose.',
-chapters:['Cartilage et arthrose','Mécanisme','40 ans de données','Ghosh 1992','Alerte rétinienne','Protocole indicatif','Études','Stacks articulaires','FAQ']},
-
-{id:'thymalin',name:'Thymalin',sub:'Biorégulateur thymique Khavinson',cat:'peptide',tags:['immunite','longevite'],price:4.99,
-desc:'Le biorégulateur thymique — 15 millions de patients, essai 15 ans (mortalité -50%).',
-chapters:['Le thymus','École Khavinson','Essai 15 ans','Restauration CD4/CD8','vs Thymosin Alpha-1','Protocole indicatif','Études','Stacks longévité','FAQ']},
-
-{id:'matrixyl',name:'Matrixyl 3000',sub:'Peptide signal collagène topique',cat:'peptide',tags:['beaute'],price:4.99,
-desc:'Le peptide matrikine — ordonne +100% de collagène, 2 composants complémentaires.',
-chapters:['Matrikines','Mécanisme signal','Collagène +100%','vs Rétinol','Routine complète','Recette DIY','Compatible peau sensible','Études','FAQ']},
-
-{id:'liraglutide',name:'Liraglutide',sub:'GLP-1 quotidien (Saxenda/Victoza)',cat:'peptide',tags:['perte'],price:4.99,
-desc:'Le premier GLP-1 quotidien — 15 ans de recul, cardioprotection, approuvé adolescents 12+.',
-chapters:['Premier GLP-1','Programme SCALE','LEADER (cardio)','Approuvé 12+','vs Sémaglutide','Titration','Effets secondaires','Études','FAQ']},
-
-{id:'hexarelin',name:'Hexarelin',sub:'GHRP le plus puissant',cat:'peptide',tags:['gh'],price:4.99,
-desc:'Le GHRP le plus puissant — libération massive de GH, cardioprotecteur, désensibilisation rapide.',
-chapters:['GHRP famille','Puissance maximale','Cardioprotection','Désensibilisation','Protocole indicatif','Effets secondaires','Études','Stacks GH','FAQ']},
-
-{id:'ghrp2-ghrp6',name:'GHRP-2 & GHRP-6',sub:'Les classiques sécrétagogues GH',cat:'peptide',tags:['gh'],price:4.99,
-desc:'Les deux classiques comparés — GHRP-2 (sélectif) vs GHRP-6 (appétit), combinaison GHRH+GHRP.',
-chapters:['GHRP-2 vs GHRP-6','Mécanismes','Faim (ghréline)','Combo GHRH+GHRP','Protocole indicatif','Effets secondaires','Études','Stacks','FAQ']},
-
-{id:'mod-grf',name:'Mod GRF 1-29',sub:'Analogue GHRH courte action',cat:'peptide',tags:['gh'],price:4.99,
-desc:'L\'analogue GHRH à courte action — pulsatilité préservée, DAC vs sans DAC.',
-chapters:['GHRH et pulsatilité','Structure modifiée','DAC vs sans DAC','Combo avec GHRP','Protocole indicatif','Effets secondaires','Études','FAQ']},
-
-{id:'syn-ake',name:'Syn-Ake',sub:'Venin de serpent anti-rides',cat:'peptide',tags:['beaute'],price:4.99,
-desc:'Le tripeptide "venin de serpent" — blocage post-synaptique nAChR, anti-rides expression.',
-chapters:['Inspiration venin','Mécanisme nAChR','Applications','vs Botox','Routine topique','Études','Stacks beauté','FAQ']},
-
-{id:'leuphasyl',name:'Leuphasyl',sub:'Amplificateur anti-rides',cat:'peptide',tags:['beaute'],price:4.99,
-desc:'L\'amplificateur de Snap-8 (+25%) — protocole Quad Block pour rides d\'expression.',
-chapters:['Pentapeptide','Mécanisme enképhaline','Synergie Snap-8','Quad Block','Routine','Études','FAQ']},
-
-{id:'survodutide',name:'Survodutide',sub:'Double GLP-1/Glucagon — Stéatose',cat:'peptide',tags:['perte'],price:4.99,
-desc:'Le double agoniste champion de la stéatose hépatique — résolution MASH -86%.',
-chapters:['GLP-1 + Glucagon','Mécanisme dual','Stéatose -86%','Phase 2','vs Tirzépatide','Effets secondaires','Études','FAQ']},
-
-{id:'orforglipron',name:'Orforglipron',sub:'GLP-1 100% oral non-peptidique',cat:'peptide',tags:['perte'],price:4.99,
-desc:'La fin des injections GLP-1 — première petite molécule orale agoniste GLP-1R.',
-chapters:['Révolution orale','Non-peptidique','Essais Phase 2','vs Sémaglutide oral','Protocole','Effets secondaires','Études','FAQ']},
-
-{id:'cagrisema',name:'CagriSema',sub:'GLP-1 + Amyline — Record -22,7%',cat:'peptide',tags:['perte'],price:4.99,
-desc:'La combinaison GLP-1 + Amyline — record absolu de perte de poids, bat le tirzépatide.',
-chapters:['Sémaglutide + Cagrilintide','Amyline','Record -22,7%','vs Tirzépatide','Protocole','Effets secondaires','Études','FAQ']},
-
-{id:'thymosin-beta4',name:'Thymosin Beta-4',sub:'Molécule-mère complète (43 AA)',cat:'peptide',tags:['reparation'],price:4.99,
-desc:'La molécule-mère du TB-500 — 43 acides aminés complets, Nature 2004, régénération cardiaque.',
-chapters:['TB-4 complet vs TB-500','43 acides aminés','Nature 2004','Applications','Protocole indicatif','Effets secondaires','Études','FAQ']},
-
-{id:'bpc157-oral',name:'BPC-157 Oral',sub:'Forme arginate pour usage oral',cat:'peptide',tags:['reparation'],price:4.99,
-desc:'La forme orale stable du BPC-157 — idéale pour la santé gastro-intestinale sans injection.',
-chapters:['BPC-157 Arginate','Stabilité orale','Santé GI','vs Injectable','Protocole indicatif','Effets secondaires','Études','FAQ']},
-
-{id:'bioregulateurs',name:'Biorégulateurs Khavinson',sub:'Vilon, Cortagen, Livagen, Prostamax, Vesugen',cat:'peptide',tags:['longevite','antiage'],price:4.99,
-desc:'La cartographie complète des biorégulateurs russes — 5 peptides courts pour 5 organes.',
-chapters:['École Khavinson','Vilon (immunité)','Cortagen (cerveau)','Livagen (foie)','Prostamax (prostate)','Vesugen (vaisseaux)','Protocoles','Études','FAQ']},
-
-{id:'semax',name:'Semax',sub:'Nootropique neuroprotecteur ACTH(4-10)',cat:'peptide',tags:['cognition'],price:4.99,
-desc:'Le peptide nootropique russe — BDNF, NGF, neuroprotection, mémoire et concentration.',
-chapters:['Découverte','Mécanisme BDNF/NGF','Applications cognitives','Voie nasale','Protocole indicatif','Effets secondaires','vs Selank','Études','Stacks cognition','FAQ']},
-
-{id:'glp1-naturel',name:'GLP-1 Naturel',sub:'Booster son GLP-1 sans injection',cat:'peptide',tags:['perte','nutrition'],price:4.99,
-desc:'Les stratégies naturelles pour augmenter ton GLP-1 endogène — alimentation, exercice, compléments.',
-chapters:['Le système GLP-1','Aliments activateurs','Fibres et prébiotiques','Exercice et GLP-1','Compléments','Berberine','Yerba maté','Routine quotidienne','Études','FAQ']},
-
-{id:'nad-nmn',name:'NAD+ & NMN',sub:'Restaurer l\'énergie cellulaire',cat:'peptide',tags:['longevite','antiage'],price:4.99,
-desc:'Le guide complet NAD+ et NMN — longévité cellulaire, sirtuines, énergie mitochondriale.',
-chapters:['NAD+ et vieillissement','NMN vs NR','Sirtuines','Dosages','Voies d\'administration','Études David Sinclair','Effets secondaires','Stacks longévité','FAQ']},
-
-{id:'peptides-topiques',name:'Peptides Topiques',sub:'Guide complet des peptides pour la peau',cat:'peptide',tags:['beaute'],price:4.99,
-desc:'Tous les peptides topiques expliqués — GHK-Cu, Matrixyl, Snap-8, Argireline, routines complètes.',
-chapters:['Peau et peptides','Les familles','GHK-Cu topique','Matrixyl','Snap-8','Argireline','Leuphasyl','Syn-Ake','Routines complètes','FAQ']},
-
-{id:'peptides-femmes',name:'Peptides pour Femmes',sub:'Guide adapté à la physiologie féminine',cat:'peptide',tags:['beaute','sexual'],price:4.99,
-desc:'Les peptides adaptés aux femmes — hormones, beauté, libido, fertilité, ménopause.',
-chapters:['Physiologie féminine','Cycle et peptides','Beauté','Libido (PT-141)','Fertilité','Ménopause','Poids','Protocoles adaptés','Études','FAQ']},
-
-{id:'nootropiques',name:'Guide Nootropiques',sub:'Peptides pour le cerveau',cat:'peptide',tags:['cognition'],price:4.99,
-desc:'Tous les peptides nootropiques comparés — Semax, Selank, Dihexa, P21, Cerebrolysin.',
-chapters:['Cognition et peptides','Semax','Selank','Dihexa','P21','Cerebrolysin','PE-22-28','Stacks cognition','Comparatif','FAQ']},
-
-{id:'stacks-avances',name:'Stacks Avancés',sub:'Combinaisons optimisées de peptides',cat:'peptide',tags:['stack'],price:4.99,
-desc:'Les combinaisons avancées de peptides — stacks par objectif, synergies, timing, protocoles.',
-chapters:['Principes des stacks','Stack longévité','Stack performance','Stack beauté totale','Stack réparation','Stack cognition','Stack perte de poids','Timing','Sécurité','FAQ']},
-
-// BIEN-ÊTRE COLLECTION
-{id:'neuroscience-reussite',name:'Neuroscience pour créer sa réussite',sub:'Collection Esprit Libre',cat:'bienetre',tags:['mindset'],price:7.99,best:true,
-desc:'Reprogramme ton cerveau pour le succès — neuroplasticité, habitudes, pensée positive fondée sur la science.',
-chapters:['Ton cerveau, ton allié','Neuroplasticité','Les biais cognitifs','Visualisation et RAS','Routine matinale','Gratitude et dopamine','Méditation','Objectifs SMART','Références scientifiques','Plan d\'action 30 jours']},
-
-{id:'decoder-comportement',name:'Décoder le comportement humain',sub:'Collection Esprit Libre',cat:'bienetre',tags:['mindset','relations'],price:7.99,
-desc:'Comprends les gens qui t\'entourent — langage corporel, motivations cachées, persuasion éthique.',
-chapters:['Les lois de la nature humaine','Empathie tactique','Langage corporel','Les 4 tempéraments','Narcissisme et toxicité','Persuasion éthique','Gestion des conflits','Leadership','Références','Exercices pratiques']},
-
-{id:'penser-millionnaire',name:'Penser comme un millionnaire',sub:'Collection Esprit Libre',cat:'bienetre',tags:['mindset','business'],price:7.99,
-desc:'Trouve ta vraie motivation et définis clairement ce que tu désires — et pourquoi tu le veux.',
-chapters:['Le mindset de la réussite','Tes vraies motivations','La clarté du désir','Les croyances limitantes','L\'environnement','Les habitudes des 1%','La discipline','Investir en soi','Références','Plan d\'action']},
-
-{id:'habitudes-constance',name:'Les bonnes habitudes et la constance',sub:'Collection Esprit Libre',cat:'bienetre',tags:['mindset'],price:7.99,
-desc:'La réussite n\'est pas un objectif — c\'est mettre en place les bonnes habitudes pour avancer.',
-chapters:['Le pouvoir des habitudes','Le cycle habitude','Les micro-habitudes','La constance','L\'environnement','Le stacking','Les keystone habits','La discipline','Références','Tracker 30 jours']},
-
-{id:'manger-gras-maigrir',name:'Pourquoi manger gras pour maigrir ?',sub:'Collection Esprit Libre',cat:'bienetre',tags:['nutrition'],price:7.99,
-desc:'La science derrière les graisses saines — pourquoi le low-fat a échoué et comment bien manger.',
-chapters:['Le mythe du low-fat','Les types de graisses','Cétose et métabolisme','Les bonnes sources','Le ratio optimal','Recettes','Études cliniques','Erreurs courantes','Références','Plan alimentaire']},
-
-{id:'manger-sans-sucre',name:'Comment manger sans sucre ?',sub:'Collection Esprit Libre',cat:'bienetre',tags:['nutrition'],price:7.99,
-desc:'Élimine le sucre ajouté sans frustration — alternatives, recettes et science de l\'addiction.',
-chapters:['L\'addiction au sucre','Les sucres cachés','Alternatives naturelles','Lire les étiquettes','Sevrage progressif','Recettes sans sucre','Impact sur la peau','Énergie et humeur','Références','Plan 21 jours']},
-
-{id:'muscle-sous-glp1',name:'Éviter de perdre du muscle sous GLP-1',sub:'Collection Esprit Libre',cat:'bienetre',tags:['nutrition','sport'],price:7.99,
-desc:'Le guide essentiel pour préserver ta masse musculaire pendant un traitement GLP-1.',
-chapters:['Le problème musculaire','Protéines optimales','Résistance progressive','Timing des repas','Compléments','Études cliniques','Programme d\'entraînement','Erreurs courantes','Références','Plan semaine type']},
-
-{id:'protege-ton-temps',name:'Protège ton temps, ton attention',sub:'Collection Esprit Libre',cat:'bienetre',tags:['mindset','productivite'],price:7.99,
-desc:'Ton temps et ton attention sont tes ressources les plus précieuses — apprends à les protéger.',
-chapters:['L\'économie de l\'attention','Le deep work','La matrice d\'Eisenhower','Les voleurs de temps','Le batching','Les limites saines','La déconnexion','La productivité réelle','Références','Plan d\'action']},
-
-{id:'lancer-business',name:'Lancer son business à moindre coût',sub:'Collection Esprit Libre',cat:'bienetre',tags:['business'],price:7.99,
-desc:'Marketing digital, produits digitaux, TikTok Shop, UGC — lance ton activité sans gros budget.',
-chapters:['Le business digital','Trouver sa niche','Créer ses produits','Les plateformes','TikTok Shop','UGC e-commerce','Le marketing organique','Monétiser','Automatiser','Plan de lancement']},
-
-{id:'procrastination',name:'Contre la procrastination',sub:'Collection Esprit Libre',cat:'bienetre',tags:['mindset'],price:7.99,
-desc:'Agis sur ton mindset — comprends l\'auto-sabotage et dépasse tes blocages.',
-chapters:['Pourquoi on procrastine','L\'auto-sabotage','La peur de l\'échec','Le perfectionnisme','La règle des 2 minutes','Le momentum','L\'accountability','Les récompenses','Références','Plan anti-procrastination']},
-
-{id:'dreamboard',name:'Comment faire un dreamboard',sub:'Collection Esprit Libre',cat:'bienetre',tags:['mindset','manifestation'],price:7.99,
-desc:'Crée ta vision et manifeste ta réalité — la méthode scientifique du dreamboard.',
-chapters:['La visualisation créatrice','Le RAS (Réticulaire)','Définir tes objectifs','Choisir tes images','Construire ton board','Le placer stratégiquement','La routine quotidienne','Ajuster et évoluer','Références','Template MA VISION 2027']},
+// ========== PEPTIDE DATABASE ==========
+const peptides = [
+{id:"retatrutide",name:"Retatrutide",fullname:"Retatrutide (LY3437943)",cat:"Perte de poids",catClass:"perte",halflife:"~6 jours",cycle:"24-48 sem.",route:"inj",desc:"Premier triple agoniste GLP-1/GIP/Glucagon. Essai Phase 2 : -24,2% en 48 semaines.",dosage:"Titration : 0,5mg sem.1-4 → 12mg/sem. en entretien",effects:["Perte de poids superieure aux GLP-1 simples","Reduction de la steatose hepatique (MASLD -93%)","Triple action : appetit + metabolisme + graisse viscerale"],sides:["Nausees, vomissements (surtout en titration)","Diarrhee","Reduction d'appetit prononcee"],refs:["Jastreboff et al., NEJM 2023 — Phase 2 triple agoniste"],stacks:["Tirzepatide","5-Amino-1MQ","Tesofensine"]},
+{id:"ghk-cu",name:"GHK-Cu",fullname:"Glycyl-L-Histidyl-L-Lysine Copper",cat:"Anti-age / Peau",catClass:"antiage",halflife:"~30-60 min",cycle:"8-12 sem.",route:"inj",routeAlt:"topique",desc:"Tripeptide-cuivre naturel. Module 4000+ genes vers un profil plus jeune. Stimule collagene, elastine, reparation ADN.",dosage:"Injectable : 1-2mg SC/jour | Topique : serum 2% 2x/jour",effects:["Reprogrammation de 4000+ genes (Pickart 2012)","Stimulation collagene I, III, IV et elastine","Activation de 47 genes de reparation ADN","Proprietes antioxydantes (SOD, glutathion)"],sides:["Injectable : rare reaction au site","Topique : tres rarement irritation legere","Contre-indique : maladie de Wilson"],refs:["Pickart & Margolina, Int J Mol Sci 2012","Simeon et al., J Invest Dermatol 2000"],stacks:["BPC-157","TB-500","Epithalon"]},
+{id:"bpc-157",name:"BPC-157",fullname:"Body Protection Compound-157 (Arginine Salt)",cat:"Reparation",catClass:"reparation",halflife:"~4-6h",cycle:"4-6 sem.",route:"inj",routeAlt:"oral",desc:"Peptide isole du suc gastrique humain. 100+ etudes sur la reparation tissulaire, la neuroprotection et la protection GI.",dosage:"Injectable : 250-500mcg SC 1-2x/jour | Oral : 500mcg 2x/jour a jeun",effects:["Reparation tendons, ligaments, muscles, os","Protection de la muqueuse gastrique","Neuroprotection (systeme dopaminergique)","Angiogenese via la voie NO"],sides:["Profil de securite remarquablement favorable","Rares : legeres nausees (oral)","Rares : etourdissement"],refs:["Sikiric et al., Curr Neuropharmacol 2016","Sikiric et al., Curr Pharm Des 2011"],stacks:["TB-500","GHK-Cu","KPV"]},
+{id:"tb-500",name:"TB-500",fullname:"Thymosin Beta-4",cat:"Reparation",catClass:"reparation",halflife:"~2-3h",cycle:"4-8 sem.",route:"inj",desc:"Fragment synthetique de la Thymosine Beta-4. 800+ publications. Regeneration cardiaque, tendineuse et musculaire.",dosage:"Charge : 2,5mg SC 2x/sem. (4 sem.) | Maintien : 2,5mg 1x/sem.",effects:["Migration cellulaire (regulation de l'actine)","Angiogenese puissante","Activation des cellules souches residentes","Organisation du depot de collagene"],sides:["Reaction au site d'injection","Fatigue/lethargie les premiers jours","CI : cancer actif (angiogenese)"],refs:["Bock-Marquette et al., Nature 2004","Goldstein et al., Trends Mol Med 2005"],stacks:["BPC-157","GHK-Cu","KPV"]},
+{id:"semaglutide",name:"Semaglutide",fullname:"Semaglutide",cat:"Perte de poids",catClass:"perte",halflife:"~7 jours",cycle:"12-52 sem.",route:"inj",desc:"Agoniste GLP-1 (Ozempic/Wegovy). Essais STEP : -15% du poids. Cardioprotection (SELECT : -20% MACE).",dosage:"Titration : 0,25mg/sem. → 2,4mg/sem. sur 16-20 sem.",effects:["Perte de poids -15% (STEP 1)","Cardioprotection -20% MACE (SELECT)","Reduction appetit via hypothalamus","Amelioration HbA1c"],sides:["Nausees, vomissements (surtout en titration)","Constipation ou diarrhee","Risque de perte musculaire"],refs:["Wilding et al., NEJM 2021 (STEP 1)","Lincoff et al., NEJM 2023 (SELECT)"],stacks:["Tirzepatide","Retatrutide","CagriSema"]},
+{id:"tirzepatide",name:"Tirzepatide",fullname:"Tirzepatide (Mounjaro/Zepbound)",cat:"Perte de poids",catClass:"perte",halflife:"~5 jours",cycle:"12-52 sem.",route:"inj",desc:"Double agoniste GLP-1/GIP. SURMOUNT-1 : -22,5% en 72 sem. Bat le semaglutide en head-to-head (SURPASS-2).",dosage:"Titration : 2,5mg/sem. → 15mg/sem. sur 20 sem.",effects:["Perte de poids -22,5% (SURMOUNT-1)","Double action GLP-1 + GIP","Meilleure preservation musculaire vs sema","Amelioration MASLD"],sides:["Effets GI (nausees, diarrhee)","Hypoglycemie rare","Pancreatite (tres rare)"],refs:["Jastreboff et al., NEJM 2022 (SURMOUNT-1)"],stacks:["Semaglutide","Retatrutide","Tesofensine"]},
+{id:"epithalon",name:"Epithalon",fullname:"Epitalon (Ala-Glu-Asp-Gly)",cat:"Longevite",catClass:"antiage",halflife:"~2-3h",cycle:"10-20 jours, 2-3x/an",route:"inj",desc:"Tetrapeptide de l'ecole Khavinson. Active la telomerase, rallonge les telomeres. 40 ans de recherche russe.",dosage:"5-10mg SC/jour pendant 10-20 jours. Repeter 2-3x/an.",effects:["Activation de la telomerase (hTERT)","Allongement des telomeres","Restauration du rythme circadien","Production de melatonine endogene"],sides:["Profil tres favorable","Rares : reaction au site d'injection","Leger changement de sommeil (positif)"],refs:["Khavinson et al., Bull Exp Biol Med 2003","Anisimov et al., Biogerontology 2003"],stacks:["Thymalin","Pinealon","Humanin","MOTS-c"]},
+{id:"selank",name:"Selank",fullname:"Thr-Lys-Pro-Arg-Pro-Gly-Pro-Dap",cat:"Cognition / Anxiete",catClass:"cognition",halflife:"~2-5 min (IV)",cycle:"2-4 sem.",route:"nasal",desc:"Nootropique anxiolytique russe. Derive de la tuftsin. Module GABA, serotonine, dopamine et BDNF sans sedation.",dosage:"Nasal : 250-500mcg par narine, 2-3x/jour",effects:["Reduction de l'anxiete sans sedation","Augmentation du BDNF","Immunomodulation (derive de tuftsin)","Amelioration cognitive"],sides:["Profil tres favorable","Fatigue rare","Pas de dependance documentee"],refs:["Seredenin et al., Bull Exp Biol Med 2006"],stacks:["Semax","Pinealon","DSIP"]},
+{id:"semax",name:"Semax",fullname:"Met-Glu-His-Phe-Pro-Gly-Pro",cat:"Cognition",catClass:"cognition",halflife:"~5-15 min",cycle:"2-4 sem.",route:"nasal",desc:"Nootropique russe derive de l'ACTH(4-10). Augmente BDNF, NGF et les catecholamines cerebrales.",dosage:"Nasal : 200-600mcg par narine, 2-3x/jour",effects:["Augmentation BDNF et NGF","Neuroprotection post-AVC","Amelioration attention et memoire","Stimulant cognitif sans crash"],sides:["Irritation nasale legere","Maux de tete rares","Irritabilite a haute dose"],refs:["Ashmarin et al., Neurosci Behav Physiol 2005"],stacks:["Selank","P21","Dihexa"]},
+{id:"pt-141",name:"PT-141",fullname:"Bremelanotide",cat:"Sante sexuelle",catClass:"sexual",halflife:"~2,7h",cycle:"A la demande",route:"inj",desc:"Approuve FDA 2019 (Vyleesi). Agit au niveau central (cerveau, MC4R), pas peripherique. Pour hommes ET femmes.",dosage:"1,75mg SC 45min avant l'activite. Max 8x/mois.",effects:["Augmentation du desir (action centrale)","Efficace hommes ET femmes","Essais RECONNECT (femmes)","Independant de la circulation sanguine"],sides:["Nausees (frequentes)","Flush/rougeur","Augmentation temporaire de la PA"],refs:["Kingsberg et al., Obstet Gynecol 2019 (RECONNECT)"],stacks:["Oxytocin","Kisspeptin"]},
+{id:"mk-677",name:"MK-677",fullname:"Ibutamoren Mesylate",cat:"GH / Secretagogue oral",catClass:"gh",halflife:"~4-6h (effet 24h)",cycle:"8-16 sem.",route:"oral",desc:"Le SEUL secretagogue de GH oral. Mime la ghreline. Augmente GH et IGF-1 sans injection.",dosage:"10-25mg oral 1x/jour (le soir de preference)",effects:["Augmentation GH et IGF-1","Amelioration sommeil profond +50%","Amelioration de la densite osseuse","Recuperation musculaire"],sides:["Augmentation de l'appetit (mimetique ghreline)","Retention d'eau","Resistance a l'insuline potentielle","Engourdissements/fourmillements"],refs:["Nass et al., J Clin Endocrinol Metab 2008"],stacks:["CJC-1295 + Ipamorelin","Tesamorelin"]},
+{id:"cjc-ipa",name:"CJC-1295 + Ipamorelin",fullname:"Mod GRF 1-29 + Ipamorelin Acetate",cat:"Hormone de croissance",catClass:"gh",halflife:"~30 min / ~2h",cycle:"8-12 sem.",route:"inj",desc:"Le duo GH le plus populaire. CJC stimule la liberation de GH, Ipamorelin amplifie le signal. Pulsatilite preservee.",dosage:"100mcg CJC + 200mcg Ipa SC le soir au coucher. 5j/7.",effects:["Augmentation de la GH endogene pulsatile","Amelioration sommeil profond","Reparation tissulaire acceleree","Reduction de la graisse viscerale"],sides:["Flush/rougeur transitoire","Fatigue initiale","Retention d'eau legere"],refs:["Teichman et al., J Clin Endocrinol Metab 2006"],stacks:["MK-677","Tesamorelin","GHRP-2/6"]},
+{id:"dsip",name:"DSIP",fullname:"Delta Sleep-Inducing Peptide",cat:"Sommeil",catClass:"sommeil",halflife:"~15-25 min",cycle:"2-4 sem.",route:"inj",desc:"Peptide inducteur de sommeil delta (profond). Decouverte dans le liquide cephalorachidien de lapin endormi.",dosage:"100-200mcg SC 30-60 min avant le coucher",effects:["Induction du sommeil delta (profond)","Modulation du cortisol","Proprietes analgesiques","Pas de somnolence matinale (vs benzodiazepines)"],sides:["Profil tres favorable","Maux de tete rares","Pas de dependance documentee"],refs:["Schneider-Helmert, Eur Neurol 1984"],stacks:["Pinealon","Selank","Epithalon"]},
+{id:"kpv",name:"KPV",fullname:"Lysine-Proline-Valine",cat:"Anti-inflammatoire",catClass:"reparation",halflife:"~1-2h",cycle:"4-8 sem.",route:"inj",routeAlt:"oral",desc:"Tripeptide fragment de l'alpha-MSH. Puissant anti-inflammatoire via inhibition NF-kB. Transport intestinal PepT1.",dosage:"Injectable : 200-500mcg SC/jour | Oral : 500mcg 2x/jour",effects:["Inhibition NF-kB (voie inflammatoire majeure)","Transport actif intestinal via PepT1","Anti-inflammatoire sans immunosuppression","Efficace dans MICI, Crohn, colite"],sides:["Profil tres favorable","Legere fatigue rare","Pas d'immunosuppression significative"],refs:["Brzoska et al., J Biol Chem 2008"],stacks:["BPC-157","TB-500","LL-37"]},
+{id:"wolverine",name:"Wolverine",fullname:"Stack TB-500 + BPC-157",cat:"Stack Regeneration",catClass:"stack",halflife:"Variable",cycle:"4-12 sem.",route:"inj",desc:"Le protocole de regeneration ultime. TB-500 recrute et construit, BPC-157 protege et repare. Synergie sur les 3 phases de guerison.",dosage:"TB-500 : 2,5mg 2x/sem. | BPC-157 : 250-500mcg 2x/jour",effects:["Couverture complete des 3 phases de guerison","Double angiogenese complementaire","Reparation systemique + locale","Variantes : sportive, intestinale, post-chirurgicale"],sides:["Voir fiches individuelles TB-500 et BPC-157"],refs:["Voir fiches TB-500 et BPC-157"],stacks:["GHK-Cu (optionnel)","CJC-1295+Ipamorelin"]},
+{id:"glow",name:"Glow",fullname:"Stack GHK-Cu + BPC-157 + TB-500",cat:"Stack Beaute",catClass:"stack",halflife:"Variable",cycle:"8-12 sem.",route:"inj",routeAlt:"topique",desc:"Le protocole beaute cellulaire. GHK-Cu reprogramme, BPC-157 protege, TB-500 vascularise. Eclat de l'interieur.",dosage:"GHK-Cu : serum 2% + 1-2mg SC | BPC-157 : 250mcg oral | TB-500 : 2,5mg 1-2x/sem.",effects:["Reprogrammation genique vers profil jeune","Reparation axe intestin-peau","Reconstruction de la microcirculation cutanee","Stimulation collagene, elastine, HA"],sides:["Voir fiches individuelles GHK-Cu, BPC-157, TB-500"],refs:["Voir fiches GHK-Cu, BPC-157, TB-500"],stacks:["Snap-8","Matrixyl","NMN"]},
+{id:"klow",name:"Klow",fullname:"Stack GHK-Cu + BPC-157 + TB-500 + KPV",cat:"Stack Anti-inflammatoire",catClass:"stack",halflife:"Variable",cycle:"4-8 sem.",route:"inj",desc:"Le stack anti-inflammatoire et reparation complet. 4 peptides pour inflammation + reparation + regeneration + reprogrammation.",dosage:"GHK-Cu 1-2mg + BPC-157 250-500mcg + TB-500 2,5mg + KPV 200-500mcg",effects:["Quadruple couverture : inflammation, reparation, regeneration, reprogrammation","Variantes : intestinale, articulaire, cutanee, post-chirurgicale","GHK-Cu reprogramme, BPC-157 repare, TB-500 construit, KPV eteint l'inflammation"],sides:["Voir fiches individuelles de chaque peptide"],refs:["Voir fiches GHK-Cu, BPC-157, TB-500, KPV"],stacks:["Wolverine (version simplifiee)","Glow (version beaute)"]},
+{id:"nad",name:"NAD+",fullname:"Nicotinamide Adenine Dinucleotide",cat:"Longevite / Energie",catClass:"antiage",halflife:"~2-4h",cycle:"8-12 sem.",route:"inj",routeAlt:"oral",desc:"Coenzyme essentiel present dans toutes les cellules. Active les sirtuines (SIRT1-7). Decline de 50% entre 25 et 50 ans.",dosage:"Oral (NMN) : 250-500mg/jour | SC : 50-100mg/jour | IV : 250-500mg (perfusion)",effects:["Activation des sirtuines SIRT1-7","Augmentation energie cellulaire (ATP)","Reparation de l'ADN","Amelioration fonction mitochondriale"],sides:["IV : flush, nausees pendant perfusion","Oral NMN : bien tolere","SC : reaction site d'injection"],refs:["Yoshino et al., Cell Metab 2018"],stacks:["Epithalon","MOTS-c","SS-31","Humanin"]},
+{id:"mots-c",name:"MOTS-c",fullname:"Mitochondrial ORF of 12S rRNA-c",cat:"Mitochondries / Energie",catClass:"antiage",halflife:"~4-6h",cycle:"4-8 sem.",route:"inj",desc:"Peptide mitochondrial — 'l'exercice en seringue'. Active AMPK. Encode dans l'ADN mitochondrial (Lee 2015).",dosage:"5-10mg SC 3-5x/semaine",effects:["Activation AMPK (mimique l'exercice)","Amelioration sensibilite insuline","Reduction graisse viscerale","Protection metabolique"],sides:["Reaction site d'injection","Legere fatigue initiale","Hypoglycemie rare"],refs:["Lee et al., Cell Metab 2015"],stacks:["SS-31","Humanin","NAD+","Epithalon"]},
+{id:"ss-31",name:"SS-31",fullname:"Elamipretide (D-Arg-Dmt-Lys-Phe-NH2)",cat:"Mitochondries / Cardioprotection",catClass:"antiage",halflife:"~4-6h",cycle:"4-8 sem.",route:"inj",desc:"Bouclier de la cardiolipine mitochondriale. Se concentre 5000x dans les mitochondries. Essais TAZPOWER.",dosage:"10-40mg SC/jour",effects:["Protection de la cardiolipine","Concentration 5000x dans mitochondries","Restauration chaine respiratoire","Cardioprotection (essais TAZPOWER)"],sides:["Reaction site d'injection","Rares : maux de tete"],refs:["Szeto, Br J Pharmacol 2014","Reid Thompson et al., JACC HF 2024 (TAZPOWER)"],stacks:["MOTS-c","Humanin","NAD+","Epithalon"]},
+{id:"aod-9604",name:"AOD-9604",fullname:"Anti-Obesity Drug 9604",cat:"Perte de graisse",catClass:"perte",halflife:"~30-60 min",cycle:"8-12 sem.",route:"inj",desc:"Fragment 176-191 de la GH modifie. Lipolyse sans les effets secondaires de la GH (pas d'impact glycemie/IGF-1).",dosage:"250-500mcg SC/jour (le matin a jeun)",effects:["Lipolyse ciblee","Pas d'impact sur glycemie ou IGF-1","Peut cibler la graisse abdominale","Approuve TGA Australie (oral, arthrose)"],sides:["Reaction site d'injection","Maux de tete rares","Profil favorable"],refs:["Heffernan et al., Obes Res 2001"],stacks:["5-Amino-1MQ","CJC-1295+Ipamorelin","Tesofensine"]},
+{id:"ll-37",name:"LL-37",fullname:"Cathelicidin Antimicrobial Peptide",cat:"Immunite / Antimicrobien",catClass:"immunite",halflife:"~4-6h",cycle:"4-8 sem.",route:"inj",desc:"Peptide antimicrobien humain (cathelicidine). Large spectre : bacteries, virus, champignons. Anti-biofilm. Lien vitamine D.",dosage:"50-100mcg SC/jour",effects:["Spectre antimicrobien large","Destruction des biofilms","Immunomodulation (recrutement neutrophiles)","Production stimulee par la vitamine D"],sides:["Douleur au site d'injection","Rougeur locale","CI : maladies auto-immunes actives"],refs:["Vandamme et al., Cell Immunol 2012"],stacks:["Thymosin Alpha-1","KPV","BPC-157"]},
+{id:"oxytocin",name:"Oxytocin",fullname:"Oxytocin",cat:"Lien social",catClass:"cognition",halflife:"~3-5 min",cycle:"2-4 sem.",route:"inj",routeAlt:"nasal",desc:"'Hormone de l'amour'. Lien social, anti-stress (cortisol), regeneration musculaire (Elabd 2014), cardioprotection.",dosage:"Nasal : 20-40 UI 1-2x/jour | SC : 10-20 UI au besoin",effects:["Augmentation confiance sociale (Kosfeld 2005)","Reduction cortisol et stress","Regeneration musculaire (Elabd 2014)","Cardioprotection"],sides:["Nasal : irritation nasale","Maux de tete","CI : grossesse (contractions)"],refs:["Kosfeld et al., Nature 2005","Elabd et al., Nature Communications 2014"],stacks:["Selank","PT-141","Kisspeptin"]},
+{id:"pinealon",name:"Pinealon",fullname:"Pinealon (Glu-Asp-Arg)",cat:"Sommeil / Neuroprotection",catClass:"sommeil",halflife:"~1-2h",cycle:"10-20 jours",route:"oral",desc:"Tripeptide bioregulateur russe (ecole Khavinson). Restaure la glande pineale et la production de melatonine endogene.",dosage:"10-20mg oral ou sublingual/jour pendant 10-20 jours",effects:["Restauration production melatonine endogene","Neuroprotection corticale","Amelioration sommeil sans somnolence","Regule le rythme circadien"],sides:["Profil tres favorable","Pas de somnolence diurne","Pas de dependance"],refs:["Khavinson et al., Peptides 2003"],stacks:["Epithalon","DSIP","Thymalin"]},
+{id:"dihexa",name:"Dihexa",fullname:"N-hexanoic-Tyr-Ile-(6) aminohexanoic amide",cat:"Cognition / BDNF",catClass:"cognition",halflife:"~6-12h",cycle:"2-4 sem.",route:"oral",desc:"Le nootropique le plus puissant. 10^7x plus actif que le BDNF sur la spinogenese. Systeme HGF/c-Met.",dosage:"10-20mg oral ou sublingual/jour",effects:["10 millions de fois plus actif que BDNF","Augmentation spinogenese hippocampique","Systeme HGF/c-Met","Anti-Alzheimer (cible amyloide ET tau)"],sides:["Données limitees chez l'homme","Maux de tete potentiels","Prudence : puissance extreme"],refs:["McCoy et al., Neurobiol Learn Mem 2013"],stacks:["Semax","Selank","P21","Cerebrolysin"]},
+{id:"humanin",name:"Humanin",fullname:"Humanin (HN)",cat:"Longevite / Neuroprotection",catClass:"antiage",halflife:"~30 min",cycle:"4-8 sem.",route:"inj",desc:"Peptide mitochondrial decouvert dans cerveau resistant a Alzheimer. Centenaires ont des taux eleves (Muzumdar 2009).",dosage:"1-5mg SC/jour (analogues : HNG, HNGF6A)",effects:["Anti-apoptose via JAK2/STAT3","Cardioprotection (atherosclerose -50%)","Neuroprotection (anti-Alzheimer)","Centenaires : taux eleves"],refs:["Hashimoto et al., PNAS 2001","Muzumdar et al., Aging Cell 2009"],stacks:["MOTS-c","SS-31","NAD+","Epithalon"]},
+{id:"thymalin",name:"Thymalin",fullname:"Thymalin (extrait thymique)",cat:"Immunite / Anti-age",catClass:"immunite",halflife:"~2-3h",cycle:"10 jours, 2x/an",route:"inj",desc:"Bioregulateur thymique de Khavinson. 40+ ans, 15M patients en Russie. Essai 15 ans : mortalite -50% avec Thymalin+Epithalon.",dosage:"10mg IM/jour pendant 10 jours. Repeter 2x/an.",effects:["Restauration ratio CD4/CD8","Activation cellules NK","Essai 15 ans : mortalite -50% (avec Epithalon)","Restauration de l'immunite liee a l'age"],sides:["Profil favorable","Douleur IM (utiliser SC si possible)","Reactions allergiques rares"],refs:["Khavinson & Morozov, Gerontology 2003"],stacks:["Epithalon","Thymosin Alpha-1","Pinealon"]},
+{id:"tesamorelin",name:"Tesamorelin",fullname:"Tesamorelin Acetate (Egrifta)",cat:"GH / Graisse viscerale",catClass:"gh",halflife:"~26-38 min",cycle:"8-12 sem.",route:"inj",desc:"Seul analogue GHRH approuve FDA (Egrifta). Graisse viscerale -15%. Cognition (Baker 2019). Preserve la pulsatilite GH.",dosage:"2mg SC/jour (abdomen)",effects:["Reduction graisse viscerale -15%","Reduction foie gras -32% (MASLD)","Amelioration cognitive chez les ages (Baker 2019)","Preserve la GH pulsatile endogene"],sides:["Reaction site d'injection","Arthralgie","Oedeme peripherique"],refs:["Falutz et al., NEJM 2007","Baker et al., JAMA Neurol 2019"],stacks:["CJC-1295+Ipamorelin","MK-677","AOD-9604"]},
+{id:"5-amino",name:"5-Amino-1MQ",fullname:"5-Amino-1-Methylquinolinium",cat:"Perte de graisse",catClass:"perte",halflife:"~4-6h",cycle:"4-8 sem.",route:"oral",routeAlt:"inj",desc:"Inhibiteur NNMT. Perte de graisse sans supprimer l'appetit. Augmente NAD+. Preservation musculaire excellente.",dosage:"Oral : 50-100mg 1-2x/jour | Injectable : 50mg SC/jour",effects:["Inhibition NNMT (enzyme qui stocke la graisse)","Augmentation NAD+ cellulaire","Perte de graisse sans suppression d'appetit","Preservation musculaire superieure"],sides:["Bien tolere","Legere irritation gastrique (oral)","Donnees humaines limitees"],refs:["Neelakantan et al., Biochem Pharmacol 2017"],stacks:["AOD-9604","Tesofensine","Semaglutide"]},
+{id:"pe-22-28",name:"PE-22-28",fullname:"Spadin analogue PE-22-28",cat:"Cognition / Cheveux",catClass:"cognition",halflife:"~2-4h",cycle:"2-4 sem.",route:"inj",desc:"Peptide capillaire derive du PEDF. Active les cellules souches folliculaires via Wnt/beta-catenine. Sans action hormonale.",dosage:"Injectable : 1-2mg SC/jour dans le cuir chevelu | Topique : serum 0.1%",effects:["Activation cellules souches folliculaires","Voie Wnt/beta-catenine (non hormonale)","Efficace hommes ET femmes","Antidepresseur via TREK-1"],sides:["Douleur au site d'injection (cuir chevelu)","Rougeur locale","Donnees cliniques limitees"],refs:["Djillani et al., Pharmacol Ther 2019"],stacks:["GHK-Cu","BPC-157","Follistatin 344"]},
+{id:"melanotan-ii",name:"Melanotan II",fullname:"Melanotan-II",cat:"Pigmentation / Sexuel",catClass:"sexual",halflife:"~33 min",cycle:"2-4 sem. charge",route:"inj",desc:"Peptide du bronzage (agoniste melanocortinique). Melanogenese sans UV. Effets secondaires sur la libido et l'appetit.",dosage:"Charge : 0,25-0,5mg SC/jour pendant 2-4 sem. | Maintien : 0,5mg 1-2x/sem.",effects:["Bronzage sans exposition UV","Augmentation libido (MC4R)","Reduction de l'appetit","Protection contre dommages UV"],sides:["Nausees (frequentes debut)","Flush facial","Erections spontanees","Risque potentiel nevi/melanome"],refs:["Dorr et al., Arch Dermatol 2004"],stacks:["PT-141","Afamelanotide"]},
+{id:"cerebrolysin",name:"Cerebrolysin",fullname:"Cerebrolysin (complexe neuropeptidique)",cat:"Neuroprotection",catClass:"cognition",halflife:"~heures",cycle:"10-20 jours",route:"inj",desc:"Complexe neuropeptidique derive du cerveau porcin. Approuve dans 50+ pays. Essais CASTA (AVC), CAPTAIN (TBI), Alzheimer.",dosage:"5-30mL IM ou IV/jour pendant 10-20 jours. Repeter 2-4x/an.",effects:["Mime BDNF, NGF, CNTF, GDNF","Neuroprotection post-AVC (essai CASTA)","Amelioration cognitive Alzheimer","Reparation traumatisme cerebral (CAPTAIN)"],sides:["Vertiges","Maux de tete","Agitation (rare)"],refs:["Muresanu et al., J Neurol Sci 2012 (CASTA)","Zhang et al., J Neurol Sci 2016 (CAPTAIN)"],stacks:["Semax","Selank","Dihexa","P21"]},
+{id:"follistatin",name:"Follistatin 344",fullname:"Follistatin-344",cat:"Muscle",catClass:"gh",halflife:"~2-3h",cycle:"10-30 jours",route:"inj",desc:"Inhibiteur de myostatine. Libere le potentiel musculaire. McPherron 1997 (Nature). Gene therapy Mendell 2015.",dosage:"100mcg SC/jour pendant 10-30 jours",effects:["Inhibition de la myostatine","Augmentation masse musculaire","Anti-sarcopenie (preservation musculaire agee)","Potentiel regeneratif"],sides:["Donnees humaines tres limitees","Risque theorique de croissance non selective","Douleur site d'injection"],refs:["McPherron et al., Nature 1997","Mendell et al., Mol Ther 2015"],stacks:["IGF-1 LR3","MK-677","CJC-1295+Ipamorelin"]},
+{id:"kisspeptin",name:"Kisspeptin",fullname:"Kisspeptin-10 / Kisspeptin-54",cat:"Hormones / Fertilite",catClass:"sexual",halflife:"~28 min",cycle:"2-4 sem.",route:"inj",desc:"Maitre regulateur de l'axe HPG. Dhillo 2005 (LH x70). FIV sans SHO. Alternative a la TRT preservant la spermatogenese.",dosage:"Kisspeptin-10 : 1-10mcg/kg IV ou SC | KP-54 : 6,4nmol/kg SC",effects:["Stimulation LH x70 (Dhillo 2005)","Declenchement ovulation FIV sans SHO (Jayasena 2014)","Preserve la spermatogenese (vs TRT)","Augmentation testosterone endogene"],sides:["Flush facial","Maux de tete","Demi-vie tres courte"],refs:["Dhillo et al., J Clin Endocrinol Metab 2005","Jayasena et al., J Clin Invest 2014"],stacks:["PT-141","Oxytocin","hCG"]},
+{id:"vip",name:"VIP",fullname:"Vasoactive Intestinal Peptide",cat:"CIRS / Neuroprotection",catClass:"immunite",halflife:"~1-2 min (IV)",cycle:"4-8 sem.",route:"inj",routeAlt:"nasal",desc:"Protocole CIRS/mold illness de Shoemaker (etape 12). Immunomodulation Th1/Th2/Treg. Neuroprotection. Hypertension pulmonaire.",dosage:"Nasal : 50mcg par narine 4x/jour | SC : 50-100mcg 1-2x/jour",effects:["Immunomodulation Th1/Th2/Treg","Protocole Shoemaker etape 12 (CIRS)","Neuroprotection puissante","Reduction hypertension pulmonaire"],sides:["Diarrhee (effet VIP intestinal)","Hypotension","Flush facial"],refs:["Shoemaker & Schaller, Neurotoxicol Teratol 2007"],stacks:["BPC-157","KPV","LL-37"]},
+{id:"igf1-lr3",name:"IGF-1 LR3",fullname:"Insulin-like Growth Factor-1 Long R3",cat:"Muscle / Croissance",catClass:"gh",halflife:"~20-30h",cycle:"4-6 sem.",route:"inj",desc:"Version longue duree de l'IGF-1 (demi-vie 20-30h vs 15 min). Hyperplasie musculaire. Interdit WADA.",dosage:"20-80mcg SC ou IM/jour (post-entrainement). Max 50 jours.",effects:["Hyperplasie musculaire (nouvelles fibres permanentes)","Demi-vie 100x superieure a l'IGF-1","Anti-catabolisme puissant","Sensibilite insuline amelioree localement"],sides:["Hypoglycemie (RISQUE MAJEUR)","Croissance non selective (risque tumoral)","Douleur articulaire","Interdit WADA"],refs:["Francis et al., J Mol Endocrinol 1992"],stacks:["MK-677","CJC-1295+Ipamorelin","Follistatin 344"]},
+{id:"tesofensine",name:"Tesofensine",fullname:"Tesofensine",cat:"Perte de poids",catClass:"perte",halflife:"~200h",cycle:"24 sem.",route:"oral",desc:"Inhibiteur triple recaptage (dopamine/serotonine/noradrenaline). Decouverte accidentelle (essai Alzheimer). TIPO-1 : -12,8%.",dosage:"0,25-0,5mg oral 1x/jour",effects:["Triple inhibition recaptage DA/5-HT/NA","Perte de poids -12,8% (TIPO-1)","Reduction appetit + augmentation metabolisme","100% oral, pas d'injection"],sides:["Augmentation frequence cardiaque","Insomnie","Bouche seche","CONTRE-INDIQUE avec ISRS/IMAO"],refs:["Astrup et al., Lancet 2008 (TIPO-1)"],stacks:["5-Amino-1MQ","AOD-9604","Semaglutide"]},
+{id:"snap-8",name:"Snap-8",fullname:"Acetyl Octapeptide-3",cat:"Beaute / Anti-rides",catClass:"beaute",halflife:"Topique",cycle:"Continu",route:"topique",desc:"Octapeptide 'Botox topique' (inhibition SNARE). Rides d'expression -63% en 28 jours.",dosage:"Serum 3-10% 2x/jour sur zones ciblees (front, yeux, bouche)",effects:["Inhibition complexe SNARE","Rides d'expression -63% en 28 jours","Version amelioree d'Argireline","Sans injection, sans douleur"],sides:["Tres bien tolere","Irritation rare","Pas d'effet systemique"],refs:["Lipotec data, in vitro studies"],stacks:["Leuphasyl","Matrixyl","Syn-Ake"]},
+{id:"p21",name:"P21",fullname:"P21 (derive CNTF)",cat:"Cognition / BDNF",catClass:"cognition",halflife:"~heures",cycle:"2-4 sem.",route:"inj",desc:"Derive du CNTF sans les effets secondaires. BDNF + neurogenese hippocampique. Anti-Alzheimer (amyloide ET tau).",dosage:"1-5mg SC/jour ou intranasale",effects:["Augmentation BDNF hippocampique","Neurogenese (nouvelles cellules)","Anti-amyloide ET anti-tau","Sans les effets secondaires du CNTF"],sides:["Donnees humaines limitees","Irritation nasale (intranasale)","Maux de tete potentiels"],refs:["Bolognin et al., Neurobiol Dis 2014"],stacks:["Semax","Selank","Dihexa","Cerebrolysin"]},
+{id:"pps",name:"PPS",fullname:"Pentosan Polysulfate Sodium",cat:"Articulations",catClass:"reparation",halflife:"~24h",cycle:"4-8 sem.",route:"inj",routeAlt:"oral",desc:"Regenerateur de cartilage (40 ans en veterinaire). Approuve FDA pour cystite. Anti-MMP + pro-proteoglycane.",dosage:"Injectable : 2-3mg/kg SC ou IM 2x/sem. | Oral : 100mg 3x/jour",effects:["Regeneration de la matrice cartilagineuse","Inhibition des MMP destructrices","Stimulation acide hyaluronique synovial","Ghosh 1992 : cartilage quasi-normal"],sides:["Oral longue duree : alerte retinienne (Elmiron)","Ecchymoses (anticoagulant leger)","Nausees"],refs:["Ghosh et al., Semin Arthritis Rheum 1992"],stacks:["BPC-157","TB-500","GHK-Cu"]},
+{id:"matrixyl",name:"Matrixyl 3000",fullname:"Palmitoyl Tripeptide-1 + Palmitoyl Tetrapeptide-7",cat:"Beaute / Collagene",catClass:"beaute",halflife:"Topique",cycle:"Continu",route:"topique",desc:"Peptide signal matrikine. +100% collagene in vitro. 2 composants complementaires. Compatible peau sensible.",dosage:"Serum 3-5% 2x/jour sur visage et cou",effects:["Stimulation collagene I +100% (in vitro)","Double action : construction + anti-inflammation","Compatible peau sensible","Alternative au retinol sans irritation"],sides:["Tres bien tolere","Irritation extremement rare"],refs:["Sederma/Croda clinical data"],stacks:["GHK-Cu","Snap-8","Syn-Ake","Leuphasyl"]},
+{id:"liraglutide",name:"Liraglutide",fullname:"Liraglutide (Saxenda/Victoza)",cat:"Perte de poids",catClass:"perte",halflife:"~13h",cycle:"12-52 sem.",route:"inj",desc:"Premier GLP-1 quotidien. Programme SCALE (-8%). LEADER (cardioprotection). Seul GLP-1 approuve adolescents 12+.",dosage:"Titration : 0,6mg/jour → 3mg/jour sur 5 sem.",effects:["Perte de poids -8% (SCALE)","Cardioprotection -13% MACE (LEADER)","15 ans de recul clinique","Approuve adolescents 12+"],sides:["Nausees, vomissements","Diarrhee","Pancreatite (rare)"],refs:["Pi-Sunyer et al., NEJM 2015 (SCALE)","Marso et al., NEJM 2016 (LEADER)"],stacks:["Semaglutide","Tirzepatide","Tesofensine"]},
+{id:"hexarelin",name:"Hexarelin",fullname:"Hexarelin Acetate",cat:"GH / Cardioprotection",catClass:"gh",halflife:"~70 min",cycle:"4-8 sem.",route:"inj",desc:"GHRP le plus puissant. Cardioprotecteur via CD36 (independant de la GH). Desensibilisation rapide en 4-8 sem.",dosage:"1-2mcg/kg SC 2-3x/jour (a jeun)",effects:["GHRP le plus puissant (liberation GH)","Cardioprotection via CD36 (independante GH)","Augmentation IGF-1","Desensibilisation rapide (rotation necessaire)"],sides:["Augmentation cortisol et prolactine","Desensibilisation en 4-8 sem.","Retention d'eau"],refs:["Bisi et al., J Clin Endocrinol Metab 1999"],stacks:["CJC-1295","Mod GRF 1-29","Tesamorelin"]},
+{id:"ghrp-2-6",name:"GHRP-2 / GHRP-6",fullname:"Growth Hormone Releasing Peptides 2 & 6",cat:"Hormone de croissance",catClass:"gh",halflife:"~15-60 min",cycle:"8-12 sem.",route:"inj",desc:"Les deux classiques GH secretagogues. GHRP-2 : plus propre, moins d'appetit. GHRP-6 : stimule fortement la faim (ghreline).",dosage:"100-300mcg SC 2-3x/jour (a jeun, avant repas ou au coucher)",effects:["Stimulation puissante de la GH endogene","GHRP-6 : augmentation appetit (ideal pour prise de masse)","GHRP-2 : liberation GH plus propre","Meilleur sommeil profond"],sides:["GHRP-6 : faim intense","Retention d'eau","Augmentation cortisol/prolactine (surtout GHRP-2)"],refs:["Bowers et al., Endocr Rev 1991"],stacks:["CJC-1295","Mod GRF 1-29","MK-677"]},
+{id:"mod-grf",name:"Mod GRF 1-29",fullname:"Modified GRF(1-29) / CJC-1295 sans DAC",cat:"Hormone de croissance",catClass:"gh",halflife:"~30 min",cycle:"8-12 sem.",route:"inj",desc:"Analogue GHRH a courte action. Pulsatilite preservee (vs CJC-1295 DAC). Toujours utilise avec un GHRP.",dosage:"100mcg SC 2-3x/jour (combine avec GHRP)",effects:["Stimulation GH pulsatile naturelle","Preservation du feedback negatif","Synergie GHRH+GHRP = liberation GH x10","Demi-vie courte = pulsatilite physiologique"],sides:["Flush facial transitoire","Maux de tete","Fatigue legere"],refs:["Teichman et al., J Clin Endocrinol Metab 2006"],stacks:["GHRP-2/6","Hexarelin","Ipamorelin"]},
+{id:"syn-ake",name:"Syn-Ake",fullname:"Dipeptide Diaminobutyroyl Benzylamide Diacetate",cat:"Beaute / Anti-rides",catClass:"beaute",halflife:"Topique",cycle:"Continu",route:"topique",desc:"'Venin de serpent' synthetique. Blocage neuromusculaire post-synaptique (nAChR). Rides -52% en 28 jours.",dosage:"Serum 1-4% 2x/jour sur zones d'expression",effects:["Blocage recepteurs nAChR (like venom)","Rides d'expression -52% en 28 jours","Mecanisme different de Snap-8","Complementaire Snap-8/Leuphasyl"],sides:["Tres bien tolere","Irritation rare","Pas d'effet systemique"],refs:["Pentapharm clinical data 2005"],stacks:["Snap-8","Leuphasyl","Matrixyl","GHK-Cu"]},
+{id:"leuphasyl",name:"Leuphasyl",fullname:"Pentapeptide-18",cat:"Beaute / Anti-rides",catClass:"beaute",halflife:"Topique",cycle:"Continu",route:"topique",desc:"Amplifie Snap-8 de +25%. Pre-synaptique (bloque la liberation d'acetylcholine). Protocole Quad Block.",dosage:"Serum 2-5% 2x/jour (combine avec Snap-8)",effects:["Amplification Snap-8 de +25%","Blocage pre-synaptique acetylcholine","Protocole Quad Block (Snap-8+Syn-Ake+Leuphasyl+Argireline)","Compatible toutes peaux"],sides:["Profil excellent","Aucun effet secondaire connu"],refs:["Lipotec formulation data"],stacks:["Snap-8","Syn-Ake","Matrixyl","GHK-Cu"]},
+{id:"survodutide",name:"Survodutide",fullname:"Survodutide (BI 456906)",cat:"Perte de poids / Foie",catClass:"perte",halflife:"~6 jours",cycle:"24-48 sem.",route:"inj",desc:"Double agoniste GLP-1/Glucagon. Champion de la steatose hepatique (-86% resolution MASH). Phase 3 en cours.",dosage:"Titration : 0,6mg/sem. → 4,8mg/sem.",effects:["Resolution MASH 83-86% (Phase 2)","Perte de poids -18,7% (Phase 2)","Double action : GLP-1 (appetit) + Glucagon (foie/graisse)","Fibrose hepatique amelioree"],sides:["Nausees, vomissements","Diarrhee","Reduction appetit prononcee"],refs:["Sanyal et al., NEJM 2024 (Phase 2 MASH)"],stacks:["Semaglutide","Tirzepatide","Retatrutide"]},
+{id:"orforglipron",name:"Orforglipron",fullname:"Orforglipron (Eli Lilly)",cat:"Perte de poids / Oral",catClass:"perte",halflife:"~25-50h",cycle:"24-52 sem.",route:"oral",desc:"Premier GLP-1 100% oral non-peptidique. ACHIEVE-1 : -14,7%. La fin des injections.",dosage:"Titration : 3mg/jour → 36 ou 45mg/jour",effects:["GLP-1 oral sans injection (-14,7%)","Molecule non-peptidique (stable a l'acide)","Une prise par jour au petit-dejeuner","Phase 3 en cours (ACHIEVE)"],sides:["Nausees (surtout en titration)","Diarrhee","Vomissements"],refs:["Wharton et al., NEJM 2023 (Phase 2)"],stacks:["Semaglutide","Tirzepatide","Tesofensine"]},
+{id:"cagrisema",name:"CagriSema",fullname:"Cagrilintide + Semaglutide (Novo Nordisk)",cat:"Perte de poids",catClass:"perte",halflife:"~7 jours",cycle:"24-68 sem.",route:"inj",desc:"GLP-1 + Amyline dans un seul stylo. Record -22,7%. Bat le tirzepatide en head-to-head (REDEFINE-4).",dosage:"Cagrilintide 2,4mg + Semaglutide 2,4mg SC 1x/sem.",effects:["Perte de poids record -22,7% (REDEFINE-1)","Bat tirzepatide en head-to-head (REDEFINE-4)","Double mecanisme GLP-1 + amyline","Preservation musculaire amelioree"],sides:["Nausees, vomissements","Diarrhee","Memes profil que semaglutide seul"],refs:["Frias et al., NEJM 2024 (REDEFINE)"],stacks:["Semaglutide","Tirzepatide","Retatrutide"]},
+{id:"thymosin-b4",name:"Thymosin Beta-4",fullname:"Thymosin Beta-4 (complete, 43 AA)",cat:"Reparation",catClass:"reparation",halflife:"~2-3h",cycle:"4-8 sem.",route:"inj",desc:"La molecule-mere du TB-500 (43 acides amines complets vs fragment). Nature 2004 (regeneration cardiaque).",dosage:"2,5-5mg SC 2x/sem. (charge) puis 1x/sem.",effects:["Toutes les proprietes du TB-500","43 AA complets (TB-500 = fragment)","Regeneration cardiaque (Bock-Marquette 2004)","Migration cellulaire + angiogenese + anti-fibrose"],sides:["Similaires au TB-500","Fatigue initiale","CI : cancer actif"],refs:["Bock-Marquette et al., Nature 2004"],stacks:["BPC-157","GHK-Cu","KPV"]},
+{id:"bpc-157-oral",name:"BPC-157 Oral",fullname:"BPC-157 Arginate (forme orale stable)",cat:"Reparation / Oral",catClass:"reparation",halflife:"~4-6h",cycle:"4-8 sem.",route:"oral",desc:"Forme arginate du BPC-157 optimisee pour usage oral. Stable en milieu acide. Ideal pour sante gastro-intestinale.",dosage:"500mcg 2x/jour a jeun (capsule ou sublingual)",effects:["Stabilite gastrique superieure (sel d'arginine)","Protection muqueuse GI directe","Pas d'injection necessaire","Ideal SIBO, leaky gut, gastrite, ulceres"],sides:["Profil tres favorable","Legeres nausees rares","Pas de reaction site d'injection"],refs:["Sikiric et al., Curr Pharm Des 2018"],stacks:["KPV oral","Glutamine","BPC-157 injectable"]},
+{id:"bioregulateurs",name:"Bioregulateurs Khavinson",fullname:"Vilon, Cortagen, Livagen, Prostamax, Vesugen",cat:"Anti-age / Longevite",catClass:"antiage",halflife:"Variable",cycle:"10-20 jours",route:"oral",desc:"Famille de peptides courts (2-4 AA) de l'ecole Khavinson. Chaque organe a son bioregulateur. 40+ ans de recherche russe.",dosage:"Oral ou sublingual : 10-20mg/jour pendant 10-20 jours. Repeter 2-3x/an.",effects:["Vilon : thymus/immunite","Cortagen : cortex cerebral","Livagen : foie/epigenetique","Prostamax : prostate","Vesugen : vaisseaux sanguins"],sides:["Profil tres favorable","Peptides naturels endogenes","Pas d'effets secondaires significatifs connus"],refs:["Khavinson, Peptides 2003","Khavinson et al., Curr Pharm Des 2003"],stacks:["Epithalon","Thymalin","Pinealon"]},
+{id:"thymosin-a1",name:"Thymosin Alpha-1",fullname:"Thymosin Alpha 1 (Zadaxin)",cat:"Immunite",catClass:"immunite",halflife:"~2h",cycle:"4-8 sem.",route:"inj",desc:"Immunomodulateur approuve dans 35+ pays (Zadaxin). Hepatite B/C, COVID-19, cancer adjuvant. Active DC, NK et T cytotoxiques.",dosage:"1,6mg SC 2x/sem. (ou quotidien en phase aigue)",effects:["Activation cellules dendritiques","Stimulation NK et T cytotoxiques","Approuve 35+ pays (Zadaxin)","Hepatite B/C, adjuvant oncologique, COVID-19"],sides:["Profil favorable","Douleur site d'injection","Fatigue transitoire rare"],refs:["Garaci et al., Int J Immunopharmacol 2000","Liu et al., Front Immunol 2021 (COVID-19)"],stacks:["Thymalin","Epithalon","LL-37"]}
 ];
 
-// ========== RENDER PRODUCTS ==========
-let currentFilter='all';
-let currentProduct=null;
+// ========== CATEGORIES ==========
+const categories = ["Tous","Reparation","Perte de poids","Anti-age / Peau","Longevite","Cognition","GH","Sommeil","Immunite","Sante sexuelle","Beaute","Muscle","Stack"];
+const catMap = {"Tous":"","Reparation":"reparation","Perte de poids":"perte","Anti-age / Peau":"antiage","Longevite":"antiage","Cognition":"cognition","GH":"gh","Sommeil":"sommeil","Immunite":"immunite","Sante sexuelle":"sexual","Beaute":"beaute","Muscle":"gh","Stack":"stack"};
 
-function filterCollection(cat,btn){
-currentFilter=cat;
-document.querySelectorAll('.coll-tab').forEach(t=>t.classList.remove('active'));
-if(btn) btn.classList.add('active');
-renderProducts();
-document.getElementById('collections')?.scrollIntoView({behavior:'smooth'});
+// ========== OBJECTIVES ==========
+const objectives = [
+{name:"Perte de poids",desc:"GLP-1, triple agonistes, secretagogues oraux et combinaisons metaboliques.",peptides:["semaglutide","tirzepatide","retatrutide","aod-9604","mk-677","tesamorelin","mots-c","liraglutide","tesofensine","5-amino","survodutide","orforglipron","cagrisema"]},
+{name:"Regeneration / Blessure",desc:"Reparation tendons, muscles, intestin, post-chirurgie.",peptides:["bpc-157","tb-500","wolverine","kpv","ll-37","thymosin-b4","bpc-157-oral","pps"]},
+{name:"Anti-age / Longevite",desc:"Telomeres, mitochondries, sirtuines et bioregulateurs.",peptides:["epithalon","humanin","mots-c","ss-31","nad","thymalin","pinealon","ghk-cu","bioregulateurs"]},
+{name:"Beaute / Peau",desc:"Collagene, eclat, anti-rides, stacks beaute et topiques.",peptides:["ghk-cu","glow","klow","snap-8","matrixyl","syn-ake","leuphasyl","pe-22-28"]},
+{name:"Cognition / Focus",desc:"Nootropiques, BDNF, neuroprotection.",peptides:["selank","semax","dihexa","pinealon","oxytocin","cerebrolysin","p21"]},
+{name:"Hormone de croissance",desc:"Secretagogues, GHRH/GHRP, oral et injectable.",peptides:["cjc-ipa","mk-677","tesamorelin","hexarelin","ghrp-2-6","mod-grf","follistatin","igf1-lr3"]},
+{name:"Sommeil",desc:"Sommeil profond, rythme circadien, recuperation nocturne.",peptides:["dsip","pinealon","epithalon"]},
+{name:"Immunite",desc:"Immunomodulateurs, antimicrobiens, bioregulateurs thymiques.",peptides:["thymalin","ll-37","kpv","thymosin-a1","vip"]},
+{name:"Sante sexuelle",desc:"Desir, fonction erectile, fertilite, bronzage.",peptides:["pt-141","oxytocin","kisspeptin","melanotan-ii"]},
+{name:"Muscle / Performance",desc:"Croissance musculaire, myostatine, facteurs de croissance.",peptides:["follistatin","igf1-lr3","mk-677","cjc-ipa","ghrp-2-6","thymosin-b4"]}
+];
+
+// ========== APP STATE ==========
+let currentCat = "Tous";
+let currentPage = "pagePeptides";
+
+// ========== RENDER FUNCTIONS ==========
+function renderCategories(){
+const c = document.getElementById('catScroll');
+c.innerHTML = categories.map(cat=>`<div class="cat-pill${currentCat===cat?' active':''}" onclick="filterCat('${cat}')">${cat}</div>`).join('');
 }
 
-function renderProducts(){
-const grid=document.getElementById('productsGrid');
-const filtered=currentFilter==='all'?ebooks:ebooks.filter(e=>e.cat===currentFilter||e.tags.includes(currentFilter));
-grid.innerHTML=filtered.map(e=>`
-<div class="product" onclick="openModal('${e.id}')">
-${e.best?'<div class="product-badge best">Best-seller</div>':''}
-<div class="product-cover" style="background:${e.cat==='bienetre'?'linear-gradient(135deg,#0B1D3A,#132D54)':'linear-gradient(135deg,#0A0A1E,#1A1A3A)'}">
-<div style="text-align:center;padding:20px">
-<div style="font-family:'Playfair Display',serif;font-size:18px;font-weight:800;color:${e.cat==='bienetre'?'#2DD4BF':'#D4A843'};margin-bottom:8px;line-height:1.3">${e.name}</div>
-<div style="font-size:11px;color:#707090;margin-bottom:12px">${e.sub}</div>
-<div style="font-size:9px;color:#555;letter-spacing:2px">NEXTORA</div>
+function filterCat(cat){
+currentCat = cat;
+renderCategories();
+renderCards();
+}
+
+function renderCards(){
+const q = document.getElementById('searchInput').value.toLowerCase();
+let filtered = peptides;
+if(currentCat!=="Tous"){
+const cls = catMap[currentCat];
+if(cls) filtered = filtered.filter(p=>p.catClass===cls);
+}
+if(q) filtered = filtered.filter(p=>p.name.toLowerCase().includes(q)||p.fullname.toLowerCase().includes(q)||p.cat.toLowerCase().includes(q));
+document.getElementById('countBadge').innerHTML = `<strong>${filtered.length}</strong> peptide${filtered.length>1?'s':''} affiche${filtered.length>1?'s':''}`;
+const container = document.getElementById('cardsContainer');
+container.innerHTML = filtered.map(p=>{
+let routeLabel = '';
+if(p.route==='inj') routeLabel='<span class="card-route inj">SC</span>';
+else if(p.route==='oral') routeLabel='<span class="card-route oral">ORAL</span>';
+else if(p.route==='nasal') routeLabel='<span class="card-route nasal">NASAL</span>';
+if(p.routeAlt==='oral') routeLabel+='<span class="card-route oral" style="right:40px">ORAL</span>';
+else if(p.routeAlt==='topique') routeLabel+='<span class="card-route topique" style="right:40px">TOP.</span>';
+return `<div class="card" onclick="showDetail('${p.id}')">
+${routeLabel}
+<div class="card-cat ${p.catClass}">${p.cat}</div>
+<h3>${p.name}</h3>
+<div class="card-sub">${p.fullname}</div>
+<div class="card-meta">
+<span>⏱ ${p.halflife}</span>
+<span>🔄 ${p.cycle}</span>
+</div>
+</div>`;
+}).join('');
+}
+
+function showDetail(id){
+const p = peptides.find(x=>x.id===id);
+if(!p) return;
+const d = document.getElementById('detailContent');
+d.innerHTML = `
+<div class="detail-back" onclick="goBack()">← Retour</div>
+<div class="detail-header">
+<h2>${p.name}</h2>
+<div class="detail-fullname">${p.fullname}</div>
+<div class="detail-badges">
+<span class="detail-badge card-cat ${p.catClass}">${p.cat}</span>
+${p.route==='inj'?'<span class="detail-badge card-route inj">Injectable</span>':''}
+${p.route==='oral'?'<span class="detail-badge card-route oral">Oral</span>':''}
+${p.route==='nasal'?'<span class="detail-badge card-route nasal">Nasal</span>':''}
+${p.routeAlt==='oral'?'<span class="detail-badge card-route oral">Oral</span>':''}
+${p.routeAlt==='topique'?'<span class="detail-badge card-route topique">Topique</span>':''}
 </div>
 </div>
-<div class="product-info">
-<span class="product-badge ${e.cat}">${e.cat==='peptide'?'Peptide':e.cat==='bienetre'?'Bien-être':e.cat==='stack'?'Stack':e.cat==='guide'?'Guide':e.cat}</span>
-<h3>${e.name}</h3>
-<div class="sub">${e.sub}</div>
-<div class="product-bottom">
-<div class="product-price">${e.price.toFixed(2)} €</div>
-<button class="product-btn">Voir</button>
+<div class="detail-section">
+<h3>📋 Description</h3>
+<p>${p.desc}</p>
 </div>
+<div class="detail-section">
+<h3>💉 Dosage indicatif</h3>
+<p>${p.dosage}</p>
+<p style="margin-top:8px;font-size:12px;color:var(--red)">⚠️ A titre indicatif uniquement. Consultez un medecin.</p>
 </div>
+<div class="detail-section">
+<h3>⏱ Pharmacocinetique</h3>
+<table class="detail-table">
+<tr><th>Demi-vie</th><td>${p.halflife}</td></tr>
+<tr><th>Cycle recommande</th><td>${p.cycle}</td></tr>
+</table>
+</div>
+<div class="detail-section">
+<h3>✅ Effets principaux</h3>
+<ul>${p.effects.map(e=>`<li>${e}</li>`).join('')}</ul>
+</div>
+<div class="detail-section">
+<h3>⚠️ Effets secondaires</h3>
+<ul>${p.sides.map(s=>`<li>${s}</li>`).join('')}</ul>
+</div>
+${p.stacks&&p.stacks.length?`<div class="detail-section">
+<h3>🔗 Stacks compatibles</h3>
+<ul>${p.stacks.map(s=>`<li>${s}</li>`).join('')}</ul>
+</div>`:''}
+<div class="detail-section">
+<h3>📚 References</h3>
+<ul>${p.refs.map(r=>`<li style="font-size:12px">${r}</li>`).join('')}</ul>
+</div>
+<div class="ebook-cta">
+<h4>📖 Guide complet disponible</h4>
+<p>Decouvrez le mini-guide NEXTORA detaille sur ${p.name} avec protocoles complets, etudes et conseils pratiques.</p>
+<a href="https://ebooks.nextora.fr" target="_blank">Voir sur ebooks.nextora.fr</a>
+</div>
+<div class="disclaimer">⚠️ Ce contenu est educatif. Consultez toujours un medecin qualifie avant toute demarche liee aux peptides.</div>
+`;
+switchPage('pageDetail');
+window.scrollTo(0,0);
+}
+
+function goBack(){
+switchPage('pagePeptides');
+}
+
+function renderObjectives(){
+const c = document.getElementById('objectivesContainer');
+c.innerHTML = objectives.map(o=>`
+<div class="obj-card" onclick="showObjPeptides('${o.name}')">
+<h3>${o.name}</h3>
+<p>${o.desc}</p>
+<div class="obj-count">${o.peptides.length} peptide${o.peptides.length>1?'s':''}</div>
 </div>`).join('');
 }
 
-// ========== MODAL ==========
-function openModal(id){
-const e=ebooks.find(b=>b.id===id);
-if(!e) return;
-currentProduct=e;
-document.getElementById('modalTitle').textContent=e.name;
-document.getElementById('modalSub').textContent=e.sub;
-document.getElementById('modalDesc').textContent=e.desc;
-document.getElementById('modalPrice').textContent=e.price.toFixed(2)+' €';
-document.getElementById('modalChapters').innerHTML=e.chapters.map(c=>`<li>${c}</li>`).join('');
-document.getElementById('modalCover').style.background=e.cat==='bienetre'?'linear-gradient(135deg,#0B1D3A,#132D54)':'linear-gradient(135deg,#0A0A1E,#1A1A3A)';
-document.getElementById('modalCover').innerHTML=`<div style="text-align:center;padding:40px"><div style="font-family:'Playfair Display',serif;font-size:32px;font-weight:800;color:${e.cat==='bienetre'?'#2DD4BF':'#D4A843'}">${e.name}</div><div style="font-size:13px;color:#707090;margin-top:8px">${e.sub}</div><div style="font-size:10px;color:#555;margin-top:16px;letter-spacing:3px">NEXTORA EBOOKS</div></div>`;
-// Preview pages
-const cls=e.cat==='bienetre'?'bienetre':'';
-const prev=PREVIEWS[e.id]||getDefaultPreview(e,cls);
-document.getElementById('previewPages').innerHTML=prev;
-switchTab('sommaire');
-document.getElementById('productModal').classList.add('active');
-document.body.style.overflow='hidden';
-}
-
-function getDefaultPreview(e,cls){
-return `<div class="preview-page ${cls}"><div class="preview-page-num">Sommaire</div><h4>Table des matières</h4>${e.chapters.map((c,i)=>`<p>${i+1}. ${c}</p>`).join('')}</div>
-<div class="preview-page ${cls}"><div class="preview-page-num">Introduction</div><h4>${e.chapters[0]||'Introduction'}</h4><p>Ce guide éducatif te présente tout ce que la science dit sur ${e.name}. Pas de jargon compliqué, pas de fausses promesses — juste les faits, les études et les informations essentielles pour comprendre ce sujet.</p><p>Que tu sois débutant(e) ou que tu cherches à approfondir tes connaissances, ce guide t'accompagne pas à pas.</p></div>
-<div class="preview-page ${cls}"><div class="preview-page-num">Extrait</div><h4>${e.chapters[1]||'Chapitre 2'}</h4><p>${e.desc}</p><div class="preview-blur"><p>Les recherches publiées dans des revues scientifiques de référence montrent des résultats prometteurs. Dans ce chapitre, nous détaillons les mécanismes d'action, les études clés et les applications pratiques...</p></div></div>
-<div class="preview-cta"><p>La suite dans le guide complet</p><button class="btn-primary" onclick="buyEbook()">Acheter — ${e.price.toFixed(2)} €</button></div>`;
-}
-
-const PREVIEWS={
-'bpc-157':`<div class="preview-page"><div class="preview-page-num">Page 1 — Sommaire</div><h4>Table des matières</h4><p>1. Qu'est-ce que le BPC-157 ?</p><p>2. L'histoire fascinante de sa découverte</p><p>3. Comment le BPC-157 agit dans ton corps</p><p>4. Ce que disent les études scientifiques</p><p>5. Les différentes formes disponibles</p><p>6. Protocoles indicatifs issus des études</p><p>7. Reconstitution et conservation</p><p>8. Effets secondaires et précautions</p><p>9. Stacks populaires</p><p>10. FAQ — Tes questions, nos réponses</p></div>
-<div class="preview-page"><div class="preview-page-num">Page 2 — Introduction</div><h4>Qu'est-ce que le BPC-157 ?</h4><p>BPC-157, ou Body Protection Compound-157, est un peptide composé de 15 acides aminés. Il est dérivé d'une protéine naturellement présente dans ton estomac — la protéine gastrique BPC.</p><p>Découvert dans les années 1990 par le Pr. Predrag Sikirić à l'Université de Zagreb (Croatie), ce peptide a fait l'objet de plus de 100 études précliniques publiées dans des revues scientifiques à comité de lecture.</p><p>Ce qui le rend unique ? Sa capacité à accélérer la guérison des tissus endommagés : tendons, ligaments, muscles, muqueuse intestinale, et même les os.</p></div>
-<div class="preview-page"><div class="preview-page-num">Page 3 — Extrait</div><h4>Comment le BPC-157 agit dans ton corps</h4><p>Le BPC-157 agit sur plusieurs voies biologiques simultanément :</p><p>• <strong>Angiogenèse</strong> — Il stimule la formation de nouveaux vaisseaux sanguins dans les zones endommagées, apportant plus de nutriments et d'oxygène pour la réparation.</p><p>• <strong>Facteur de croissance</strong> — Il augmente l'expression du VEGF et du facteur de croissance EGF, accélérant la prolifération cellulaire.</p><div class="preview-blur"><p>• <strong>Protection gastrique</strong> — Contrairement à beaucoup de peptides, le BPC-157 résiste aux enzymes digestives, ce qui permet une administration orale. Les études montrent une protection significative contre les ulcères induits par l'alcool, les AINS et le stress...</p></div></div>`,
-'semaglutide':`<div class="preview-page"><div class="preview-page-num">Page 1 — Sommaire</div><h4>Table des matières</h4><p>1. Qu'est-ce que le sémaglutide ?</p><p>2. L'histoire : de la salive de lézard au médicament</p><p>3. Comment le GLP-1 agit dans ton corps</p><p>4. Les études cliniques STEP</p><p>5. Ozempic vs Wegovy vs Rybelsus</p><p>6. Protocole indicatif et titration</p><p>7. Effets secondaires et gestion</p><p>8. Alimentation sous GLP-1</p><p>9. Protéger ton muscle</p><p>10. FAQ</p></div>
-<div class="preview-page"><div class="preview-page-num">Page 2 — Introduction</div><h4>Qu'est-ce que le sémaglutide ?</h4><p>Le sémaglutide est un agoniste du récepteur GLP-1 (Glucagon-Like Peptide-1). En clair : il imite une hormone naturelle de ton intestin qui régule l'appétit et la glycémie.</p><p>Développé par Novo Nordisk, il est commercialisé sous les noms d'Ozempic (diabète type 2), Wegovy (perte de poids) et Rybelsus (voie orale).</p><p>L'étude STEP 1, publiée dans le New England Journal of Medicine en 2021, a montré une perte de poids moyenne de 14,9% du poids corporel sur 68 semaines, chez 1 961 participants.</p></div>
-<div class="preview-page"><div class="preview-page-num">Page 3 — Extrait</div><h4>L'histoire fascinante du sémaglutide</h4><p>Tout commence avec un lézard. Le monstre de Gila, un reptile venimeux du désert américain, produit dans sa salive une substance appelée exendine-4. Cette molécule ressemble au GLP-1 humain, mais résiste beaucoup plus longtemps à la dégradation enzymatique.</p><div class="preview-blur"><p>En 1992, le Dr John Eng découvre cette propriété et lance les recherches qui mèneront, 30 ans plus tard, aux médicaments GLP-1 que nous connaissons aujourd'hui. Le sémaglutide est la version la plus avancée : modifié pour durer une semaine entière dans le corps...</p></div></div>`,
-'retatrutide':`<div class="preview-page"><div class="preview-page-num">Page 1 — Sommaire</div><h4>Table des matières</h4><p>1. Qu'est-ce que le rétatrutide ?</p><p>2. Triple agoniste : la révolution</p><p>3. GLP-1 + GIP + Glucagon = triple action</p><p>4. L'étude Phase 2 (NEJM, 2023)</p><p>5. Comparaison avec sémaglutide et tirzépatide</p><p>6. Protocole indicatif et titration</p><p>7. Effets secondaires</p><p>8. L'avenir : Phase 3</p><p>9. FAQ</p></div>
-<div class="preview-page"><div class="preview-page-num">Page 2 — Introduction</div><h4>La "ratatouille" qui affole les réseaux</h4><p>Sur TikTok, on l'appelle la "ratatouille", le "R3" ou le "réré". Son vrai nom : rétatrutide. Et il pourrait être le peptide de perte de poids le plus puissant jamais développé.</p><p>Pourquoi ? Parce que c'est le premier triple agoniste : il agit simultanément sur trois récepteurs hormonaux — GLP-1, GIP et Glucagon. Le sémaglutide n'agit que sur un seul. Le tirzépatide sur deux. Le rétatrutide sur trois.</p><p>Résultat dans l'étude Phase 2 publiée dans le NEJM en 2023 : jusqu'à 24,2% de perte de poids en 48 semaines.</p></div>
-<div class="preview-page"><div class="preview-page-num">Page 3 — Extrait</div><h4>La triple action expliquée simplement</h4><p>Imagine trois interrupteurs dans ton corps :</p><p>• <strong>GLP-1</strong> — L'interrupteur "j'ai plus faim". Il ralentit la vidange gastrique et envoie un signal de satiété au cerveau.</p><p>• <strong>GIP</strong> — L'interrupteur "brûle les graisses". Il améliore la sensibilité à l'insuline et favorise l'utilisation des graisses stockées comme énergie.</p><div class="preview-blur"><p>• <strong>Glucagon</strong> — L'interrupteur "dépense plus". Il active la thermogenèse (production de chaleur) et augmente la dépense énergétique au repos. C'est l'ingrédient secret du rétatrutide...</p></div></div>`,
-'protege-ton-temps':`<div class="preview-page bienetre"><div class="preview-page-num">Page 1 — Sommaire</div><h4>Table des matières</h4><p>1. Pourquoi ton temps est ton actif le plus précieux</p><p>2. Les voleurs de temps invisibles</p><p>3. La matrice d'Eisenhower revisitée</p><p>4. Les 4 lois de la gestion du temps</p><p>5. Dire non sans culpabiliser</p><p>6. Le batching et le time-blocking</p><p>7. L'environnement qui protège ta productivité</p><p>8. Les rituels des personnes performantes</p><p>9. Exercices pratiques</p><p>10. Plan d'action 30 jours</p></div>
-<div class="preview-page bienetre"><div class="preview-page-num">Page 2 — Introduction</div><h4>Pourquoi tu n'as jamais "le temps"</h4><p>Tu as 24 heures par jour. Exactement comme Elon Musk. Exactement comme Beyoncé. Exactement comme ta voisine qui "n'a jamais le temps de rien".</p><p>La différence n'est pas le temps. C'est ce que tu en fais. Et surtout, c'est ce que tu laisses les AUTRES en faire.</p><p>Ce guide va t'apprendre à protéger ton temps comme tu protèges ton argent. Parce que le temps, contrairement à l'argent, ne se récupère jamais.</p></div>
-<div class="preview-page bienetre"><div class="preview-page-num">Page 3 — Extrait</div><h4>Les voleurs de temps invisibles</h4><p>Le smartphone : en moyenne, un Français déverrouille son téléphone 221 fois par jour et passe 3h30 dessus. Multiplie ça par 365 : ça fait 53 jours par an passés sur ton téléphone.</p><div class="preview-blur"><p>Les réunions inutiles : une étude de Harvard Business Review montre que 71% des cadres considèrent les réunions comme improductives. Chaque réunion de 30 minutes te coûte en réalité 45 minutes (préparation + récupération de concentration)...</p></div></div>`,
-'neuroscience-reussite':`<div class="preview-page bienetre"><div class="preview-page-num">Page 1 — Sommaire</div><h4>Table des matières</h4><p>1. Ton cerveau est programmable</p><p>2. La neuroplasticité : ta superpower</p><p>3. Les neurotransmetteurs de la réussite</p><p>4. Comment reprogrammer tes croyances</p><p>5. La visualisation : science ou magie ?</p><p>6. Les routines qui sculptent ton cerveau</p><p>7. Stress et performance</p><p>8. L'état de flow</p><p>9. Tests et exercices</p><p>10. Plan de transformation 90 jours</p></div>
-<div class="preview-page bienetre"><div class="preview-page-num">Page 2 — Introduction</div><h4>Ton cerveau est une machine à réussir</h4><p>Ton cerveau contient 86 milliards de neurones. Chacun peut former jusqu'à 10 000 connexions. Ça fait un réseau de possibilités quasi infini.</p><p>Et la bonne nouvelle ? Ce réseau se reconfigure en permanence. C'est la neuroplasticité : ta capacité à recâbler ton cerveau par tes pensées, tes habitudes et tes actions.</p><p>Les neurosciences prouvent aujourd'hui ce que les sages savaient depuis toujours : tu deviens ce que tu penses le plus souvent.</p></div>
-<div class="preview-page bienetre"><div class="preview-page-num">Page 3 — Extrait</div><h4>La neuroplasticité en action</h4><p>L'étude la plus célèbre : les chauffeurs de taxi londoniens. Les chercheurs de l'University College London ont découvert que leur hippocampe (zone de la mémoire spatiale) était significativement plus développé que la moyenne.</p><div class="preview-blur"><p>Pas parce qu'ils étaient nés avec un meilleur sens de l'orientation. Mais parce que des années de navigation dans les rues de Londres avaient littéralement fait grossir cette zone de leur cerveau. La pratique répétée avait modifié la structure physique de leur cerveau...</p></div></div>`,
-'procrastination':`<div class="preview-page bienetre"><div class="preview-page-num">Page 1 — Sommaire</div><h4>Table des matières</h4><p>1. Pourquoi tu procrastines (ce n'est pas de la paresse)</p><p>2. La science derrière l'auto-sabotage</p><p>3. La règle des 2 minutes</p><p>4. La technique Pomodoro revisitée</p><p>5. Vaincre le perfectionnisme</p><p>6. L'environnement anti-procrastination</p><p>7. Mindset de croissance vs mindset fixe</p><p>8. Les routines qui brisent le cycle</p><p>9. Tests et exercices</p><p>10. Plan d'action</p></div>
-<div class="preview-page bienetre"><div class="preview-page-num">Page 2 — Introduction</div><h4>"Je le ferai demain" — et demain ne vient jamais</h4><p>La procrastination touche 20% de la population de manière chronique (Ferrari, 2010). Et toi, tu te reconnais peut-être dans ce chiffre.</p><p>Mais voici ce que personne ne te dit : la procrastination n'est pas un problème de gestion du temps. C'est un problème de gestion des ÉMOTIONS.</p><p>Ton cerveau évite la tâche pour éviter l'inconfort émotionnel qu'elle provoque : peur de l'échec, perfectionnisme, surcharge mentale.</p></div>
-<div class="preview-page bienetre"><div class="preview-page-num">Page 3 — Extrait</div><h4>L'amygdale contre le cortex préfrontal</h4><p>Quand tu procrastines, c'est l'amygdale (système limbique — émotions) qui prend le contrôle sur le cortex préfrontal (planification, décision rationnelle).</p><div class="preview-blur"><p>C'est un mécanisme de survie : ton cerveau primitif dit "cette tâche = stress = danger = évite". Et la partie rationnelle de ton cerveau est temporairement mise en sourdine. Le Dr Tim Pychyl de l'Université Carleton appelle ça le "mood repair" : tu fais autre chose pour te sentir mieux maintenant...</p></div></div>`
-,
-'peptides-decoded':`<div class="preview-page"><div class="preview-page-num">Page 1 — Sommaire</div><h4>Table des matières</h4><p>1. Introduction aux peptides</p><p>2. Classification et familles</p><p>3. Mécanismes d'action</p><p>4. Protocoles indicatifs</p><p>5. Reconstitution et conservation</p><p>6. Stacks populaires</p><p>7. Sécurité et effets secondaires</p><p>8. Cadre réglementaire</p><p>9. Glossaire scientifique</p><p>10. Références et études</p></div>
-<div class="preview-page"><div class="preview-page-num">Page 2 — Introduction</div><h4>Bienvenue dans l'univers des peptides</h4><p>Les peptides sont de courtes chaînes d'acides aminés qui jouent un rôle essentiel dans ton corps. Ton organisme en produit naturellement des milliers : pour réparer les tissus, réguler l'appétit, stimuler la croissance ou combattre les infections.</p><p>Ce guide éducatif décrypte 55 peptides étudiés par la science. Sans jargon compliqué, sans fausses promesses. Juste les faits, les études publiées, et les informations essentielles.</p><p>Que tu découvres les peptides pour la première fois ou que tu sois déjà dans l'univers des "peps", ce guide est ton compagnon de route.</p></div>
-<div class="preview-page"><div class="preview-page-num">Page 3 — Extrait</div><h4>Les grandes familles de peptides</h4><p>Les peptides se classent en grandes catégories selon leur action principale :</p><p>• <strong>Réparation</strong> : BPC-157, TB-500, Thymosin Beta-4 — les "médecins" de ton corps.</p><p>• <strong>Perte de poids</strong> : Sémaglutide, Tirzépatide, Rétatrutide — les agonistes GLP-1.</p><p>• <strong>Anti-âge</strong> : GHK-Cu, Épithalon, Snap-8 — les gardiens de ta jeunesse.</p><div class="preview-blur"><p>• <strong>Croissance et performance</strong> : CJC-1295, Ipamoréline, MK-677, IGF-1 LR3 — les architectes musculaires. Chaque famille agit sur des récepteurs spécifiques et des voies biologiques distinctes...</p></div></div>`,
-'wolverine':`<div class="preview-page"><div class="preview-page-num">Page 1 — Sommaire</div><h4>Table des matières</h4><p>1. Pourquoi ce stack s'appelle "Wolverine"</p><p>2. TB-500 : le peptide de migration cellulaire</p><p>3. BPC-157 : le réparateur universel</p><p>4. La synergie des deux</p><p>5. Protocole indicatif issu des études</p><p>6. Reconstitution pas à pas</p><p>7. Résultats attendus (timeline)</p><p>8. Effets secondaires et précautions</p><p>9. Études cliniques de référence</p><p>10. FAQ</p></div>
-<div class="preview-page"><div class="preview-page-num">Page 2 — Introduction</div><h4>Pourquoi "Wolverine" ?</h4><p>Tu connais Wolverine, le mutant de X-Men qui se régénère en quelques secondes ? Ce stack porte son nom pour une bonne raison : TB-500 + BPC-157, c'est la combinaison de régénération la plus étudiée.</p><p>TB-500 (Thymosin Beta-4 fragment) accélère la migration des cellules vers les zones endommagées. BPC-157 (Body Protection Compound) stimule la reconstruction des tissus sur place.</p><p>Ensemble, ils forment un duo complémentaire : l'un amène les troupes, l'autre dirige les travaux.</p></div>
-<div class="preview-page"><div class="preview-page-num">Page 3 — Extrait</div><h4>La synergie TB-500 + BPC-157</h4><p>Imagine un chantier de réparation :</p><p>• <strong>TB-500</strong> joue le rôle du "transporteur" : il augmente la production d'actine, une protéine qui permet aux cellules de se déplacer plus vite vers la zone blessée.</p><p>• <strong>BPC-157</strong> est le "chef de chantier" : une fois les cellules sur place, il stimule l'angiogenèse (nouveaux vaisseaux sanguins) et accélère la synthèse de collagène.</p><div class="preview-blur"><p>Les études précliniques montrent que cette combinaison réduit significativement le temps de guérison des tendons, ligaments et muscles. Dans une étude sur les lésions du tendon d'Achille chez le rat...</p></div></div>`,
-'glow':`<div class="preview-page"><div class="preview-page-num">Page 1 — Sommaire</div><h4>Table des matières</h4><p>1. La peau de l'intérieur</p><p>2. GHK-Cu : le chef d'orchestre</p><p>3. BPC-157 : réparation dermique</p><p>4. TB-500 : migration cellulaire</p><p>5. La synergie du trio</p><p>6. Protocole indicatif</p><p>7. Routine beauté complémentaire</p><p>8. Résultats attendus</p><p>9. Études scientifiques</p><p>10. FAQ</p></div>
-<div class="preview-page"><div class="preview-page-num">Page 2 — Introduction</div><h4>Ta peau se reconstruit de l'intérieur</h4><p>Ton corps produit naturellement 1 à 2 m² de peau neuve chaque mois. Mais avec l'âge, cette régénération ralentit : moins de collagène (-1% par an dès 25 ans), moins d'élasticité, plus de rides.</p><p>Le stack Glow réunit trois peptides qui travaillent en synergie : GHK-Cu stimule le collagène et l'élastine. BPC-157 répare les micro-lésions. TB-500 accélère le renouvellement cellulaire.</p><p>Résultat : une peau qui se reconstruit plus vite, plus dense et plus lumineuse. De l'intérieur.</p></div>
-<div class="preview-page"><div class="preview-page-num">Page 3 — Extrait</div><h4>GHK-Cu : le chef d'orchestre de ta peau</h4><p>GHK-Cu (Glycyl-L-Histidyl-L-Lysine Copper) est un tripeptide naturellement présent dans ton plasma sanguin. Découvert par le Dr Loren Pickart en 1973, il diminue avec l'âge :</p><p>• À 20 ans : 200 ng/mL dans le sang</p><p>• À 60 ans : 80 ng/mL (division par 2,5)</p><div class="preview-blur"><p>Les études montrent que le GHK-Cu active plus de 4 000 gènes liés à la réparation tissulaire. Il stimule la production de collagène I, III et IV, augmente l'élastine de 56%, et favorise la synthèse de glycosaminoglycanes (l'acide hyaluronique naturel de ta peau)...</p></div></div>`,
-'lancer-business':`<div class="preview-page bienetre"><div class="preview-page-num">Page 1 — Sommaire</div><h4>Table des matières</h4><p>1. Le mythe du "il faut de l'argent pour en gagner"</p><p>2. Les business à zéro investissement</p><p>3. Le marketing digital pour les fauchés</p><p>4. TikTok Shop et UGC</p><p>5. Créer et vendre des produits digitaux</p><p>6. Les outils gratuits qui remplacent les payants</p><p>7. Ta première vente en 7 jours</p><p>8. Automatiser pour scaler</p><p>9. Exercices et plan d'action</p><p>10. Témoignages et ressources</p></div>
-<div class="preview-page bienetre"><div class="preview-page-num">Page 2 — Introduction</div><h4>Tu n'as pas besoin de 10 000 euros pour commencer</h4><p>En 2024, Leila Business Digital a lancé son empire de produits digitaux depuis son téléphone. Pas de bureau. Pas d'employés. Pas d'investisseurs. Juste un smartphone, une connexion Wi-Fi et une stratégie.</p><p>Ce guide t'apprend à faire pareil. Pas avec des conseils vagues du genre "trouve ta passion". Mais avec un plan concret, étape par étape, pour lancer ton premier produit digital et faire ta première vente.</p><p>Budget de départ : 0 euro. Motivation requise : beaucoup.</p></div>
-<div class="preview-page bienetre"><div class="preview-page-num">Page 3 — Extrait</div><h4>Les business digitaux à zéro investissement</h4><p>Voici les modèles que tu peux lancer GRATUITEMENT :</p><p>• <strong>Ebooks et guides</strong> — Tu écris, tu vends. Canva (gratuit) pour le design, Stripe pour encaisser. Marge : 100%.</p><p>• <strong>UGC (User Generated Content)</strong> — Les marques te paient pour créer du contenu avec leurs produits. Pas besoin de followers.</p><div class="preview-blur"><p>• <strong>TikTok Shop</strong> — Tu crées des vidéos autour de produits et tu touches une commission sur chaque vente. Certains créateurs débutants font 500 à 2 000 euros/mois dès le premier mois...</p></div></div>`,
-'dreamboard':`<div class="preview-page bienetre"><div class="preview-page-num">Page 1 — Sommaire</div><h4>Table des matières</h4><p>1. Qu'est-ce qu'un dreamboard (et pourquoi ça marche)</p><p>2. La science derrière la visualisation</p><p>3. Les 5 zones de ton dreamboard 2027</p><p>4. Comment choisir tes images</p><p>5. Les affirmations qui activent ton RAS</p><p>6. Rituels quotidiens avec ton dreamboard</p><p>7. Témoignages de transformation</p><p>8. Exercice : crée le tien en 60 minutes</p><p>9. Version digitale vs physique</p><p>10. Plan de manifestation 90 jours</p></div>
-<div class="preview-page bienetre"><div class="preview-page-num">Page 2 — Introduction</div><h4>Ton cerveau ne fait pas la différence entre réel et imaginé</h4><p>En 2004, le Dr Blaslotto de l'Université de Chicago a divisé des basketteurs en trois groupes : un groupe qui pratiquait les lancers francs, un qui les visualisait seulement, un qui ne faisait rien.</p><p>Résultats après 30 jours : le groupe pratique s'est amélioré de 24%. Le groupe visualisation : 23%. Sans toucher un ballon.</p><p>Un dreamboard exploite exactement ce mécanisme. En exposant ton cerveau quotidiennement à des images de tes objectifs, tu actives ton système réticulaire activateur (RAS) : le filtre de ton cerveau qui décide ce qui mérite ton attention.</p></div>
-<div class="preview-page bienetre"><div class="preview-page-num">Page 3 — Extrait</div><h4>Les 5 zones de ton dreamboard 2027</h4><p>Ton dreamboard se divise en 5 zones essentielles :</p><p>• <strong>Carrière et mission de vie</strong> — Où tu te vois professionnellement dans 12 mois.</p><p>• <strong>Santé et énergie</strong> — Le corps et le niveau d'énergie que tu veux.</p><p>• <strong>Relations</strong> — Les connexions humaines qui comptent.</p><div class="preview-blur"><p>• <strong>Finances et abondance</strong> — Pas juste un chiffre, mais le style de vie qu'il permet. L'erreur numéro 1 est de mettre "gagner 10 000 euros/mois" au lieu de visualiser ce que ces 10 000 euros te permettent de VIVRE...</p></div></div>`
-};
-// End of preview data — other ebooks use getDefaultPreview()
-
-function switchTab(tab){
-document.querySelectorAll('.modal-tab').forEach(t=>t.classList.remove('active'));
-document.querySelectorAll('.modal-tab-content').forEach(t=>t.classList.remove('active'));
-document.querySelector(`.modal-tab[onclick*="${tab}"]`).classList.add('active');
-document.getElementById('tab-'+tab).classList.add('active');
-}
-
-function closeModal(){
-document.getElementById('productModal').classList.remove('active');
-document.body.style.overflow='';
-currentProduct=null;
-switchTab('sommaire');
-}
-
-// ========== STRIPE PAYMENT LINKS ==========
-const STRIPE_LINKS={
-// Guide complet
-'peptides-decoded':'https://buy.stripe.com/dRm9ATbhF9o58UzeG8a3u01',
-// Stacks
-'wolverine':'https://buy.stripe.com/dRmcN54ThdElc6L0Pia3u0c',
-'glow':'https://buy.stripe.com/eVq3cv2L97fXdaPbtWa3u0d',
-'klow':'https://buy.stripe.com/3cI6oHgBZ7fXb2H7dGa3u0e',
-// Peptides
-'bpc-157':'https://buy.stripe.com/aFa00jadBbwdc6L7dGa3u00',
-'ghk-cu':'https://buy.stripe.com/dRm5kD1H5fMt3AfgOga3u02',
-'semaglutide':'https://buy.stripe.com/14AfZh4ThgQx0o38hKa3u03',
-'tb-500':'https://buy.stripe.com/28E5kDgBZdEl6Mr1Tma3u04',
-'epithalon':'https://buy.stripe.com/eVqeVdadBdEl7Qv55ya3u05',
-'cjc-ipamorelin':'https://buy.stripe.com/fZucN5bhF57P5IneG8a3u06',
-'selank':'https://buy.stripe.com/aFa6oHgBZgQx4Ej2Xqa3u07',
-'dsip':'https://buy.stripe.com/28E6oH4Th43Lgn1dC4a3u08',
-'retatrutide':'https://buy.stripe.com/6oU8wP1H557Pc6LbtWa3u09',
-'mots-c':'https://buy.stripe.com/aFadR999xbwdfiX8hKa3u0a',
-'pt-141':'https://buy.stripe.com/eVq7sLgBZbwdfiXfKca3u0f',
-'thymosin-alpha1':'https://buy.stripe.com/4gMcN5bhFas90o369Ca3u0g',
-'mk-677':'https://buy.stripe.com/28E6oH0D1eIp4Ej9lOa3u0h',
-'semax':'https://buy.stripe.com/28E9ATbhF0Rz2wb2Xqa3u0i',
-'dihexa':'https://buy.stripe.com/eVq14n2L957P7QvgOga3u0k',
-'kpv':'https://buy.stripe.com/28E4gz99x8k10o37dGa3u0l',
-'ll-37':'https://buy.stripe.com/00w9ATfxVeIp8UzeG8a3u0m',
-'tirzepatide':'https://buy.stripe.com/eVq3cv99x8k1eeTbtWa3u0n',
-'melanotan2':'https://buy.stripe.com/bJe3cv1H5cAh4EjfKca3u0p',
-'cerebrolysin':'https://buy.stripe.com/4gM6oH0D143LfiX41ua3u0q',
-'kisspeptin':'https://buy.stripe.com/6oUbJ1fxVas96Mr69Ca3u0s',
-'vip':'https://buy.stripe.com/5kQ00jadB2ZHb2Hcy0a3u0t',
-'oxytocin':'https://buy.stripe.com/8x200j71p2ZHgn141ua3u0u',
-'pinealon':'https://buy.stripe.com/dRm9AT71pfMt6Mr2Xqa3u0v',
-'igf1-lr3':'https://buy.stripe.com/7sY28retRcAh5IngOga3u0w',
-'tesofensine':'https://buy.stripe.com/28EbJ1dpN0RzdaPfKca3u0x',
-'tesamorelin':'https://buy.stripe.com/14AcN599x9o58Uz69Ca3u0y',
-'humanin':'https://buy.stripe.com/eVqdR90D19o54Ejcy0a3u0z',
-'snap8':'https://buy.stripe.com/fZu28rfxV1VD8Uz2Xqa3u0A',
-'p21':'https://buy.stripe.com/fZubJ10D12ZH7Qvcy0a3u0B',
-'pps':'https://buy.stripe.com/5kQeVddpN0Rz8UzfKca3u0C',
-'thymalin':'https://buy.stripe.com/00wcN53Pd9o52wbgOga3u0D',
-'matrixyl':'https://buy.stripe.com/cNi28rfxV43LfiXapSa3u0E',
-'liraglutide':'https://buy.stripe.com/aFabJ12L91VD4Ej55ya3u0F',
-'ghrp2-ghrp6':'https://buy.stripe.com/3cI3cvbhF9o56Mr55ya3u0G',
-'hexarelin':'https://buy.stripe.com/3cI7sL0D143L5In9lOa3u0H',
-'mod-grf':'https://buy.stripe.com/9B6aEXdpNcAh7Qv8hKa3u0I',
-'orforglipron':'https://buy.stripe.com/aFadR90D1eIp3Af69Ca3u0J',
-'leuphasyl':'https://buy.stripe.com/3cI8wP5Xl57P2wbapSa3u0K',
-'bpc157-oral':'https://buy.stripe.com/bJe3cv71pfMt4Ejcy0a3u0L',
-'bioregulateurs':'https://buy.stripe.com/5kQ28r85t43L1s741ua3u0M',
-'glp1-naturel':'https://buy.stripe.com/aFa7sLclJfMtb2HdC4a3u0N',
-'nad-nmn':'https://buy.stripe.com/28E7sLadB43LeeT8hKa3u0O',
-'peptides-topiques':'https://buy.stripe.com/6oU8wP99x9o55IndC4a3u0P',
-'peptides-femmes':'https://buy.stripe.com/9B628r2L98k10o30Pia3u0Q',
-'nootropiques':'https://buy.stripe.com/3cI5kDbhFbwd5InapSa3u0R',
-'stacks-avances':'https://buy.stripe.com/fZudR9dpNcAh0o3dC4a3u0S',
-'ss-31':'https://buy.stripe.com/eVqeVd1H543L2wbcy0a3u0b',
-'aod-9604':'https://buy.stripe.com/fZueVd71pcAhdaP55ya3u0j',
-'5amino1mq':'https://buy.stripe.com/5kQ9AT1H5dEl6Mr41ua3u0o',
-'follistatin344':'https://buy.stripe.com/9B63cv1H5dElc6LeG8a3u0r',
-'pe-22-28':'https://buy.stripe.com/cNi28rclJ0RzeeT0Pia3u17',
-'syn-ake':'https://buy.stripe.com/eVq00j5Xl43L1s7eG8a3u18',
-'survodutide':'https://buy.stripe.com/4gM8wPclJeIp9YDbtWa3u19',
-'cagrisema':'https://buy.stripe.com/aFaaEXfxV2ZH4Ej8hKa3u1a',
-'thymosin-beta4':'https://buy.stripe.com/8x2eVd0D1dEl5InapSa3u1b',
-// Bien-être
-'neuroscience-reussite':'https://buy.stripe.com/eVq4gzfxVgQx2wb1Tma3u0T',
-'decoder-comportement':'https://buy.stripe.com/7sY7sL1H5dEl4EjgOga3u0U',
-'penser-millionnaire':'https://buy.stripe.com/5kQ14n3Pd6bTfiX9lOa3u0V',
-'habitudes-constance':'https://buy.stripe.com/bJe8wPdpN0Rz4Ej7dGa3u0W',
-'manger-gras-maigrir':'https://buy.stripe.com/fZu28rdpNfMt9YD69Ca3u0X',
-'manger-sans-sucre':'https://buy.stripe.com/4gM3cv4Th9o5daP0Pia3u0Y',
-'muscle-sous-glp1':'https://buy.stripe.com/00w9AT71pas93Afcy0a3u0Z',
-'protege-ton-temps':'https://buy.stripe.com/fZu5kD0D1dEl7QvfKca3u10',
-'lancer-business':'https://buy.stripe.com/bJe9AT1H56bTb2H41ua3u11',
-'procrastination':'https://buy.stripe.com/9B63cv4Thas9c6L2Xqa3u12',
-'dreamboard':'https://buy.stripe.com/4gMbJ1gBZ9o5eeT1Tma3u13',
-};
-
-function buyEbook(){
-if(!currentProduct) return;
-const link=STRIPE_LINKS[currentProduct.id];
-if(link){
-window.open(link,'_blank');
-}else{
-showToast('Lien de paiement bientôt disponible pour cet ebook');
-}
-}
-
-// ========== UTILS ==========
-function showToast(msg){
-const t=document.getElementById('toast');
-t.textContent=msg;
-t.classList.add('show');
-setTimeout(()=>t.classList.remove('show'),4000);
-}
-
-function subscribeNewsletter(){
-const email=document.getElementById('emailInput').value;
-if(!email||!email.includes('@')){showToast('Entre un email valide');return}
-showToast('Merci ! Tu recevras nos prochains guides.');
-document.getElementById('emailInput').value='';
-}
-
-function toggleMenu(){
-const nav=document.querySelector('.header-nav');
-nav.style.display=nav.style.display==='flex'?'none':'flex';
-nav.style.flexDirection='column';
-nav.style.position='fixed';
-nav.style.top='64px';
-nav.style.left='0';
-nav.style.right='0';
-nav.style.background='rgba(6,6,18,0.98)';
-nav.style.padding='20px';
-nav.style.gap='16px';
-nav.style.borderBottom='1px solid rgba(212,168,67,0.1)';
-}
-
-function showLegal(type){
-const titles={cgv:'Conditions Générales de Vente',mentions:'Mentions Légales',confidentialite:'Politique de Confidentialité',disclaimer:'Avertissement Éducatif'};
-const contents={
-cgv:'Les ebooks NEXTORA sont des produits numériques téléchargeables. Conformément à l\'article L221-28 du Code de la consommation, le droit de rétractation ne s\'applique pas aux contenus numériques fournis sur un support immatériel dont l\'exécution a commencé avec l\'accord du consommateur.',
-mentions:'Éditeur : NEXTORA — Contact : via le site nextora.fr — Hébergement : Vercel Inc.',
-confidentialite:'Les données collectées (email pour la newsletter) sont utilisées uniquement pour l\'envoi d\'informations sur nos guides. Aucune donnée n\'est partagée avec des tiers. Conformément au RGPD, vous pouvez demander la suppression de vos données à tout moment.',
-disclaimer:'Les informations contenues dans nos ebooks sont fournies à titre strictement éducatif et informatif. Elles ne constituent en aucun cas un avis médical, pharmaceutique ou de santé. L\'auteur n\'est ni médecin, ni pharmacien, ni professionnel de santé. Consultez toujours un professionnel de santé qualifié avant toute démarche.'
-};
-document.getElementById('modalTitle').textContent=titles[type];
-document.getElementById('modalSub').textContent='';
-document.getElementById('modalDesc').textContent=contents[type];
-document.getElementById('modalChapters').innerHTML='';
-document.getElementById('modalCover').innerHTML='';
-document.getElementById('modalCover').style.display='none';
-document.querySelector('.modal-cta').style.display='none';
-document.getElementById('productModal').classList.add('active');
-document.body.style.overflow='hidden';
-}
-
-document.addEventListener('keydown',e=>{if(e.key==='Escape')closeModal()});
-
-// Smooth scroll
-document.querySelectorAll('a[href^="#"]').forEach(a=>{
-a.addEventListener('click',e=>{
-const target=document.querySelector(a.getAttribute('href'));
-if(target){e.preventDefault();target.scrollIntoView({behavior:'smooth'})}
+function showObjPeptides(objName){
+const obj = objectives.find(o=>o.name===objName);
+if(!obj) return;
+const c = document.getElementById('objectivesContainer');
+let html = `<div class="detail-back" onclick="renderObjectives()">← Retour</div>
+<h2 style="margin-bottom:16px">${obj.name}</h2>
+<p style="color:var(--txt2);margin-bottom:16px">${obj.desc}</p>
+<div class="cards">`;
+obj.peptides.forEach(pid=>{
+const p = peptides.find(x=>x.id===pid);
+if(p) html += `<div class="card" onclick="showDetail('${p.id}');switchPage('pageDetail')">
+<div class="card-cat ${p.catClass}">${p.cat}</div>
+<h3>${p.name}</h3>
+<div class="card-sub">${p.fullname}</div>
+<div class="card-meta"><span>⏱ ${p.halflife}</span><span>🔄 ${p.cycle}</span></div>
+</div>`;
 });
+html += '</div>';
+c.innerHTML = html;
+}
+
+// ========== CALCULATOR ==========
+// ========== CALCULATOR TABS ==========
+function switchCalcTab(tabId,btn){
+document.querySelectorAll('.calc-panel').forEach(p=>p.classList.remove('active'));
+document.querySelectorAll('.calc-tab').forEach(t=>t.classList.remove('active'));
+const panels={reconst:'panelReconst',dose2ui:'panelDose2ui',ui2dose:'panelUi2dose',convert:'panelConvert'};
+document.getElementById(panels[tabId]).classList.add('active');
+btn.classList.add('active');
+}
+
+function drawSyringe(container, fillPct, units, maxUnits, label, isReconst) {
+const h=220, bw=40, bh=160, bx=60, by=30;
+const fillH = Math.min(fillPct,1)*bh;
+const fillY = by+bh-fillH;
+const arrowY = fillY;
+let svg = `<svg class="syringe-svg" viewBox="0 0 180 ${h}" xmlns="http://www.w3.org/2000/svg">`;
+// Barrel
+svg += `<rect x="${bx}" y="${by}" width="${bw}" height="${bh}" rx="4" fill="#1A1A3A" stroke="#D4A843" stroke-width="1.5"/>`;
+// Graduations
+const steps = isReconst ? [0.5,1,1.5,2,2.5,3,3.5,4,4.5,5] : [];
+if(!isReconst){
+  for(let i=0;i<=maxUnits;i+=maxUnits/10){
+    const gy=by+bh-(i/maxUnits)*bh;
+    const major=i%(maxUnits/5)===0;
+    svg+=`<line x1="${bx}" y1="${gy}" x2="${bx+(major?-8:-4)}" y2="${gy}" stroke="${major?'#D4A843':'#555'}" stroke-width="${major?1:0.5}"/>`;
+    if(major) svg+=`<text x="${bx-12}" y="${gy+4}" fill="#A0A0C0" font-size="9" text-anchor="end">${i}</text>`;
+  }
+}
+// Fill
+if(fillH>0){
+  svg+=`<rect x="${bx+3}" y="${fillY}" width="${bw-6}" height="${fillH}" rx="2" fill="rgba(212,168,67,0.3)"/>`;
+  // Arrow
+  svg+=`<line x1="${bx+bw+5}" y1="${arrowY}" x2="${bx+bw+25}" y2="${arrowY}" stroke="#F87171" stroke-width="2"/>`;
+  svg+=`<polygon points="${bx+bw+5},${arrowY-4} ${bx+bw+5},${arrowY+4} ${bx+bw},${arrowY}" fill="#F87171"/>`;
+  svg+=`<text x="${bx+bw+28}" y="${arrowY+4}" fill="#F87171" font-size="11" font-weight="700">${label}</text>`;
+}
+// Needle
+svg+=`<rect x="${bx+15}" y="${by-18}" width="10" height="20" rx="2" fill="#1A1A3A" stroke="#D4A843" stroke-width="1"/>`;
+svg+=`<line x1="${bx+20}" y1="${by-18}" x2="${bx+20}" y2="${by-28}" stroke="#D4A843" stroke-width="1.5"/>`;
+// Plunger
+svg+=`<rect x="${bx+12}" y="${by+bh}" width="16" height="6" rx="2" fill="#D4A843"/>`;
+svg+=`<line x1="${bx+20}" y1="${by+bh+6}" x2="${bx+20}" y2="${by+bh+30}" stroke="#D4A843" stroke-width="2"/>`;
+svg+=`</svg>`;
+container.innerHTML=svg;
+}
+
+function calculate(){
+const pep=parseFloat(document.getElementById('calcPeptide').value);
+const water=parseFloat(document.getElementById('calcWater').value);
+const doseMg=parseFloat(document.getElementById('calcDoseMg').value);
+const syringeMax=parseInt(document.getElementById('calcSyringe').value);
+const vialCap=parseInt(document.getElementById('calcVialCap').value);
+if(!pep||!water||!doseMg){alert('Remplissez tous les champs');return}
+if(water>vialCap){alert(`Le volume d'eau (${water} mL) dépasse la capacité du flacon (${vialCap} mL)`);return}
+
+const concentration=pep/water;
+const volumeMl=doseMg/concentration;
+const units=volumeMl*syringeMax;
+const totalDoses=Math.floor(water/volumeMl);
+
+document.getElementById('calcResult').style.display='block';
+document.getElementById('rConc').textContent=concentration.toFixed(2)+' mg/mL';
+document.getElementById('rVol').textContent=volumeMl.toFixed(3)+' mL';
+document.getElementById('rUnits').textContent=units.toFixed(1)+' U';
+document.getElementById('rDoses').textContent=totalDoses+' doses';
+
+// Reconstitution syringe (5mL)
+const reconstEl=document.getElementById('stepReconst');
+reconstEl.style.display='block';
+drawSyringe(document.getElementById('syringeReconst'),water/5,0,5,water+' mL',true);
+
+// Injection syringe
+const injectEl=document.getElementById('stepInject');
+injectEl.style.display='block';
+document.getElementById('stepInjectDesc').textContent=`Tirez jusqu'à ${units.toFixed(1)} unités sur la seringue ${syringeMax}U`;
+drawSyringe(document.getElementById('syringeInject'),units/syringeMax,units,syringeMax,units.toFixed(1)+' U',false);
+
+document.getElementById('calcActions').style.display='flex';
+}
+
+function calcDose2UI(){
+const pep=parseFloat(document.getElementById('d2uPeptide').value);
+const water=parseFloat(document.getElementById('d2uWater').value);
+const dose=parseFloat(document.getElementById('d2uDose').value);
+const syringeMax=parseInt(document.getElementById('d2uSyringe').value);
+if(!pep||!water||!dose){alert('Remplissez tous les champs');return}
+const conc=pep/water;
+const volMl=dose/conc;
+const units=volMl*syringeMax;
+document.getElementById('d2uResult').style.display='block';
+document.getElementById('d2uOut').textContent=units.toFixed(1)+' U';
+document.getElementById('d2uExplain').textContent=`${dose} mg ÷ ${conc.toFixed(2)} mg/mL = ${volMl.toFixed(3)} mL = ${units.toFixed(1)} U (seringue ${syringeMax}U)`;
+drawSyringe(document.getElementById('d2uSyringe'),units/syringeMax,units,syringeMax,units.toFixed(1)+' U',false);
+}
+
+function calcUI2Dose(){
+const pep=parseFloat(document.getElementById('u2dPeptide').value);
+const water=parseFloat(document.getElementById('u2dWater').value);
+const units=parseFloat(document.getElementById('u2dUnits').value);
+const syringeMax=parseInt(document.getElementById('u2dSyringe').value);
+if(!pep||!water||!units){alert('Remplissez tous les champs');return}
+const conc=pep/water;
+const volMl=units/syringeMax;
+const doseMg=volMl*conc;
+document.getElementById('u2dResult').style.display='block';
+document.getElementById('u2dOut').textContent=doseMg.toFixed(3)+' mg';
+document.getElementById('u2dExplain').textContent=`${units} U ÷ ${syringeMax} = ${volMl.toFixed(3)} mL × ${conc.toFixed(2)} mg/mL = ${doseMg.toFixed(3)} mg`;
+}
+
+function convert(){
+const val=parseFloat(document.getElementById('convValue').value);
+const type=document.getElementById('convType').value;
+if(isNaN(val)){alert('Entrez une valeur');return}
+let result='';
+switch(type){
+case 'mg2mcg':result=(val*1000).toFixed(0)+' mcg';break;
+case 'mcg2mg':result=(val/1000).toFixed(4)+' mg';break;
+case 'ml2units':result=(val*100).toFixed(0)+' U (U-100)';break;
+case 'units2ml':result=(val/100).toFixed(3)+' mL';break;
+case 'mg2iu':result='Conversion variable selon le peptide. HGH: 1 mg ≈ 3 IU. HCG: 1 mg ≈ variable.';break;
+}
+document.getElementById('convResult').style.display='block';
+document.getElementById('convOut').textContent=result;
+}
+
+function toggleFaq(el){el.classList.toggle('open')}
+
+function printLabel(){
+const name=document.getElementById('calcName').value||'Peptide';
+const pep=document.getElementById('calcPeptide').value;
+const water=document.getElementById('calcWater').value;
+const dose=document.getElementById('calcDoseMg').value;
+const conc=(pep/water).toFixed(2);
+const d=new Date().toLocaleDateString('fr-FR');
+const w=window.open('','','width=400,height=250');
+w.document.write(`<html><head><style>body{font-family:Arial,sans-serif;padding:10px}
+.label{border:2px solid #000;width:40mm;height:20mm;padding:3mm;font-size:7pt;line-height:1.4;box-sizing:border-box}
+.name{font-weight:bold;font-size:9pt}.dose{color:#666}
+@media print{body{margin:0;padding:0}.label{border:1px solid #000}}</style></head>
+<body><div class="label"><div class="name">${name}</div>
+<div>${pep} mg / ${water} mL = ${conc} mg/mL</div>
+<div class="dose">Dose: ${dose} mg</div>
+<div>Reconst: ${d}</div>
+<div style="font-size:6pt;color:#999">NEXTORA PepsGuide</div>
+</div><script>setTimeout(()=>window.print(),200)<\/script></body></html>`);
+}
+
+// ========== NAV ==========
+function switchPage(id){
+document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'));
+document.getElementById(id).classList.add('active');
+document.querySelectorAll('.nav-item').forEach(n=>{
+n.classList.toggle('active',n.dataset.page===id);
+});
+currentPage=id;
+}
+
+document.querySelectorAll('.nav-item').forEach(item=>{
+item.addEventListener('click',()=>switchPage(item.dataset.page));
 });
 
-// INIT
-renderProducts();
+// ========== SEARCH ==========
+document.getElementById('searchInput').addEventListener('input',renderCards);
+
+// ========== INIT ==========
+renderCategories();
+renderCards();
+renderObjectives();
+
+// ========== PWA SERVICE WORKER ==========
+if('serviceWorker' in navigator){
+navigator.serviceWorker.register('sw.js').catch(()=>{});
+}
 </script>
 </body>
 </html>
