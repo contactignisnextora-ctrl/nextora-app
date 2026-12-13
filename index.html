@@ -1,0 +1,954 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<meta name="theme-color" content="#0A0A1E">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="description" content="NEXTORA PepsGuide — Votre guide interactif de protocoles peptidiques. Fiches, dosages, calculateur, suivi et stacks.">
+<link rel="manifest" href="manifest.json">
+<title>NEXTORA PepsGuide</title>
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+:root{
+--bg:#0A0A1E;--bg2:#12122B;--bg3:#1A1A3A;--bg4:#222250;
+--gold:#D4A843;--gold2:#E8C46A;--gold3:#C49835;
+--txt:#F0F0F0;--txt2:#A0A0C0;--txt3:#707090;
+--green:#34D399;--red:#F87171;--blue:#60A5FA;--purple:#A78BFA;
+--radius:12px;--radius-sm:8px;
+}
+body{font-family:'Segoe UI',system-ui,-apple-system,sans-serif;background:var(--bg);color:var(--txt);min-height:100vh;overflow-x:hidden}
+a{color:var(--gold);text-decoration:none}
+
+/* HEADER */
+.header{position:fixed;top:0;left:0;right:0;z-index:100;background:rgba(10,10,30,0.95);backdrop-filter:blur(12px);border-bottom:1px solid rgba(212,168,67,0.15);padding:12px 20px;display:flex;align-items:center;justify-content:space-between}
+.header-logo{display:flex;align-items:center;gap:8px}
+.header-logo svg{width:28px;height:28px}
+.header-logo span{font-weight:700;font-size:18px;letter-spacing:1px;background:linear-gradient(135deg,var(--gold),var(--gold2));-webkit-background-clip:text;-webkit-text-fill-color:transparent}
+.header-search{flex:1;max-width:300px;margin:0 16px}
+.header-search input{width:100%;background:var(--bg3);border:1px solid rgba(212,168,67,0.2);border-radius:20px;padding:8px 16px;color:var(--txt);font-size:14px;outline:none;transition:border-color .3s}
+.header-search input:focus{border-color:var(--gold)}
+.header-search input::placeholder{color:var(--txt3)}
+.header-lang{background:var(--bg3);border:1px solid rgba(212,168,67,0.2);border-radius:var(--radius-sm);padding:6px 10px;color:var(--txt);font-size:13px;cursor:pointer;outline:none}
+
+/* NAV BOTTOM */
+.nav{position:fixed;bottom:0;left:0;right:0;z-index:100;background:rgba(10,10,30,0.98);backdrop-filter:blur(12px);border-top:1px solid rgba(212,168,67,0.15);display:flex;justify-content:space-around;padding:8px 0 max(8px,env(safe-area-inset-bottom))}
+.nav-item{display:flex;flex-direction:column;align-items:center;gap:2px;padding:4px 12px;cursor:pointer;color:var(--txt3);transition:color .3s;font-size:10px;-webkit-tap-highlight-color:transparent}
+.nav-item.active{color:var(--gold)}
+.nav-item svg{width:22px;height:22px}
+
+/* MAIN */
+.main{padding:68px 16px 80px}
+.page{display:none}
+.page.active{display:block}
+
+/* HERO */
+.hero{text-align:center;padding:24px 0 32px}
+.hero h1{font-size:28px;font-weight:800;background:linear-gradient(135deg,var(--gold),var(--gold2),#fff);-webkit-background-clip:text;-webkit-text-fill-color:transparent;margin-bottom:8px}
+.hero p{color:var(--txt2);font-size:14px;line-height:1.5}
+
+/* CATEGORIES */
+.cat-scroll{display:flex;gap:8px;overflow-x:auto;padding:8px 0 16px;-webkit-overflow-scrolling:touch;scrollbar-width:none}
+.cat-scroll::-webkit-scrollbar{display:none}
+.cat-pill{flex-shrink:0;padding:8px 16px;border-radius:20px;font-size:13px;font-weight:500;cursor:pointer;transition:all .3s;border:1px solid rgba(212,168,67,0.2);background:var(--bg2);color:var(--txt2);-webkit-tap-highlight-color:transparent}
+.cat-pill.active{background:linear-gradient(135deg,var(--gold),var(--gold3));color:var(--bg);border-color:var(--gold)}
+.cat-pill:hover{border-color:var(--gold)}
+
+/* CARDS */
+.cards{display:grid;grid-template-columns:1fr;gap:12px}
+@media(min-width:600px){.cards{grid-template-columns:1fr 1fr}}
+@media(min-width:900px){.cards{grid-template-columns:1fr 1fr 1fr}}
+
+.card{background:var(--bg2);border:1px solid rgba(212,168,67,0.1);border-radius:var(--radius);padding:16px;cursor:pointer;transition:all .3s;position:relative;overflow:hidden}
+.card:hover{border-color:var(--gold);transform:translateY(-2px);box-shadow:0 8px 24px rgba(212,168,67,0.1)}
+.card-cat{display:inline-block;padding:4px 10px;border-radius:12px;font-size:11px;font-weight:600;margin-bottom:10px}
+.card-cat.reparation{background:rgba(52,211,153,0.15);color:var(--green)}
+.card-cat.perte{background:rgba(248,113,113,0.15);color:var(--red)}
+.card-cat.antiage{background:rgba(167,139,250,0.15);color:var(--purple)}
+.card-cat.cognition{background:rgba(96,165,250,0.15);color:var(--blue)}
+.card-cat.gh{background:rgba(251,191,36,0.15);color:#FBBF24}
+.card-cat.beaute{background:rgba(236,72,153,0.15);color:#EC4899}
+.card-cat.immunite{background:rgba(45,212,191,0.15);color:#2DD4BF}
+.card-cat.sexual{background:rgba(244,114,182,0.15);color:#F472B6}
+.card-cat.sommeil{background:rgba(129,140,248,0.15);color:#818CF8}
+.card-cat.stack{background:rgba(212,168,67,0.2);color:var(--gold)}
+.card h3{font-size:16px;font-weight:700;margin-bottom:4px}
+.card-sub{font-size:12px;color:var(--txt3);margin-bottom:10px}
+.card-meta{display:flex;gap:16px;font-size:12px;color:var(--txt2)}
+.card-meta span{display:flex;align-items:center;gap:4px}
+.card-route{position:absolute;top:12px;right:12px;padding:3px 8px;border-radius:6px;font-size:10px;font-weight:700}
+.card-route.inj{background:rgba(96,165,250,0.15);color:var(--blue)}
+.card-route.oral{background:rgba(52,211,153,0.15);color:var(--green)}
+.card-route.topique{background:rgba(236,72,153,0.15);color:#EC4899}
+.card-route.nasal{background:rgba(167,139,250,0.15);color:var(--purple)}
+
+/* DETAIL PAGE */
+.detail-back{display:flex;align-items:center;gap:8px;color:var(--gold);cursor:pointer;margin-bottom:16px;font-size:14px}
+.detail-header{text-align:center;padding:16px 0 24px}
+.detail-header h2{font-size:24px;font-weight:800;margin-bottom:4px}
+.detail-header .detail-fullname{font-size:13px;color:var(--txt3);margin-bottom:12px}
+.detail-badges{display:flex;flex-wrap:wrap;justify-content:center;gap:8px;margin-bottom:16px}
+.detail-badge{padding:4px 12px;border-radius:12px;font-size:12px;font-weight:600}
+.detail-section{background:var(--bg2);border-radius:var(--radius);padding:16px;margin-bottom:12px;border:1px solid rgba(212,168,67,0.08)}
+.detail-section h3{font-size:15px;font-weight:700;margin-bottom:12px;color:var(--gold);display:flex;align-items:center;gap:8px}
+.detail-section p,.detail-section li{font-size:14px;line-height:1.6;color:var(--txt2)}
+.detail-section ul{list-style:none;padding:0}
+.detail-section li{padding:6px 0;padding-left:20px;position:relative}
+.detail-section li::before{content:"▸";position:absolute;left:0;color:var(--gold)}
+.detail-table{width:100%;border-collapse:collapse;font-size:13px}
+.detail-table th{text-align:left;padding:8px;color:var(--gold);font-weight:600;border-bottom:1px solid var(--bg4);font-size:12px}
+.detail-table td{padding:8px;color:var(--txt2);border-bottom:1px solid rgba(255,255,255,0.03)}
+
+/* CALCULATOR */
+.calc-box{background:var(--bg2);border-radius:var(--radius);padding:20px;border:1px solid rgba(212,168,67,0.1)}
+.calc-box h3{font-size:16px;color:var(--gold);margin-bottom:16px}
+.calc-row{display:flex;flex-direction:column;gap:6px;margin-bottom:14px}
+.calc-row label{font-size:13px;color:var(--txt2);font-weight:500}
+.calc-row input,.calc-row select{background:var(--bg3);border:1px solid rgba(212,168,67,0.2);border-radius:var(--radius-sm);padding:10px 14px;color:var(--txt);font-size:15px;outline:none;transition:border-color .3s}
+.calc-row input:focus,.calc-row select:focus{border-color:var(--gold)}
+.calc-btn{width:100%;padding:12px;border:none;border-radius:var(--radius-sm);background:linear-gradient(135deg,var(--gold),var(--gold3));color:var(--bg);font-size:15px;font-weight:700;cursor:pointer;margin-top:8px;transition:opacity .3s}
+.calc-btn:hover{opacity:.9}
+.calc-result{margin-top:16px;padding:16px;background:var(--bg3);border-radius:var(--radius-sm);border:1px solid rgba(212,168,67,0.15);text-align:center}
+.calc-result .big{font-size:28px;font-weight:800;color:var(--gold);margin-bottom:4px}
+.calc-result .sub{font-size:13px;color:var(--txt2)}
+
+/* CALC TABS */
+.calc-tabs{display:flex;gap:6px;margin-bottom:16px;overflow-x:auto;scrollbar-width:none;-webkit-overflow-scrolling:touch}
+.calc-tabs::-webkit-scrollbar{display:none}
+.calc-tab{flex-shrink:0;padding:10px 16px;border-radius:var(--radius-sm);font-size:13px;font-weight:600;cursor:pointer;border:1px solid rgba(212,168,67,0.2);background:var(--bg2);color:var(--txt2);transition:all .3s}
+.calc-tab.active{background:linear-gradient(135deg,var(--gold),var(--gold3));color:var(--bg);border-color:var(--gold)}
+.calc-panel{display:none}
+.calc-panel.active{display:block}
+
+/* CALC RESULTS GRID */
+.result-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.result-item{background:var(--bg);border-radius:var(--radius-sm);padding:12px;text-align:center}
+.result-label{font-size:11px;color:var(--txt3);text-transform:uppercase;letter-spacing:0.5px;margin-bottom:4px}
+.result-value{font-size:20px;font-weight:800;color:var(--gold)}
+
+/* CALC STEPS */
+.calc-step{margin-top:16px;padding:16px;background:var(--bg3);border-radius:var(--radius-sm);border-left:3px solid var(--gold)}
+.step-title{font-size:14px;font-weight:700;color:var(--gold);margin-bottom:6px}
+.step-desc{font-size:12px;color:var(--txt3);margin-bottom:12px}
+
+/* CALC SECONDARY BUTTON */
+.calc-btn-secondary{padding:10px 20px;border:1px solid var(--gold);border-radius:var(--radius-sm);background:transparent;color:var(--gold);font-size:13px;font-weight:600;cursor:pointer;transition:all .3s}
+.calc-btn-secondary:hover{background:rgba(212,168,67,0.1)}
+
+/* GUIDE STEPS */
+.guide-steps{display:flex;flex-direction:column;gap:12px;margin-bottom:16px}
+.guide-step{display:flex;gap:12px;align-items:flex-start}
+.guide-num{width:28px;height:28px;border-radius:50%;background:linear-gradient(135deg,var(--gold),var(--gold3));color:var(--bg);display:flex;align-items:center;justify-content:center;font-weight:800;font-size:14px;flex-shrink:0}
+.guide-step p{font-size:13px;color:var(--txt2);margin-top:4px}
+.guide-example{background:var(--bg3);border-radius:var(--radius-sm);padding:16px;margin-top:12px}
+.guide-example p{font-size:13px;color:var(--txt2);margin:6px 0}
+.guide-calc{margin-top:10px;font-size:13px;color:var(--txt2);line-height:1.8}
+
+/* FAQ */
+.faq-item{border-bottom:1px solid rgba(212,168,67,0.1);padding:12px 0;cursor:pointer}
+.faq-q{font-size:14px;font-weight:600;color:var(--txt);display:flex;align-items:center;justify-content:space-between}
+.faq-q::after{content:"▸";color:var(--gold);transition:transform .3s}
+.faq-item.open .faq-q::after{transform:rotate(90deg)}
+.faq-a{display:none;font-size:13px;color:var(--txt2);line-height:1.6;padding-top:8px}
+.faq-item.open .faq-a{display:block}
+
+/* SYRINGE VISUAL */
+.syringe-visual{margin-top:12px;display:flex;justify-content:center;flex-direction:column;align-items:center}
+.syringe-svg{max-width:280px}
+
+/* STACKS */
+.stack-card{background:var(--bg3);border-radius:var(--radius-sm);padding:12px;margin-bottom:8px;border-left:3px solid var(--gold)}
+.stack-card h4{font-size:14px;font-weight:700;margin-bottom:6px}
+.stack-card p{font-size:13px;color:var(--txt2);line-height:1.5}
+
+/* EBOOK CTA */
+.ebook-cta{background:linear-gradient(135deg,rgba(212,168,67,0.1),rgba(212,168,67,0.05));border:1px solid rgba(212,168,67,0.3);border-radius:var(--radius);padding:20px;text-align:center;margin-top:16px}
+.ebook-cta h4{color:var(--gold);margin-bottom:8px}
+.ebook-cta p{font-size:13px;color:var(--txt2);margin-bottom:12px}
+.ebook-cta a{display:inline-block;padding:10px 24px;background:linear-gradient(135deg,var(--gold),var(--gold3));color:var(--bg);border-radius:var(--radius-sm);font-weight:700;font-size:14px}
+
+/* COUNT BADGE */
+.count-badge{text-align:center;margin-bottom:16px;font-size:13px;color:var(--txt3)}
+.count-badge strong{color:var(--gold)}
+
+/* DISCLAIMER */
+.disclaimer{margin-top:24px;padding:16px;background:rgba(248,113,113,0.05);border:1px solid rgba(248,113,113,0.15);border-radius:var(--radius-sm);font-size:12px;color:var(--txt3);line-height:1.6;text-align:center}
+
+/* OBJECTIVES PAGE */
+.obj-card{background:var(--bg2);border:1px solid rgba(212,168,67,0.1);border-radius:var(--radius);padding:20px;margin-bottom:12px;cursor:pointer;transition:all .3s}
+.obj-card:hover{border-color:var(--gold);transform:translateY(-2px)}
+.obj-card h3{font-size:16px;margin-bottom:4px}
+.obj-card p{font-size:13px;color:var(--txt2)}
+.obj-card .obj-count{color:var(--gold);font-size:12px;font-weight:600;margin-top:8px}
+
+/* ABOUT PAGE */
+.about-section{background:var(--bg2);border-radius:var(--radius);padding:20px;margin-bottom:12px;border:1px solid rgba(212,168,67,0.08)}
+.about-section h3{color:var(--gold);margin-bottom:12px;font-size:16px}
+.about-section p{font-size:14px;color:var(--txt2);line-height:1.6;margin-bottom:10px}
+
+/* ANIMATIONS */
+@keyframes fadeIn{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:translateY(0)}}
+.card,.detail-section,.calc-box,.obj-card{animation:fadeIn .4s ease}
+</style>
+</head>
+<body>
+
+<!-- HEADER -->
+<header class="header">
+<div class="header-logo">
+<svg viewBox="0 0 28 28" fill="none"><circle cx="14" cy="14" r="13" stroke="#D4A843" stroke-width="1.5"/><path d="M14 6L14 22M8 10L14 6L20 10M8 18L14 22L20 18" stroke="#D4A843" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+<span>NEXTORA</span>
+</div>
+<div class="header-search">
+<input type="text" id="searchInput" placeholder="Rechercher un peptide...">
+</div>
+<select class="header-lang" id="langSelect">
+<option value="fr">FR</option>
+<option value="en">EN</option>
+<option value="de">DE</option>
+<option value="es">ES</option>
+</select>
+</header>
+
+<!-- MAIN CONTENT -->
+<div class="main">
+
+<!-- PAGE: PEPTIDES LIST -->
+<div class="page active" id="pagePeptides">
+<div class="hero">
+<h1>PepsGuide</h1>
+<p>Votre guide interactif de protocoles peptidiques.<br>Fiches completes, dosages indicatifs, calculateur et stacks.</p>
+</div>
+<div class="cat-scroll" id="catScroll"></div>
+<div class="count-badge" id="countBadge"></div>
+<div class="cards" id="cardsContainer"></div>
+<div class="disclaimer">
+⚠️ NEXTORA PepsGuide est un guide educatif. Il ne donne pas d'avis medical et ne remplace pas un professionnel de sante. Les dosages sont indicatifs. Consultez toujours un medecin qualifie.
+</div>
+</div>
+
+<!-- PAGE: DETAIL -->
+<div class="page" id="pageDetail">
+<div id="detailContent"></div>
+</div>
+
+<!-- PAGE: OBJECTIVES -->
+<div class="page" id="pageObjectives">
+<div class="hero">
+<h1>Par Objectifs</h1>
+<p>Trouvez les peptides adaptes a votre objectif.</p>
+</div>
+<div id="objectivesContainer"></div>
+</div>
+
+<!-- PAGE: CALCULATOR -->
+<div class="page" id="pageCalc">
+<div class="hero">
+<h1>Calculateur de Peptides</h1>
+<p>Reconstitution, dosage et conversion — Outil éducatif NEXTORA</p>
+</div>
+
+<!-- CALC TABS -->
+<div class="calc-tabs">
+<button class="calc-tab active" onclick="switchCalcTab('reconst',this)">Reconstitution</button>
+<button class="calc-tab" onclick="switchCalcTab('dose2ui',this)">Dose → UI</button>
+<button class="calc-tab" onclick="switchCalcTab('ui2dose',this)">UI → Dose</button>
+<button class="calc-tab" onclick="switchCalcTab('convert',this)">Convertisseur</button>
+</div>
+
+<!-- TAB 1: RECONSTITUTION -->
+<div class="calc-panel active" id="panelReconst">
+<div class="calc-box">
+<h3>Calculateur de reconstitution</h3>
+<p style="font-size:13px;color:var(--txt3);margin-bottom:16px">Calculez la concentration, le volume à injecter et la lecture seringue.</p>
+
+<div class="calc-row">
+<label>Nom du peptide (référence)</label>
+<input type="text" id="calcName" placeholder="Ex: BPC-157, GHK-Cu">
+</div>
+<div class="calc-row">
+<label>Quantité en mg indiquée sur le flacon (mg)</label>
+<input type="number" id="calcPeptide" placeholder="5" step="0.1" value="">
+</div>
+<div class="calc-row">
+<label>Dose par injection (mg)</label>
+<input type="number" id="calcDoseMg" placeholder="0.25" step="0.01" value="">
+</div>
+<div class="calc-row">
+<label>Capacité du flacon</label>
+<select id="calcVialCap">
+<option value="3">3 mL (par défaut)</option>
+<option value="5">5 mL</option>
+<option value="10">10 mL</option>
+</select>
+</div>
+<div class="calc-row">
+<label>Eau bactériostatique ajoutée (mL)</label>
+<input type="number" id="calcWater" placeholder="2" step="0.1" value="">
+<span style="font-size:11px;color:var(--txt3)">Volume réel injecté dans le flacon.</span>
+</div>
+
+<div class="calc-step" id="stepReconst" style="display:none">
+<div class="step-title">Étape 1 — Reconstitution du flacon</div>
+<p class="step-desc">Seringue 5 mL — pour injecter l'eau dans le flacon de poudre</p>
+<div class="syringe-visual" id="syringeReconst"></div>
+</div>
+
+<div class="calc-row" style="margin-top:12px">
+<label>Seringue d'injection</label>
+<select id="calcSyringe" onchange="calculate()">
+<option value="30">30 U</option>
+<option value="50">50 U</option>
+<option value="100" selected>100 U</option>
+</select>
+<span style="font-size:11px;color:var(--txt3)">Seringue insuline — pour prélever la dose dans le flacon reconstitué</span>
+</div>
+
+<button class="calc-btn" onclick="calculate()">Calculer</button>
+
+<div class="calc-result" id="calcResult" style="display:none">
+<div class="result-grid">
+<div class="result-item">
+<div class="result-label">Concentration</div>
+<div class="result-value" id="rConc"></div>
+</div>
+<div class="result-item">
+<div class="result-label">Volume / dose</div>
+<div class="result-value" id="rVol"></div>
+</div>
+<div class="result-item">
+<div class="result-label">Unités seringue</div>
+<div class="result-value" id="rUnits"></div>
+</div>
+<div class="result-item">
+<div class="result-label">Nombre de doses / flacon</div>
+<div class="result-value" id="rDoses"></div>
+</div>
+</div>
+</div>
+
+<div class="calc-step" id="stepInject" style="display:none">
+<div class="step-title">Étape 2 — Seringue d'injection</div>
+<p class="step-desc" id="stepInjectDesc"></p>
+<div class="syringe-visual" id="syringeInject"></div>
+</div>
+
+<div class="calc-actions" id="calcActions" style="display:none;margin-top:12px;display:none">
+<button class="calc-btn-secondary" onclick="printLabel()">Étiquette 40×20 mm</button>
+</div>
+</div>
+</div>
+
+<!-- TAB 2: DOSE → UI -->
+<div class="calc-panel" id="panelDose2ui">
+<div class="calc-box">
+<h3>Dose → Unités seringue</h3>
+<p style="font-size:13px;color:var(--txt3);margin-bottom:16px">Convertissez une dose en mg vers les unités à tirer sur votre seringue.</p>
+<div class="calc-row">
+<label>Quantité dans le flacon (mg)</label>
+<input type="number" id="d2uPeptide" placeholder="5" step="0.1">
+</div>
+<div class="calc-row">
+<label>Eau bactériostatique ajoutée (mL)</label>
+<input type="number" id="d2uWater" placeholder="2" step="0.1">
+</div>
+<div class="calc-row">
+<label>Dose souhaitée (mg)</label>
+<input type="number" id="d2uDose" placeholder="0.25" step="0.01">
+</div>
+<div class="calc-row">
+<label>Type de seringue</label>
+<select id="d2uSyringe">
+<option value="30">30 U</option>
+<option value="50">50 U</option>
+<option value="100" selected>100 U</option>
+</select>
+</div>
+<button class="calc-btn" onclick="calcDose2UI()">Calculer</button>
+<div class="calc-result" id="d2uResult" style="display:none">
+<div class="big" id="d2uOut"></div>
+<div class="sub" id="d2uExplain"></div>
+</div>
+<div class="syringe-visual" id="d2uSyringe"></div>
+</div>
+</div>
+
+<!-- TAB 3: UI → DOSE -->
+<div class="calc-panel" id="panelUi2dose">
+<div class="calc-box">
+<h3>Unités → Dose en mg</h3>
+<p style="font-size:13px;color:var(--txt3);margin-bottom:16px">Convertissez les unités lues sur votre seringue vers la dose en mg.</p>
+<div class="calc-row">
+<label>Quantité dans le flacon (mg)</label>
+<input type="number" id="u2dPeptide" placeholder="5" step="0.1">
+</div>
+<div class="calc-row">
+<label>Eau bactériostatique ajoutée (mL)</label>
+<input type="number" id="u2dWater" placeholder="2" step="0.1">
+</div>
+<div class="calc-row">
+<label>Unités tirées sur la seringue</label>
+<input type="number" id="u2dUnits" placeholder="10" step="1">
+</div>
+<div class="calc-row">
+<label>Type de seringue</label>
+<select id="u2dSyringe">
+<option value="30">30 U</option>
+<option value="50">50 U</option>
+<option value="100" selected>100 U</option>
+</select>
+</div>
+<button class="calc-btn" onclick="calcUI2Dose()">Calculer</button>
+<div class="calc-result" id="u2dResult" style="display:none">
+<div class="big" id="u2dOut"></div>
+<div class="sub" id="u2dExplain"></div>
+</div>
+</div>
+</div>
+
+<!-- TAB 4: CONVERTISSEUR -->
+<div class="calc-panel" id="panelConvert">
+<div class="calc-box">
+<h3>Conversion rapide</h3>
+<div class="calc-row">
+<label>Valeur</label>
+<input type="number" id="convValue" placeholder="Entrez une valeur" step="0.001">
+</div>
+<div class="calc-row">
+<label>Conversion</label>
+<select id="convType">
+<option value="mg2mcg">mg → mcg</option>
+<option value="mcg2mg">mcg → mg</option>
+<option value="ml2units">mL → Unités (U-100)</option>
+<option value="units2ml">Unités → mL (U-100)</option>
+<option value="mg2iu">mg → IU (selon peptide)</option>
+</select>
+</div>
+<button class="calc-btn" onclick="convert()">Convertir</button>
+<div class="calc-result" id="convResult" style="display:none">
+<div class="big" id="convOut"></div>
+</div>
+</div>
+</div>
+
+<!-- GUIDE D'UTILISATION -->
+<div class="calc-box" style="margin-top:16px">
+<h3>Guide d'utilisation</h3>
+<div class="guide-steps">
+<div class="guide-step">
+<div class="guide-num">1</div>
+<div>
+<strong>Quantité du flacon</strong>
+<p>Renseignez le total en mg inscrit sur l'étiquette de votre flacon lyophilisé.</p>
+</div>
+</div>
+<div class="guide-step">
+<div class="guide-num">2</div>
+<div>
+<strong>Volume d'eau</strong>
+<p>Indiquez le volume d'eau bactériostatique réellement injecté dans le flacon.</p>
+</div>
+</div>
+<div class="guide-step">
+<div class="guide-num">3</div>
+<div>
+<strong>Dose cible</strong>
+<p>Entrez la dose souhaitée par injection, toujours en mg.</p>
+</div>
+</div>
+<div class="guide-step">
+<div class="guide-num">4</div>
+<div>
+<strong>Résultat</strong>
+<p>L'outil calcule la concentration, le volume à prélever, les unités seringue et le nombre de doses.</p>
+</div>
+</div>
+</div>
+
+<div class="guide-example">
+<strong>Exemple de calcul</strong>
+<p>Flacon de 5 mg, reconstitué avec 2 mL d'eau, dose cible : 0,25 mg.</p>
+<div class="guide-calc">
+<div>Concentration : <strong>5 ÷ 2 = 2,5 mg/mL</strong></div>
+<div>Volume / dose : <strong>0,25 ÷ 2,5 = 0,1 mL</strong></div>
+<div>Unités U-100 : <strong>0,1 × 100 = 10 U</strong></div>
+<div style="color:var(--green)">✓ Résultat : tirez jusqu'à 10 unités sur la seringue.</div>
+</div>
+</div>
+</div>
+
+<!-- FAQ -->
+<div class="calc-box" style="margin-top:16px">
+<h3>Questions fréquentes</h3>
+<div class="faq-item" onclick="toggleFaq(this)">
+<div class="faq-q">Comment reconstituer un peptide correctement ?</div>
+<div class="faq-a">Injectez l'eau bactériostatique lentement le long de la paroi du flacon, sans viser directement la poudre. Faites rouler doucement le flacon entre vos mains — ne secouez jamais. Attendez que la solution soit parfaitement claire avant utilisation.</div>
+</div>
+<div class="faq-item" onclick="toggleFaq(this)">
+<div class="faq-q">Pourquoi cet outil utilise uniquement les mg ?</div>
+<div class="faq-a">Le mg est l'unité standard des flacons de peptides. Les mcg (microgrammes) sont 1000× plus petits (1 mg = 1000 mcg). Certains protocoles utilisent les mcg — divisez simplement par 1000 pour convertir en mg, ou utilisez l'onglet Convertisseur.</div>
+</div>
+<div class="faq-item" onclick="toggleFaq(this)">
+<div class="faq-q">Comment lire les unités sur une seringue à insuline ?</div>
+<div class="faq-a">Les seringues U-100 ont 100 graduations pour 1 mL total. Chaque graduation = 0,01 mL. Sur une U-50, chaque graduation = 0,02 mL. Sur une U-30, chaque graduation = 0,033 mL. La flèche dans notre visualisation indique exactement où tirer.</div>
+</div>
+<div class="faq-item" onclick="toggleFaq(this)">
+<div class="faq-q">Quel volume d'eau choisir ?</div>
+<div class="faq-a">Moins d'eau = plus concentré = moins de volume à injecter (moins douloureux). Plus d'eau = plus dilué = mesure plus précise. Règle générale : 1-2 mL pour un flacon de 5 mg est un bon compromis.</div>
+</div>
+<div class="faq-item" onclick="toggleFaq(this)">
+<div class="faq-q">Quelle est la durée de conservation après reconstitution ?</div>
+<div class="faq-a">Au réfrigérateur (2-8°C) : 4 à 6 semaines maximum. Ne jamais congeler une fois reconstitué. Utiliser de l'eau bactériostatique (pas de l'eau stérile simple) prolonge la durée de vie.</div>
+</div>
+</div>
+
+<div class="disclaimer">
+⚠️ À TITRE ÉDUCATIF UNIQUEMENT — Vérifiez toujours les calculs, les unités et la cohérence des volumes. Consultez un professionnel de santé.
+</div>
+</div>
+
+<!-- PAGE: ABOUT -->
+<div class="page" id="pageAbout">
+<div class="hero">
+<h1>A propos</h1>
+<p>NEXTORA — Deviens ta meilleure version.</p>
+</div>
+<div class="about-section">
+<h3>NEXTORA PepsGuide</h3>
+<p>PepsGuide est votre compagnon educatif pour comprendre les protocoles peptidiques. Il regroupe des fiches detaillees, des dosages indicatifs issus de la litterature scientifique, un calculateur de reconstitution et des stacks par objectif.</p>
+<p><strong>Cette application est un guide educatif, pas un avis medical.</strong></p>
+</div>
+<div class="about-section">
+<h3>Nos ebooks</h3>
+<p>Retrouvez nos guides complets sur chaque peptide, avec protocoles detailles, etudes scientifiques et conseils pratiques.</p>
+<p><a href="https://nextora.com" target="_blank">Decouvrir tous nos ebooks sur nextora.com →</a></p>
+</div>
+<div class="about-section">
+<h3>Suivez-nous</h3>
+<p>TikTok · Instagram · Facebook</p>
+<p>Pour des conseils quotidiens sur la sante, le bien-etre et les peptides.</p>
+</div>
+<div class="about-section">
+<h3>Vos donnees</h3>
+<p>PepsGuide ne collecte aucune donnee personnelle. Pas de compte, pas de serveur, pas de cookies de tracking. Votre vie privee est respectee.</p>
+</div>
+</div>
+
+</div>
+
+<!-- BOTTOM NAV -->
+<nav class="nav">
+<div class="nav-item active" data-page="pagePeptides">
+<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M19.5 14.25v-2.625a3.375 3.375 0 00-3.375-3.375h-1.5A1.125 1.125 0 0113.5 7.125v-1.5a3.375 3.375 0 00-3.375-3.375H8.25m5.231 13.481L15 17.25m-4.5-15H5.625c-.621 0-1.125.504-1.125 1.125v16.5c0 .621.504 1.125 1.125 1.125h12.75c.621 0 1.125-.504 1.125-1.125V11.25a9 9 0 00-9-9z"/></svg>
+Peptides
+</div>
+<div class="nav-item" data-page="pageObjectives">
+<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3.75 12h16.5m-16.5 3.75h16.5M3.75 19.5h16.5M5.625 4.5h12.75a1.875 1.875 0 010 3.75H5.625a1.875 1.875 0 010-3.75z"/></svg>
+Objectifs
+</div>
+<div class="nav-item" data-page="pageCalc">
+<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M15.75 15.75V18m-7.5-6.75h.008v.008H8.25v-.008zm0 2.25h.008v.008H8.25V13.5zm0 2.25h.008v.008H8.25v-.008zm0 2.25h.008v.008H8.25V18zm2.498-6.75h.007v.008h-.007v-.008zm0 2.25h.007v.008h-.007V13.5zm0 2.25h.007v.008h-.007v-.008zm0 2.25h.007v.008h-.007V18zm2.504-6.75h.008v.008h-.008v-.008zm0 2.25h.008v.008h-.008V13.5zm0 2.25h.008v.008h-.008v-.008zm0 2.25h.008v.008h-.008V18zm2.498-6.75h.008v.008h-.008v-.008zm0 2.25h.008v.008h-.008V13.5zM8.25 6h7.5v2.25h-7.5V6zM3.75 20.25V3.75A2.25 2.25 0 016 1.5h12A2.25 2.25 0 0120.25 3.75v16.5A2.25 2.25 0 0118 22.5H6a2.25 2.25 0 01-2.25-2.25z"/></svg>
+Calculateur
+</div>
+<div class="nav-item" data-page="pageAbout">
+<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M11.25 11.25l.041-.02a.75.75 0 011.063.852l-.708 2.836a.75.75 0 001.063.853l.041-.021M21 12a9 9 0 11-18 0 9 9 0 0118 0zm-9-3.75h.008v.008H12V8.25z"/></svg>
+A propos
+</div>
+</nav>
+
+<script>
+// ========== PEPTIDE DATABASE ==========
+const peptides = [
+{id:"retatrutide",name:"Retatrutide",fullname:"Retatrutide (LY3437943)",cat:"Perte de poids",catClass:"perte",halflife:"~6 jours",cycle:"24-48 sem.",route:"inj",desc:"Premier triple agoniste GLP-1/GIP/Glucagon. Essai Phase 2 : -24,2% en 48 semaines.",dosage:"Titration : 0,5mg sem.1-4 → 12mg/sem. en entretien",effects:["Perte de poids superieure aux GLP-1 simples","Reduction de la steatose hepatique (MASLD -93%)","Triple action : appetit + metabolisme + graisse viscerale"],sides:["Nausees, vomissements (surtout en titration)","Diarrhee","Reduction d'appetit prononcee"],refs:["Jastreboff et al., NEJM 2023 — Phase 2 triple agoniste"],stacks:["Tirzepatide","5-Amino-1MQ","Tesofensine"]},
+{id:"ghk-cu",name:"GHK-Cu",fullname:"Glycyl-L-Histidyl-L-Lysine Copper",cat:"Anti-age / Peau",catClass:"antiage",halflife:"~30-60 min",cycle:"8-12 sem.",route:"inj",routeAlt:"topique",desc:"Tripeptide-cuivre naturel. Module 4000+ genes vers un profil plus jeune. Stimule collagene, elastine, reparation ADN.",dosage:"Injectable : 1-2mg SC/jour | Topique : serum 2% 2x/jour",effects:["Reprogrammation de 4000+ genes (Pickart 2012)","Stimulation collagene I, III, IV et elastine","Activation de 47 genes de reparation ADN","Proprietes antioxydantes (SOD, glutathion)"],sides:["Injectable : rare reaction au site","Topique : tres rarement irritation legere","Contre-indique : maladie de Wilson"],refs:["Pickart & Margolina, Int J Mol Sci 2012","Simeon et al., J Invest Dermatol 2000"],stacks:["BPC-157","TB-500","Epithalon"]},
+{id:"bpc-157",name:"BPC-157",fullname:"Body Protection Compound-157 (Arginine Salt)",cat:"Reparation",catClass:"reparation",halflife:"~4-6h",cycle:"4-6 sem.",route:"inj",routeAlt:"oral",desc:"Peptide isole du suc gastrique humain. 100+ etudes sur la reparation tissulaire, la neuroprotection et la protection GI.",dosage:"Injectable : 250-500mcg SC 1-2x/jour | Oral : 500mcg 2x/jour a jeun",effects:["Reparation tendons, ligaments, muscles, os","Protection de la muqueuse gastrique","Neuroprotection (systeme dopaminergique)","Angiogenese via la voie NO"],sides:["Profil de securite remarquablement favorable","Rares : legeres nausees (oral)","Rares : etourdissement"],refs:["Sikiric et al., Curr Neuropharmacol 2016","Sikiric et al., Curr Pharm Des 2011"],stacks:["TB-500","GHK-Cu","KPV"]},
+{id:"tb-500",name:"TB-500",fullname:"Thymosin Beta-4",cat:"Reparation",catClass:"reparation",halflife:"~2-3h",cycle:"4-8 sem.",route:"inj",desc:"Fragment synthetique de la Thymosine Beta-4. 800+ publications. Regeneration cardiaque, tendineuse et musculaire.",dosage:"Charge : 2,5mg SC 2x/sem. (4 sem.) | Maintien : 2,5mg 1x/sem.",effects:["Migration cellulaire (regulation de l'actine)","Angiogenese puissante","Activation des cellules souches residentes","Organisation du depot de collagene"],sides:["Reaction au site d'injection","Fatigue/lethargie les premiers jours","CI : cancer actif (angiogenese)"],refs:["Bock-Marquette et al., Nature 2004","Goldstein et al., Trends Mol Med 2005"],stacks:["BPC-157","GHK-Cu","KPV"]},
+{id:"semaglutide",name:"Semaglutide",fullname:"Semaglutide",cat:"Perte de poids",catClass:"perte",halflife:"~7 jours",cycle:"12-52 sem.",route:"inj",desc:"Agoniste GLP-1 (Ozempic/Wegovy). Essais STEP : -15% du poids. Cardioprotection (SELECT : -20% MACE).",dosage:"Titration : 0,25mg/sem. → 2,4mg/sem. sur 16-20 sem.",effects:["Perte de poids -15% (STEP 1)","Cardioprotection -20% MACE (SELECT)","Reduction appetit via hypothalamus","Amelioration HbA1c"],sides:["Nausees, vomissements (surtout en titration)","Constipation ou diarrhee","Risque de perte musculaire"],refs:["Wilding et al., NEJM 2021 (STEP 1)","Lincoff et al., NEJM 2023 (SELECT)"],stacks:["Tirzepatide","Retatrutide","CagriSema"]},
+{id:"tirzepatide",name:"Tirzepatide",fullname:"Tirzepatide (Mounjaro/Zepbound)",cat:"Perte de poids",catClass:"perte",halflife:"~5 jours",cycle:"12-52 sem.",route:"inj",desc:"Double agoniste GLP-1/GIP. SURMOUNT-1 : -22,5% en 72 sem. Bat le semaglutide en head-to-head (SURPASS-2).",dosage:"Titration : 2,5mg/sem. → 15mg/sem. sur 20 sem.",effects:["Perte de poids -22,5% (SURMOUNT-1)","Double action GLP-1 + GIP","Meilleure preservation musculaire vs sema","Amelioration MASLD"],sides:["Effets GI (nausees, diarrhee)","Hypoglycemie rare","Pancreatite (tres rare)"],refs:["Jastreboff et al., NEJM 2022 (SURMOUNT-1)"],stacks:["Semaglutide","Retatrutide","Tesofensine"]},
+{id:"epithalon",name:"Epithalon",fullname:"Epitalon (Ala-Glu-Asp-Gly)",cat:"Longevite",catClass:"antiage",halflife:"~2-3h",cycle:"10-20 jours, 2-3x/an",route:"inj",desc:"Tetrapeptide de l'ecole Khavinson. Active la telomerase, rallonge les telomeres. 40 ans de recherche russe.",dosage:"5-10mg SC/jour pendant 10-20 jours. Repeter 2-3x/an.",effects:["Activation de la telomerase (hTERT)","Allongement des telomeres","Restauration du rythme circadien","Production de melatonine endogene"],sides:["Profil tres favorable","Rares : reaction au site d'injection","Leger changement de sommeil (positif)"],refs:["Khavinson et al., Bull Exp Biol Med 2003","Anisimov et al., Biogerontology 2003"],stacks:["Thymalin","Pinealon","Humanin","MOTS-c"]},
+{id:"selank",name:"Selank",fullname:"Thr-Lys-Pro-Arg-Pro-Gly-Pro-Dap",cat:"Cognition / Anxiete",catClass:"cognition",halflife:"~2-5 min (IV)",cycle:"2-4 sem.",route:"nasal",desc:"Nootropique anxiolytique russe. Derive de la tuftsin. Module GABA, serotonine, dopamine et BDNF sans sedation.",dosage:"Nasal : 250-500mcg par narine, 2-3x/jour",effects:["Reduction de l'anxiete sans sedation","Augmentation du BDNF","Immunomodulation (derive de tuftsin)","Amelioration cognitive"],sides:["Profil tres favorable","Fatigue rare","Pas de dependance documentee"],refs:["Seredenin et al., Bull Exp Biol Med 2006"],stacks:["Semax","Pinealon","DSIP"]},
+{id:"semax",name:"Semax",fullname:"Met-Glu-His-Phe-Pro-Gly-Pro",cat:"Cognition",catClass:"cognition",halflife:"~5-15 min",cycle:"2-4 sem.",route:"nasal",desc:"Nootropique russe derive de l'ACTH(4-10). Augmente BDNF, NGF et les catecholamines cerebrales.",dosage:"Nasal : 200-600mcg par narine, 2-3x/jour",effects:["Augmentation BDNF et NGF","Neuroprotection post-AVC","Amelioration attention et memoire","Stimulant cognitif sans crash"],sides:["Irritation nasale legere","Maux de tete rares","Irritabilite a haute dose"],refs:["Ashmarin et al., Neurosci Behav Physiol 2005"],stacks:["Selank","P21","Dihexa"]},
+{id:"pt-141",name:"PT-141",fullname:"Bremelanotide",cat:"Sante sexuelle",catClass:"sexual",halflife:"~2,7h",cycle:"A la demande",route:"inj",desc:"Approuve FDA 2019 (Vyleesi). Agit au niveau central (cerveau, MC4R), pas peripherique. Pour hommes ET femmes.",dosage:"1,75mg SC 45min avant l'activite. Max 8x/mois.",effects:["Augmentation du desir (action centrale)","Efficace hommes ET femmes","Essais RECONNECT (femmes)","Independant de la circulation sanguine"],sides:["Nausees (frequentes)","Flush/rougeur","Augmentation temporaire de la PA"],refs:["Kingsberg et al., Obstet Gynecol 2019 (RECONNECT)"],stacks:["Oxytocin","Kisspeptin"]},
+{id:"mk-677",name:"MK-677",fullname:"Ibutamoren Mesylate",cat:"GH / Secretagogue oral",catClass:"gh",halflife:"~4-6h (effet 24h)",cycle:"8-16 sem.",route:"oral",desc:"Le SEUL secretagogue de GH oral. Mime la ghreline. Augmente GH et IGF-1 sans injection.",dosage:"10-25mg oral 1x/jour (le soir de preference)",effects:["Augmentation GH et IGF-1","Amelioration sommeil profond +50%","Amelioration de la densite osseuse","Recuperation musculaire"],sides:["Augmentation de l'appetit (mimetique ghreline)","Retention d'eau","Resistance a l'insuline potentielle","Engourdissements/fourmillements"],refs:["Nass et al., J Clin Endocrinol Metab 2008"],stacks:["CJC-1295 + Ipamorelin","Tesamorelin"]},
+{id:"cjc-ipa",name:"CJC-1295 + Ipamorelin",fullname:"Mod GRF 1-29 + Ipamorelin Acetate",cat:"Hormone de croissance",catClass:"gh",halflife:"~30 min / ~2h",cycle:"8-12 sem.",route:"inj",desc:"Le duo GH le plus populaire. CJC stimule la liberation de GH, Ipamorelin amplifie le signal. Pulsatilite preservee.",dosage:"100mcg CJC + 200mcg Ipa SC le soir au coucher. 5j/7.",effects:["Augmentation de la GH endogene pulsatile","Amelioration sommeil profond","Reparation tissulaire acceleree","Reduction de la graisse viscerale"],sides:["Flush/rougeur transitoire","Fatigue initiale","Retention d'eau legere"],refs:["Teichman et al., J Clin Endocrinol Metab 2006"],stacks:["MK-677","Tesamorelin","GHRP-2/6"]},
+{id:"dsip",name:"DSIP",fullname:"Delta Sleep-Inducing Peptide",cat:"Sommeil",catClass:"sommeil",halflife:"~15-25 min",cycle:"2-4 sem.",route:"inj",desc:"Peptide inducteur de sommeil delta (profond). Decouverte dans le liquide cephalorachidien de lapin endormi.",dosage:"100-200mcg SC 30-60 min avant le coucher",effects:["Induction du sommeil delta (profond)","Modulation du cortisol","Proprietes analgesiques","Pas de somnolence matinale (vs benzodiazepines)"],sides:["Profil tres favorable","Maux de tete rares","Pas de dependance documentee"],refs:["Schneider-Helmert, Eur Neurol 1984"],stacks:["Pinealon","Selank","Epithalon"]},
+{id:"kpv",name:"KPV",fullname:"Lysine-Proline-Valine",cat:"Anti-inflammatoire",catClass:"reparation",halflife:"~1-2h",cycle:"4-8 sem.",route:"inj",routeAlt:"oral",desc:"Tripeptide fragment de l'alpha-MSH. Puissant anti-inflammatoire via inhibition NF-kB. Transport intestinal PepT1.",dosage:"Injectable : 200-500mcg SC/jour | Oral : 500mcg 2x/jour",effects:["Inhibition NF-kB (voie inflammatoire majeure)","Transport actif intestinal via PepT1","Anti-inflammatoire sans immunosuppression","Efficace dans MICI, Crohn, colite"],sides:["Profil tres favorable","Legere fatigue rare","Pas d'immunosuppression significative"],refs:["Brzoska et al., J Biol Chem 2008"],stacks:["BPC-157","TB-500","LL-37"]},
+{id:"wolverine",name:"Wolverine",fullname:"Stack TB-500 + BPC-157",cat:"Stack Regeneration",catClass:"stack",halflife:"Variable",cycle:"4-12 sem.",route:"inj",desc:"Le protocole de regeneration ultime. TB-500 recrute et construit, BPC-157 protege et repare. Synergie sur les 3 phases de guerison.",dosage:"TB-500 : 2,5mg 2x/sem. | BPC-157 : 250-500mcg 2x/jour",effects:["Couverture complete des 3 phases de guerison","Double angiogenese complementaire","Reparation systemique + locale","Variantes : sportive, intestinale, post-chirurgicale"],sides:["Voir fiches individuelles TB-500 et BPC-157"],refs:["Voir fiches TB-500 et BPC-157"],stacks:["GHK-Cu (optionnel)","CJC-1295+Ipamorelin"]},
+{id:"glow",name:"Glow",fullname:"Stack GHK-Cu + BPC-157 + TB-500",cat:"Stack Beaute",catClass:"stack",halflife:"Variable",cycle:"8-12 sem.",route:"inj",routeAlt:"topique",desc:"Le protocole beaute cellulaire. GHK-Cu reprogramme, BPC-157 protege, TB-500 vascularise. Eclat de l'interieur.",dosage:"GHK-Cu : serum 2% + 1-2mg SC | BPC-157 : 250mcg oral | TB-500 : 2,5mg 1-2x/sem.",effects:["Reprogrammation genique vers profil jeune","Reparation axe intestin-peau","Reconstruction de la microcirculation cutanee","Stimulation collagene, elastine, HA"],sides:["Voir fiches individuelles GHK-Cu, BPC-157, TB-500"],refs:["Voir fiches GHK-Cu, BPC-157, TB-500"],stacks:["Snap-8","Matrixyl","NMN"]},
+{id:"klow",name:"Klow",fullname:"Stack GHK-Cu + BPC-157 + TB-500 + KPV",cat:"Stack Anti-inflammatoire",catClass:"stack",halflife:"Variable",cycle:"4-8 sem.",route:"inj",desc:"Le stack anti-inflammatoire et reparation complet. 4 peptides pour inflammation + reparation + regeneration + reprogrammation.",dosage:"GHK-Cu 1-2mg + BPC-157 250-500mcg + TB-500 2,5mg + KPV 200-500mcg",effects:["Quadruple couverture : inflammation, reparation, regeneration, reprogrammation","Variantes : intestinale, articulaire, cutanee, post-chirurgicale","GHK-Cu reprogramme, BPC-157 repare, TB-500 construit, KPV eteint l'inflammation"],sides:["Voir fiches individuelles de chaque peptide"],refs:["Voir fiches GHK-Cu, BPC-157, TB-500, KPV"],stacks:["Wolverine (version simplifiee)","Glow (version beaute)"]},
+{id:"nad",name:"NAD+",fullname:"Nicotinamide Adenine Dinucleotide",cat:"Longevite / Energie",catClass:"antiage",halflife:"~2-4h",cycle:"8-12 sem.",route:"inj",routeAlt:"oral",desc:"Coenzyme essentiel present dans toutes les cellules. Active les sirtuines (SIRT1-7). Decline de 50% entre 25 et 50 ans.",dosage:"Oral (NMN) : 250-500mg/jour | SC : 50-100mg/jour | IV : 250-500mg (perfusion)",effects:["Activation des sirtuines SIRT1-7","Augmentation energie cellulaire (ATP)","Reparation de l'ADN","Amelioration fonction mitochondriale"],sides:["IV : flush, nausees pendant perfusion","Oral NMN : bien tolere","SC : reaction site d'injection"],refs:["Yoshino et al., Cell Metab 2018"],stacks:["Epithalon","MOTS-c","SS-31","Humanin"]},
+{id:"mots-c",name:"MOTS-c",fullname:"Mitochondrial ORF of 12S rRNA-c",cat:"Mitochondries / Energie",catClass:"antiage",halflife:"~4-6h",cycle:"4-8 sem.",route:"inj",desc:"Peptide mitochondrial — 'l'exercice en seringue'. Active AMPK. Encode dans l'ADN mitochondrial (Lee 2015).",dosage:"5-10mg SC 3-5x/semaine",effects:["Activation AMPK (mimique l'exercice)","Amelioration sensibilite insuline","Reduction graisse viscerale","Protection metabolique"],sides:["Reaction site d'injection","Legere fatigue initiale","Hypoglycemie rare"],refs:["Lee et al., Cell Metab 2015"],stacks:["SS-31","Humanin","NAD+","Epithalon"]},
+{id:"ss-31",name:"SS-31",fullname:"Elamipretide (D-Arg-Dmt-Lys-Phe-NH2)",cat:"Mitochondries / Cardioprotection",catClass:"antiage",halflife:"~4-6h",cycle:"4-8 sem.",route:"inj",desc:"Bouclier de la cardiolipine mitochondriale. Se concentre 5000x dans les mitochondries. Essais TAZPOWER.",dosage:"10-40mg SC/jour",effects:["Protection de la cardiolipine","Concentration 5000x dans mitochondries","Restauration chaine respiratoire","Cardioprotection (essais TAZPOWER)"],sides:["Reaction site d'injection","Rares : maux de tete"],refs:["Szeto, Br J Pharmacol 2014","Reid Thompson et al., JACC HF 2024 (TAZPOWER)"],stacks:["MOTS-c","Humanin","NAD+","Epithalon"]},
+{id:"aod-9604",name:"AOD-9604",fullname:"Anti-Obesity Drug 9604",cat:"Perte de graisse",catClass:"perte",halflife:"~30-60 min",cycle:"8-12 sem.",route:"inj",desc:"Fragment 176-191 de la GH modifie. Lipolyse sans les effets secondaires de la GH (pas d'impact glycemie/IGF-1).",dosage:"250-500mcg SC/jour (le matin a jeun)",effects:["Lipolyse ciblee","Pas d'impact sur glycemie ou IGF-1","Peut cibler la graisse abdominale","Approuve TGA Australie (oral, arthrose)"],sides:["Reaction site d'injection","Maux de tete rares","Profil favorable"],refs:["Heffernan et al., Obes Res 2001"],stacks:["5-Amino-1MQ","CJC-1295+Ipamorelin","Tesofensine"]},
+{id:"ll-37",name:"LL-37",fullname:"Cathelicidin Antimicrobial Peptide",cat:"Immunite / Antimicrobien",catClass:"immunite",halflife:"~4-6h",cycle:"4-8 sem.",route:"inj",desc:"Peptide antimicrobien humain (cathelicidine). Large spectre : bacteries, virus, champignons. Anti-biofilm. Lien vitamine D.",dosage:"50-100mcg SC/jour",effects:["Spectre antimicrobien large","Destruction des biofilms","Immunomodulation (recrutement neutrophiles)","Production stimulee par la vitamine D"],sides:["Douleur au site d'injection","Rougeur locale","CI : maladies auto-immunes actives"],refs:["Vandamme et al., Cell Immunol 2012"],stacks:["Thymosin Alpha-1","KPV","BPC-157"]},
+{id:"oxytocin",name:"Oxytocin",fullname:"Oxytocin",cat:"Lien social",catClass:"cognition",halflife:"~3-5 min",cycle:"2-4 sem.",route:"inj",routeAlt:"nasal",desc:"'Hormone de l'amour'. Lien social, anti-stress (cortisol), regeneration musculaire (Elabd 2014), cardioprotection.",dosage:"Nasal : 20-40 UI 1-2x/jour | SC : 10-20 UI au besoin",effects:["Augmentation confiance sociale (Kosfeld 2005)","Reduction cortisol et stress","Regeneration musculaire (Elabd 2014)","Cardioprotection"],sides:["Nasal : irritation nasale","Maux de tete","CI : grossesse (contractions)"],refs:["Kosfeld et al., Nature 2005","Elabd et al., Nature Communications 2014"],stacks:["Selank","PT-141","Kisspeptin"]},
+{id:"pinealon",name:"Pinealon",fullname:"Pinealon (Glu-Asp-Arg)",cat:"Sommeil / Neuroprotection",catClass:"sommeil",halflife:"~1-2h",cycle:"10-20 jours",route:"oral",desc:"Tripeptide bioregulateur russe (ecole Khavinson). Restaure la glande pineale et la production de melatonine endogene.",dosage:"10-20mg oral ou sublingual/jour pendant 10-20 jours",effects:["Restauration production melatonine endogene","Neuroprotection corticale","Amelioration sommeil sans somnolence","Regule le rythme circadien"],sides:["Profil tres favorable","Pas de somnolence diurne","Pas de dependance"],refs:["Khavinson et al., Peptides 2003"],stacks:["Epithalon","DSIP","Thymalin"]},
+{id:"dihexa",name:"Dihexa",fullname:"N-hexanoic-Tyr-Ile-(6) aminohexanoic amide",cat:"Cognition / BDNF",catClass:"cognition",halflife:"~6-12h",cycle:"2-4 sem.",route:"oral",desc:"Le nootropique le plus puissant. 10^7x plus actif que le BDNF sur la spinogenese. Systeme HGF/c-Met.",dosage:"10-20mg oral ou sublingual/jour",effects:["10 millions de fois plus actif que BDNF","Augmentation spinogenese hippocampique","Systeme HGF/c-Met","Anti-Alzheimer (cible amyloide ET tau)"],sides:["Données limitees chez l'homme","Maux de tete potentiels","Prudence : puissance extreme"],refs:["McCoy et al., Neurobiol Learn Mem 2013"],stacks:["Semax","Selank","P21","Cerebrolysin"]},
+{id:"humanin",name:"Humanin",fullname:"Humanin (HN)",cat:"Longevite / Neuroprotection",catClass:"antiage",halflife:"~30 min",cycle:"4-8 sem.",route:"inj",desc:"Peptide mitochondrial decouvert dans cerveau resistant a Alzheimer. Centenaires ont des taux eleves (Muzumdar 2009).",dosage:"1-5mg SC/jour (analogues : HNG, HNGF6A)",effects:["Anti-apoptose via JAK2/STAT3","Cardioprotection (atherosclerose -50%)","Neuroprotection (anti-Alzheimer)","Centenaires : taux eleves"],refs:["Hashimoto et al., PNAS 2001","Muzumdar et al., Aging Cell 2009"],stacks:["MOTS-c","SS-31","NAD+","Epithalon"]},
+{id:"thymalin",name:"Thymalin",fullname:"Thymalin (extrait thymique)",cat:"Immunite / Anti-age",catClass:"immunite",halflife:"~2-3h",cycle:"10 jours, 2x/an",route:"inj",desc:"Bioregulateur thymique de Khavinson. 40+ ans, 15M patients en Russie. Essai 15 ans : mortalite -50% avec Thymalin+Epithalon.",dosage:"10mg IM/jour pendant 10 jours. Repeter 2x/an.",effects:["Restauration ratio CD4/CD8","Activation cellules NK","Essai 15 ans : mortalite -50% (avec Epithalon)","Restauration de l'immunite liee a l'age"],sides:["Profil favorable","Douleur IM (utiliser SC si possible)","Reactions allergiques rares"],refs:["Khavinson & Morozov, Gerontology 2003"],stacks:["Epithalon","Thymosin Alpha-1","Pinealon"]},
+{id:"tesamorelin",name:"Tesamorelin",fullname:"Tesamorelin Acetate (Egrifta)",cat:"GH / Graisse viscerale",catClass:"gh",halflife:"~26-38 min",cycle:"8-12 sem.",route:"inj",desc:"Seul analogue GHRH approuve FDA (Egrifta). Graisse viscerale -15%. Cognition (Baker 2019). Preserve la pulsatilite GH.",dosage:"2mg SC/jour (abdomen)",effects:["Reduction graisse viscerale -15%","Reduction foie gras -32% (MASLD)","Amelioration cognitive chez les ages (Baker 2019)","Preserve la GH pulsatile endogene"],sides:["Reaction site d'injection","Arthralgie","Oedeme peripherique"],refs:["Falutz et al., NEJM 2007","Baker et al., JAMA Neurol 2019"],stacks:["CJC-1295+Ipamorelin","MK-677","AOD-9604"]},
+{id:"5-amino",name:"5-Amino-1MQ",fullname:"5-Amino-1-Methylquinolinium",cat:"Perte de graisse",catClass:"perte",halflife:"~4-6h",cycle:"4-8 sem.",route:"oral",routeAlt:"inj",desc:"Inhibiteur NNMT. Perte de graisse sans supprimer l'appetit. Augmente NAD+. Preservation musculaire excellente.",dosage:"Oral : 50-100mg 1-2x/jour | Injectable : 50mg SC/jour",effects:["Inhibition NNMT (enzyme qui stocke la graisse)","Augmentation NAD+ cellulaire","Perte de graisse sans suppression d'appetit","Preservation musculaire superieure"],sides:["Bien tolere","Legere irritation gastrique (oral)","Donnees humaines limitees"],refs:["Neelakantan et al., Biochem Pharmacol 2017"],stacks:["AOD-9604","Tesofensine","Semaglutide"]},
+{id:"pe-22-28",name:"PE-22-28",fullname:"Spadin analogue PE-22-28",cat:"Cognition / Cheveux",catClass:"cognition",halflife:"~2-4h",cycle:"2-4 sem.",route:"inj",desc:"Peptide capillaire derive du PEDF. Active les cellules souches folliculaires via Wnt/beta-catenine. Sans action hormonale.",dosage:"Injectable : 1-2mg SC/jour dans le cuir chevelu | Topique : serum 0.1%",effects:["Activation cellules souches folliculaires","Voie Wnt/beta-catenine (non hormonale)","Efficace hommes ET femmes","Antidepresseur via TREK-1"],sides:["Douleur au site d'injection (cuir chevelu)","Rougeur locale","Donnees cliniques limitees"],refs:["Djillani et al., Pharmacol Ther 2019"],stacks:["GHK-Cu","BPC-157","Follistatin 344"]},
+{id:"melanotan-ii",name:"Melanotan II",fullname:"Melanotan-II",cat:"Pigmentation / Sexuel",catClass:"sexual",halflife:"~33 min",cycle:"2-4 sem. charge",route:"inj",desc:"Peptide du bronzage (agoniste melanocortinique). Melanogenese sans UV. Effets secondaires sur la libido et l'appetit.",dosage:"Charge : 0,25-0,5mg SC/jour pendant 2-4 sem. | Maintien : 0,5mg 1-2x/sem.",effects:["Bronzage sans exposition UV","Augmentation libido (MC4R)","Reduction de l'appetit","Protection contre dommages UV"],sides:["Nausees (frequentes debut)","Flush facial","Erections spontanees","Risque potentiel nevi/melanome"],refs:["Dorr et al., Arch Dermatol 2004"],stacks:["PT-141","Afamelanotide"]},
+{id:"cerebrolysin",name:"Cerebrolysin",fullname:"Cerebrolysin (complexe neuropeptidique)",cat:"Neuroprotection",catClass:"cognition",halflife:"~heures",cycle:"10-20 jours",route:"inj",desc:"Complexe neuropeptidique derive du cerveau porcin. Approuve dans 50+ pays. Essais CASTA (AVC), CAPTAIN (TBI), Alzheimer.",dosage:"5-30mL IM ou IV/jour pendant 10-20 jours. Repeter 2-4x/an.",effects:["Mime BDNF, NGF, CNTF, GDNF","Neuroprotection post-AVC (essai CASTA)","Amelioration cognitive Alzheimer","Reparation traumatisme cerebral (CAPTAIN)"],sides:["Vertiges","Maux de tete","Agitation (rare)"],refs:["Muresanu et al., J Neurol Sci 2012 (CASTA)","Zhang et al., J Neurol Sci 2016 (CAPTAIN)"],stacks:["Semax","Selank","Dihexa","P21"]},
+{id:"follistatin",name:"Follistatin 344",fullname:"Follistatin-344",cat:"Muscle",catClass:"gh",halflife:"~2-3h",cycle:"10-30 jours",route:"inj",desc:"Inhibiteur de myostatine. Libere le potentiel musculaire. McPherron 1997 (Nature). Gene therapy Mendell 2015.",dosage:"100mcg SC/jour pendant 10-30 jours",effects:["Inhibition de la myostatine","Augmentation masse musculaire","Anti-sarcopenie (preservation musculaire agee)","Potentiel regeneratif"],sides:["Donnees humaines tres limitees","Risque theorique de croissance non selective","Douleur site d'injection"],refs:["McPherron et al., Nature 1997","Mendell et al., Mol Ther 2015"],stacks:["IGF-1 LR3","MK-677","CJC-1295+Ipamorelin"]},
+{id:"kisspeptin",name:"Kisspeptin",fullname:"Kisspeptin-10 / Kisspeptin-54",cat:"Hormones / Fertilite",catClass:"sexual",halflife:"~28 min",cycle:"2-4 sem.",route:"inj",desc:"Maitre regulateur de l'axe HPG. Dhillo 2005 (LH x70). FIV sans SHO. Alternative a la TRT preservant la spermatogenese.",dosage:"Kisspeptin-10 : 1-10mcg/kg IV ou SC | KP-54 : 6,4nmol/kg SC",effects:["Stimulation LH x70 (Dhillo 2005)","Declenchement ovulation FIV sans SHO (Jayasena 2014)","Preserve la spermatogenese (vs TRT)","Augmentation testosterone endogene"],sides:["Flush facial","Maux de tete","Demi-vie tres courte"],refs:["Dhillo et al., J Clin Endocrinol Metab 2005","Jayasena et al., J Clin Invest 2014"],stacks:["PT-141","Oxytocin","hCG"]},
+{id:"vip",name:"VIP",fullname:"Vasoactive Intestinal Peptide",cat:"CIRS / Neuroprotection",catClass:"immunite",halflife:"~1-2 min (IV)",cycle:"4-8 sem.",route:"inj",routeAlt:"nasal",desc:"Protocole CIRS/mold illness de Shoemaker (etape 12). Immunomodulation Th1/Th2/Treg. Neuroprotection. Hypertension pulmonaire.",dosage:"Nasal : 50mcg par narine 4x/jour | SC : 50-100mcg 1-2x/jour",effects:["Immunomodulation Th1/Th2/Treg","Protocole Shoemaker etape 12 (CIRS)","Neuroprotection puissante","Reduction hypertension pulmonaire"],sides:["Diarrhee (effet VIP intestinal)","Hypotension","Flush facial"],refs:["Shoemaker & Schaller, Neurotoxicol Teratol 2007"],stacks:["BPC-157","KPV","LL-37"]},
+{id:"igf1-lr3",name:"IGF-1 LR3",fullname:"Insulin-like Growth Factor-1 Long R3",cat:"Muscle / Croissance",catClass:"gh",halflife:"~20-30h",cycle:"4-6 sem.",route:"inj",desc:"Version longue duree de l'IGF-1 (demi-vie 20-30h vs 15 min). Hyperplasie musculaire. Interdit WADA.",dosage:"20-80mcg SC ou IM/jour (post-entrainement). Max 50 jours.",effects:["Hyperplasie musculaire (nouvelles fibres permanentes)","Demi-vie 100x superieure a l'IGF-1","Anti-catabolisme puissant","Sensibilite insuline amelioree localement"],sides:["Hypoglycemie (RISQUE MAJEUR)","Croissance non selective (risque tumoral)","Douleur articulaire","Interdit WADA"],refs:["Francis et al., J Mol Endocrinol 1992"],stacks:["MK-677","CJC-1295+Ipamorelin","Follistatin 344"]},
+{id:"tesofensine",name:"Tesofensine",fullname:"Tesofensine",cat:"Perte de poids",catClass:"perte",halflife:"~200h",cycle:"24 sem.",route:"oral",desc:"Inhibiteur triple recaptage (dopamine/serotonine/noradrenaline). Decouverte accidentelle (essai Alzheimer). TIPO-1 : -12,8%.",dosage:"0,25-0,5mg oral 1x/jour",effects:["Triple inhibition recaptage DA/5-HT/NA","Perte de poids -12,8% (TIPO-1)","Reduction appetit + augmentation metabolisme","100% oral, pas d'injection"],sides:["Augmentation frequence cardiaque","Insomnie","Bouche seche","CONTRE-INDIQUE avec ISRS/IMAO"],refs:["Astrup et al., Lancet 2008 (TIPO-1)"],stacks:["5-Amino-1MQ","AOD-9604","Semaglutide"]},
+{id:"snap-8",name:"Snap-8",fullname:"Acetyl Octapeptide-3",cat:"Beaute / Anti-rides",catClass:"beaute",halflife:"Topique",cycle:"Continu",route:"topique",desc:"Octapeptide 'Botox topique' (inhibition SNARE). Rides d'expression -63% en 28 jours.",dosage:"Serum 3-10% 2x/jour sur zones ciblees (front, yeux, bouche)",effects:["Inhibition complexe SNARE","Rides d'expression -63% en 28 jours","Version amelioree d'Argireline","Sans injection, sans douleur"],sides:["Tres bien tolere","Irritation rare","Pas d'effet systemique"],refs:["Lipotec data, in vitro studies"],stacks:["Leuphasyl","Matrixyl","Syn-Ake"]},
+{id:"p21",name:"P21",fullname:"P21 (derive CNTF)",cat:"Cognition / BDNF",catClass:"cognition",halflife:"~heures",cycle:"2-4 sem.",route:"inj",desc:"Derive du CNTF sans les effets secondaires. BDNF + neurogenese hippocampique. Anti-Alzheimer (amyloide ET tau).",dosage:"1-5mg SC/jour ou intranasale",effects:["Augmentation BDNF hippocampique","Neurogenese (nouvelles cellules)","Anti-amyloide ET anti-tau","Sans les effets secondaires du CNTF"],sides:["Donnees humaines limitees","Irritation nasale (intranasale)","Maux de tete potentiels"],refs:["Bolognin et al., Neurobiol Dis 2014"],stacks:["Semax","Selank","Dihexa","Cerebrolysin"]},
+{id:"pps",name:"PPS",fullname:"Pentosan Polysulfate Sodium",cat:"Articulations",catClass:"reparation",halflife:"~24h",cycle:"4-8 sem.",route:"inj",routeAlt:"oral",desc:"Regenerateur de cartilage (40 ans en veterinaire). Approuve FDA pour cystite. Anti-MMP + pro-proteoglycane.",dosage:"Injectable : 2-3mg/kg SC ou IM 2x/sem. | Oral : 100mg 3x/jour",effects:["Regeneration de la matrice cartilagineuse","Inhibition des MMP destructrices","Stimulation acide hyaluronique synovial","Ghosh 1992 : cartilage quasi-normal"],sides:["Oral longue duree : alerte retinienne (Elmiron)","Ecchymoses (anticoagulant leger)","Nausees"],refs:["Ghosh et al., Semin Arthritis Rheum 1992"],stacks:["BPC-157","TB-500","GHK-Cu"]},
+{id:"matrixyl",name:"Matrixyl 3000",fullname:"Palmitoyl Tripeptide-1 + Palmitoyl Tetrapeptide-7",cat:"Beaute / Collagene",catClass:"beaute",halflife:"Topique",cycle:"Continu",route:"topique",desc:"Peptide signal matrikine. +100% collagene in vitro. 2 composants complementaires. Compatible peau sensible.",dosage:"Serum 3-5% 2x/jour sur visage et cou",effects:["Stimulation collagene I +100% (in vitro)","Double action : construction + anti-inflammation","Compatible peau sensible","Alternative au retinol sans irritation"],sides:["Tres bien tolere","Irritation extremement rare"],refs:["Sederma/Croda clinical data"],stacks:["GHK-Cu","Snap-8","Syn-Ake","Leuphasyl"]},
+{id:"liraglutide",name:"Liraglutide",fullname:"Liraglutide (Saxenda/Victoza)",cat:"Perte de poids",catClass:"perte",halflife:"~13h",cycle:"12-52 sem.",route:"inj",desc:"Premier GLP-1 quotidien. Programme SCALE (-8%). LEADER (cardioprotection). Seul GLP-1 approuve adolescents 12+.",dosage:"Titration : 0,6mg/jour → 3mg/jour sur 5 sem.",effects:["Perte de poids -8% (SCALE)","Cardioprotection -13% MACE (LEADER)","15 ans de recul clinique","Approuve adolescents 12+"],sides:["Nausees, vomissements","Diarrhee","Pancreatite (rare)"],refs:["Pi-Sunyer et al., NEJM 2015 (SCALE)","Marso et al., NEJM 2016 (LEADER)"],stacks:["Semaglutide","Tirzepatide","Tesofensine"]},
+{id:"hexarelin",name:"Hexarelin",fullname:"Hexarelin Acetate",cat:"GH / Cardioprotection",catClass:"gh",halflife:"~70 min",cycle:"4-8 sem.",route:"inj",desc:"GHRP le plus puissant. Cardioprotecteur via CD36 (independant de la GH). Desensibilisation rapide en 4-8 sem.",dosage:"1-2mcg/kg SC 2-3x/jour (a jeun)",effects:["GHRP le plus puissant (liberation GH)","Cardioprotection via CD36 (independante GH)","Augmentation IGF-1","Desensibilisation rapide (rotation necessaire)"],sides:["Augmentation cortisol et prolactine","Desensibilisation en 4-8 sem.","Retention d'eau"],refs:["Bisi et al., J Clin Endocrinol Metab 1999"],stacks:["CJC-1295","Mod GRF 1-29","Tesamorelin"]},
+{id:"ghrp-2-6",name:"GHRP-2 / GHRP-6",fullname:"Growth Hormone Releasing Peptides 2 & 6",cat:"Hormone de croissance",catClass:"gh",halflife:"~15-60 min",cycle:"8-12 sem.",route:"inj",desc:"Les deux classiques GH secretagogues. GHRP-2 : plus propre, moins d'appetit. GHRP-6 : stimule fortement la faim (ghreline).",dosage:"100-300mcg SC 2-3x/jour (a jeun, avant repas ou au coucher)",effects:["Stimulation puissante de la GH endogene","GHRP-6 : augmentation appetit (ideal pour prise de masse)","GHRP-2 : liberation GH plus propre","Meilleur sommeil profond"],sides:["GHRP-6 : faim intense","Retention d'eau","Augmentation cortisol/prolactine (surtout GHRP-2)"],refs:["Bowers et al., Endocr Rev 1991"],stacks:["CJC-1295","Mod GRF 1-29","MK-677"]},
+{id:"mod-grf",name:"Mod GRF 1-29",fullname:"Modified GRF(1-29) / CJC-1295 sans DAC",cat:"Hormone de croissance",catClass:"gh",halflife:"~30 min",cycle:"8-12 sem.",route:"inj",desc:"Analogue GHRH a courte action. Pulsatilite preservee (vs CJC-1295 DAC). Toujours utilise avec un GHRP.",dosage:"100mcg SC 2-3x/jour (combine avec GHRP)",effects:["Stimulation GH pulsatile naturelle","Preservation du feedback negatif","Synergie GHRH+GHRP = liberation GH x10","Demi-vie courte = pulsatilite physiologique"],sides:["Flush facial transitoire","Maux de tete","Fatigue legere"],refs:["Teichman et al., J Clin Endocrinol Metab 2006"],stacks:["GHRP-2/6","Hexarelin","Ipamorelin"]},
+{id:"syn-ake",name:"Syn-Ake",fullname:"Dipeptide Diaminobutyroyl Benzylamide Diacetate",cat:"Beaute / Anti-rides",catClass:"beaute",halflife:"Topique",cycle:"Continu",route:"topique",desc:"'Venin de serpent' synthetique. Blocage neuromusculaire post-synaptique (nAChR). Rides -52% en 28 jours.",dosage:"Serum 1-4% 2x/jour sur zones d'expression",effects:["Blocage recepteurs nAChR (like venom)","Rides d'expression -52% en 28 jours","Mecanisme different de Snap-8","Complementaire Snap-8/Leuphasyl"],sides:["Tres bien tolere","Irritation rare","Pas d'effet systemique"],refs:["Pentapharm clinical data 2005"],stacks:["Snap-8","Leuphasyl","Matrixyl","GHK-Cu"]},
+{id:"leuphasyl",name:"Leuphasyl",fullname:"Pentapeptide-18",cat:"Beaute / Anti-rides",catClass:"beaute",halflife:"Topique",cycle:"Continu",route:"topique",desc:"Amplifie Snap-8 de +25%. Pre-synaptique (bloque la liberation d'acetylcholine). Protocole Quad Block.",dosage:"Serum 2-5% 2x/jour (combine avec Snap-8)",effects:["Amplification Snap-8 de +25%","Blocage pre-synaptique acetylcholine","Protocole Quad Block (Snap-8+Syn-Ake+Leuphasyl+Argireline)","Compatible toutes peaux"],sides:["Profil excellent","Aucun effet secondaire connu"],refs:["Lipotec formulation data"],stacks:["Snap-8","Syn-Ake","Matrixyl","GHK-Cu"]},
+{id:"survodutide",name:"Survodutide",fullname:"Survodutide (BI 456906)",cat:"Perte de poids / Foie",catClass:"perte",halflife:"~6 jours",cycle:"24-48 sem.",route:"inj",desc:"Double agoniste GLP-1/Glucagon. Champion de la steatose hepatique (-86% resolution MASH). Phase 3 en cours.",dosage:"Titration : 0,6mg/sem. → 4,8mg/sem.",effects:["Resolution MASH 83-86% (Phase 2)","Perte de poids -18,7% (Phase 2)","Double action : GLP-1 (appetit) + Glucagon (foie/graisse)","Fibrose hepatique amelioree"],sides:["Nausees, vomissements","Diarrhee","Reduction appetit prononcee"],refs:["Sanyal et al., NEJM 2024 (Phase 2 MASH)"],stacks:["Semaglutide","Tirzepatide","Retatrutide"]},
+{id:"orforglipron",name:"Orforglipron",fullname:"Orforglipron (Eli Lilly)",cat:"Perte de poids / Oral",catClass:"perte",halflife:"~25-50h",cycle:"24-52 sem.",route:"oral",desc:"Premier GLP-1 100% oral non-peptidique. ACHIEVE-1 : -14,7%. La fin des injections.",dosage:"Titration : 3mg/jour → 36 ou 45mg/jour",effects:["GLP-1 oral sans injection (-14,7%)","Molecule non-peptidique (stable a l'acide)","Une prise par jour au petit-dejeuner","Phase 3 en cours (ACHIEVE)"],sides:["Nausees (surtout en titration)","Diarrhee","Vomissements"],refs:["Wharton et al., NEJM 2023 (Phase 2)"],stacks:["Semaglutide","Tirzepatide","Tesofensine"]},
+{id:"cagrisema",name:"CagriSema",fullname:"Cagrilintide + Semaglutide (Novo Nordisk)",cat:"Perte de poids",catClass:"perte",halflife:"~7 jours",cycle:"24-68 sem.",route:"inj",desc:"GLP-1 + Amyline dans un seul stylo. Record -22,7%. Bat le tirzepatide en head-to-head (REDEFINE-4).",dosage:"Cagrilintide 2,4mg + Semaglutide 2,4mg SC 1x/sem.",effects:["Perte de poids record -22,7% (REDEFINE-1)","Bat tirzepatide en head-to-head (REDEFINE-4)","Double mecanisme GLP-1 + amyline","Preservation musculaire amelioree"],sides:["Nausees, vomissements","Diarrhee","Memes profil que semaglutide seul"],refs:["Frias et al., NEJM 2024 (REDEFINE)"],stacks:["Semaglutide","Tirzepatide","Retatrutide"]},
+{id:"thymosin-b4",name:"Thymosin Beta-4",fullname:"Thymosin Beta-4 (complete, 43 AA)",cat:"Reparation",catClass:"reparation",halflife:"~2-3h",cycle:"4-8 sem.",route:"inj",desc:"La molecule-mere du TB-500 (43 acides amines complets vs fragment). Nature 2004 (regeneration cardiaque).",dosage:"2,5-5mg SC 2x/sem. (charge) puis 1x/sem.",effects:["Toutes les proprietes du TB-500","43 AA complets (TB-500 = fragment)","Regeneration cardiaque (Bock-Marquette 2004)","Migration cellulaire + angiogenese + anti-fibrose"],sides:["Similaires au TB-500","Fatigue initiale","CI : cancer actif"],refs:["Bock-Marquette et al., Nature 2004"],stacks:["BPC-157","GHK-Cu","KPV"]},
+{id:"bpc-157-oral",name:"BPC-157 Oral",fullname:"BPC-157 Arginate (forme orale stable)",cat:"Reparation / Oral",catClass:"reparation",halflife:"~4-6h",cycle:"4-8 sem.",route:"oral",desc:"Forme arginate du BPC-157 optimisee pour usage oral. Stable en milieu acide. Ideal pour sante gastro-intestinale.",dosage:"500mcg 2x/jour a jeun (capsule ou sublingual)",effects:["Stabilite gastrique superieure (sel d'arginine)","Protection muqueuse GI directe","Pas d'injection necessaire","Ideal SIBO, leaky gut, gastrite, ulceres"],sides:["Profil tres favorable","Legeres nausees rares","Pas de reaction site d'injection"],refs:["Sikiric et al., Curr Pharm Des 2018"],stacks:["KPV oral","Glutamine","BPC-157 injectable"]},
+{id:"bioregulateurs",name:"Bioregulateurs Khavinson",fullname:"Vilon, Cortagen, Livagen, Prostamax, Vesugen",cat:"Anti-age / Longevite",catClass:"antiage",halflife:"Variable",cycle:"10-20 jours",route:"oral",desc:"Famille de peptides courts (2-4 AA) de l'ecole Khavinson. Chaque organe a son bioregulateur. 40+ ans de recherche russe.",dosage:"Oral ou sublingual : 10-20mg/jour pendant 10-20 jours. Repeter 2-3x/an.",effects:["Vilon : thymus/immunite","Cortagen : cortex cerebral","Livagen : foie/epigenetique","Prostamax : prostate","Vesugen : vaisseaux sanguins"],sides:["Profil tres favorable","Peptides naturels endogenes","Pas d'effets secondaires significatifs connus"],refs:["Khavinson, Peptides 2003","Khavinson et al., Curr Pharm Des 2003"],stacks:["Epithalon","Thymalin","Pinealon"]},
+{id:"thymosin-a1",name:"Thymosin Alpha-1",fullname:"Thymosin Alpha 1 (Zadaxin)",cat:"Immunite",catClass:"immunite",halflife:"~2h",cycle:"4-8 sem.",route:"inj",desc:"Immunomodulateur approuve dans 35+ pays (Zadaxin). Hepatite B/C, COVID-19, cancer adjuvant. Active DC, NK et T cytotoxiques.",dosage:"1,6mg SC 2x/sem. (ou quotidien en phase aigue)",effects:["Activation cellules dendritiques","Stimulation NK et T cytotoxiques","Approuve 35+ pays (Zadaxin)","Hepatite B/C, adjuvant oncologique, COVID-19"],sides:["Profil favorable","Douleur site d'injection","Fatigue transitoire rare"],refs:["Garaci et al., Int J Immunopharmacol 2000","Liu et al., Front Immunol 2021 (COVID-19)"],stacks:["Thymalin","Epithalon","LL-37"]}
+];
+
+// ========== CATEGORIES ==========
+const categories = ["Tous","Reparation","Perte de poids","Anti-age / Peau","Longevite","Cognition","GH","Sommeil","Immunite","Sante sexuelle","Beaute","Muscle","Stack"];
+const catMap = {"Tous":"","Reparation":"reparation","Perte de poids":"perte","Anti-age / Peau":"antiage","Longevite":"antiage","Cognition":"cognition","GH":"gh","Sommeil":"sommeil","Immunite":"immunite","Sante sexuelle":"sexual","Beaute":"beaute","Muscle":"gh","Stack":"stack"};
+
+// ========== OBJECTIVES ==========
+const objectives = [
+{name:"Perte de poids",desc:"GLP-1, triple agonistes, secretagogues oraux et combinaisons metaboliques.",peptides:["semaglutide","tirzepatide","retatrutide","aod-9604","mk-677","tesamorelin","mots-c","liraglutide","tesofensine","5-amino","survodutide","orforglipron","cagrisema"]},
+{name:"Regeneration / Blessure",desc:"Reparation tendons, muscles, intestin, post-chirurgie.",peptides:["bpc-157","tb-500","wolverine","kpv","ll-37","thymosin-b4","bpc-157-oral","pps"]},
+{name:"Anti-age / Longevite",desc:"Telomeres, mitochondries, sirtuines et bioregulateurs.",peptides:["epithalon","humanin","mots-c","ss-31","nad","thymalin","pinealon","ghk-cu","bioregulateurs"]},
+{name:"Beaute / Peau",desc:"Collagene, eclat, anti-rides, stacks beaute et topiques.",peptides:["ghk-cu","glow","klow","snap-8","matrixyl","syn-ake","leuphasyl","pe-22-28"]},
+{name:"Cognition / Focus",desc:"Nootropiques, BDNF, neuroprotection.",peptides:["selank","semax","dihexa","pinealon","oxytocin","cerebrolysin","p21"]},
+{name:"Hormone de croissance",desc:"Secretagogues, GHRH/GHRP, oral et injectable.",peptides:["cjc-ipa","mk-677","tesamorelin","hexarelin","ghrp-2-6","mod-grf","follistatin","igf1-lr3"]},
+{name:"Sommeil",desc:"Sommeil profond, rythme circadien, recuperation nocturne.",peptides:["dsip","pinealon","epithalon"]},
+{name:"Immunite",desc:"Immunomodulateurs, antimicrobiens, bioregulateurs thymiques.",peptides:["thymalin","ll-37","kpv","thymosin-a1","vip"]},
+{name:"Sante sexuelle",desc:"Desir, fonction erectile, fertilite, bronzage.",peptides:["pt-141","oxytocin","kisspeptin","melanotan-ii"]},
+{name:"Muscle / Performance",desc:"Croissance musculaire, myostatine, facteurs de croissance.",peptides:["follistatin","igf1-lr3","mk-677","cjc-ipa","ghrp-2-6","thymosin-b4"]}
+];
+
+// ========== APP STATE ==========
+let currentCat = "Tous";
+let currentPage = "pagePeptides";
+
+// ========== RENDER FUNCTIONS ==========
+function renderCategories(){
+const c = document.getElementById('catScroll');
+c.innerHTML = categories.map(cat=>`<div class="cat-pill${currentCat===cat?' active':''}" onclick="filterCat('${cat}')">${cat}</div>`).join('');
+}
+
+function filterCat(cat){
+currentCat = cat;
+renderCategories();
+renderCards();
+}
+
+function renderCards(){
+const q = document.getElementById('searchInput').value.toLowerCase();
+let filtered = peptides;
+if(currentCat!=="Tous"){
+const cls = catMap[currentCat];
+if(cls) filtered = filtered.filter(p=>p.catClass===cls);
+}
+if(q) filtered = filtered.filter(p=>p.name.toLowerCase().includes(q)||p.fullname.toLowerCase().includes(q)||p.cat.toLowerCase().includes(q));
+document.getElementById('countBadge').innerHTML = `<strong>${filtered.length}</strong> peptide${filtered.length>1?'s':''} affiche${filtered.length>1?'s':''}`;
+const container = document.getElementById('cardsContainer');
+container.innerHTML = filtered.map(p=>{
+let routeLabel = '';
+if(p.route==='inj') routeLabel='<span class="card-route inj">SC</span>';
+else if(p.route==='oral') routeLabel='<span class="card-route oral">ORAL</span>';
+else if(p.route==='nasal') routeLabel='<span class="card-route nasal">NASAL</span>';
+if(p.routeAlt==='oral') routeLabel+='<span class="card-route oral" style="right:40px">ORAL</span>';
+else if(p.routeAlt==='topique') routeLabel+='<span class="card-route topique" style="right:40px">TOP.</span>';
+return `<div class="card" onclick="showDetail('${p.id}')">
+${routeLabel}
+<div class="card-cat ${p.catClass}">${p.cat}</div>
+<h3>${p.name}</h3>
+<div class="card-sub">${p.fullname}</div>
+<div class="card-meta">
+<span>⏱ ${p.halflife}</span>
+<span>🔄 ${p.cycle}</span>
+</div>
+</div>`;
+}).join('');
+}
+
+function showDetail(id){
+const p = peptides.find(x=>x.id===id);
+if(!p) return;
+const d = document.getElementById('detailContent');
+d.innerHTML = `
+<div class="detail-back" onclick="goBack()">← Retour</div>
+<div class="detail-header">
+<h2>${p.name}</h2>
+<div class="detail-fullname">${p.fullname}</div>
+<div class="detail-badges">
+<span class="detail-badge card-cat ${p.catClass}">${p.cat}</span>
+${p.route==='inj'?'<span class="detail-badge card-route inj">Injectable</span>':''}
+${p.route==='oral'?'<span class="detail-badge card-route oral">Oral</span>':''}
+${p.route==='nasal'?'<span class="detail-badge card-route nasal">Nasal</span>':''}
+${p.routeAlt==='oral'?'<span class="detail-badge card-route oral">Oral</span>':''}
+${p.routeAlt==='topique'?'<span class="detail-badge card-route topique">Topique</span>':''}
+</div>
+</div>
+<div class="detail-section">
+<h3>📋 Description</h3>
+<p>${p.desc}</p>
+</div>
+<div class="detail-section">
+<h3>💉 Dosage indicatif</h3>
+<p>${p.dosage}</p>
+<p style="margin-top:8px;font-size:12px;color:var(--red)">⚠️ A titre indicatif uniquement. Consultez un medecin.</p>
+</div>
+<div class="detail-section">
+<h3>⏱ Pharmacocinetique</h3>
+<table class="detail-table">
+<tr><th>Demi-vie</th><td>${p.halflife}</td></tr>
+<tr><th>Cycle recommande</th><td>${p.cycle}</td></tr>
+</table>
+</div>
+<div class="detail-section">
+<h3>✅ Effets principaux</h3>
+<ul>${p.effects.map(e=>`<li>${e}</li>`).join('')}</ul>
+</div>
+<div class="detail-section">
+<h3>⚠️ Effets secondaires</h3>
+<ul>${p.sides.map(s=>`<li>${s}</li>`).join('')}</ul>
+</div>
+${p.stacks&&p.stacks.length?`<div class="detail-section">
+<h3>🔗 Stacks compatibles</h3>
+<ul>${p.stacks.map(s=>`<li>${s}</li>`).join('')}</ul>
+</div>`:''}
+<div class="detail-section">
+<h3>📚 References</h3>
+<ul>${p.refs.map(r=>`<li style="font-size:12px">${r}</li>`).join('')}</ul>
+</div>
+<div class="ebook-cta">
+<h4>📖 Guide complet disponible</h4>
+<p>Decouvrez le mini-guide NEXTORA detaille sur ${p.name} avec protocoles complets, etudes et conseils pratiques.</p>
+<a href="https://nextora.com" target="_blank">Voir sur nextora.com</a>
+</div>
+<div class="disclaimer">⚠️ Ce contenu est educatif. Consultez toujours un medecin qualifie avant toute demarche liee aux peptides.</div>
+`;
+switchPage('pageDetail');
+window.scrollTo(0,0);
+}
+
+function goBack(){
+switchPage('pagePeptides');
+}
+
+function renderObjectives(){
+const c = document.getElementById('objectivesContainer');
+c.innerHTML = objectives.map(o=>`
+<div class="obj-card" onclick="showObjPeptides('${o.name}')">
+<h3>${o.name}</h3>
+<p>${o.desc}</p>
+<div class="obj-count">${o.peptides.length} peptide${o.peptides.length>1?'s':''}</div>
+</div>`).join('');
+}
+
+function showObjPeptides(objName){
+const obj = objectives.find(o=>o.name===objName);
+if(!obj) return;
+const c = document.getElementById('objectivesContainer');
+let html = `<div class="detail-back" onclick="renderObjectives()">← Retour</div>
+<h2 style="margin-bottom:16px">${obj.name}</h2>
+<p style="color:var(--txt2);margin-bottom:16px">${obj.desc}</p>
+<div class="cards">`;
+obj.peptides.forEach(pid=>{
+const p = peptides.find(x=>x.id===pid);
+if(p) html += `<div class="card" onclick="showDetail('${p.id}');switchPage('pageDetail')">
+<div class="card-cat ${p.catClass}">${p.cat}</div>
+<h3>${p.name}</h3>
+<div class="card-sub">${p.fullname}</div>
+<div class="card-meta"><span>⏱ ${p.halflife}</span><span>🔄 ${p.cycle}</span></div>
+</div>`;
+});
+html += '</div>';
+c.innerHTML = html;
+}
+
+// ========== CALCULATOR ==========
+// ========== CALCULATOR TABS ==========
+function switchCalcTab(tabId,btn){
+document.querySelectorAll('.calc-panel').forEach(p=>p.classList.remove('active'));
+document.querySelectorAll('.calc-tab').forEach(t=>t.classList.remove('active'));
+const panels={reconst:'panelReconst',dose2ui:'panelDose2ui',ui2dose:'panelUi2dose',convert:'panelConvert'};
+document.getElementById(panels[tabId]).classList.add('active');
+btn.classList.add('active');
+}
+
+function drawSyringe(container, fillPct, units, maxUnits, label, isReconst) {
+const h=220, bw=40, bh=160, bx=60, by=30;
+const fillH = Math.min(fillPct,1)*bh;
+const fillY = by+bh-fillH;
+const arrowY = fillY;
+let svg = `<svg class="syringe-svg" viewBox="0 0 180 ${h}" xmlns="http://www.w3.org/2000/svg">`;
+// Barrel
+svg += `<rect x="${bx}" y="${by}" width="${bw}" height="${bh}" rx="4" fill="#1A1A3A" stroke="#D4A843" stroke-width="1.5"/>`;
+// Graduations
+const steps = isReconst ? [0.5,1,1.5,2,2.5,3,3.5,4,4.5,5] : [];
+if(!isReconst){
+  for(let i=0;i<=maxUnits;i+=maxUnits/10){
+    const gy=by+bh-(i/maxUnits)*bh;
+    const major=i%(maxUnits/5)===0;
+    svg+=`<line x1="${bx}" y1="${gy}" x2="${bx+(major?-8:-4)}" y2="${gy}" stroke="${major?'#D4A843':'#555'}" stroke-width="${major?1:0.5}"/>`;
+    if(major) svg+=`<text x="${bx-12}" y="${gy+4}" fill="#A0A0C0" font-size="9" text-anchor="end">${i}</text>`;
+  }
+}
+// Fill
+if(fillH>0){
+  svg+=`<rect x="${bx+3}" y="${fillY}" width="${bw-6}" height="${fillH}" rx="2" fill="rgba(212,168,67,0.3)"/>`;
+  // Arrow
+  svg+=`<line x1="${bx+bw+5}" y1="${arrowY}" x2="${bx+bw+25}" y2="${arrowY}" stroke="#F87171" stroke-width="2"/>`;
+  svg+=`<polygon points="${bx+bw+5},${arrowY-4} ${bx+bw+5},${arrowY+4} ${bx+bw},${arrowY}" fill="#F87171"/>`;
+  svg+=`<text x="${bx+bw+28}" y="${arrowY+4}" fill="#F87171" font-size="11" font-weight="700">${label}</text>`;
+}
+// Needle
+svg+=`<rect x="${bx+15}" y="${by-18}" width="10" height="20" rx="2" fill="#1A1A3A" stroke="#D4A843" stroke-width="1"/>`;
+svg+=`<line x1="${bx+20}" y1="${by-18}" x2="${bx+20}" y2="${by-28}" stroke="#D4A843" stroke-width="1.5"/>`;
+// Plunger
+svg+=`<rect x="${bx+12}" y="${by+bh}" width="16" height="6" rx="2" fill="#D4A843"/>`;
+svg+=`<line x1="${bx+20}" y1="${by+bh+6}" x2="${bx+20}" y2="${by+bh+30}" stroke="#D4A843" stroke-width="2"/>`;
+svg+=`</svg>`;
+container.innerHTML=svg;
+}
+
+function calculate(){
+const pep=parseFloat(document.getElementById('calcPeptide').value);
+const water=parseFloat(document.getElementById('calcWater').value);
+const doseMg=parseFloat(document.getElementById('calcDoseMg').value);
+const syringeMax=parseInt(document.getElementById('calcSyringe').value);
+const vialCap=parseInt(document.getElementById('calcVialCap').value);
+if(!pep||!water||!doseMg){alert('Remplissez tous les champs');return}
+if(water>vialCap){alert(`Le volume d'eau (${water} mL) dépasse la capacité du flacon (${vialCap} mL)`);return}
+
+const concentration=pep/water;
+const volumeMl=doseMg/concentration;
+const units=volumeMl*syringeMax;
+const totalDoses=Math.floor(water/volumeMl);
+
+document.getElementById('calcResult').style.display='block';
+document.getElementById('rConc').textContent=concentration.toFixed(2)+' mg/mL';
+document.getElementById('rVol').textContent=volumeMl.toFixed(3)+' mL';
+document.getElementById('rUnits').textContent=units.toFixed(1)+' U';
+document.getElementById('rDoses').textContent=totalDoses+' doses';
+
+// Reconstitution syringe (5mL)
+const reconstEl=document.getElementById('stepReconst');
+reconstEl.style.display='block';
+drawSyringe(document.getElementById('syringeReconst'),water/5,0,5,water+' mL',true);
+
+// Injection syringe
+const injectEl=document.getElementById('stepInject');
+injectEl.style.display='block';
+document.getElementById('stepInjectDesc').textContent=`Tirez jusqu'à ${units.toFixed(1)} unités sur la seringue ${syringeMax}U`;
+drawSyringe(document.getElementById('syringeInject'),units/syringeMax,units,syringeMax,units.toFixed(1)+' U',false);
+
+document.getElementById('calcActions').style.display='flex';
+}
+
+function calcDose2UI(){
+const pep=parseFloat(document.getElementById('d2uPeptide').value);
+const water=parseFloat(document.getElementById('d2uWater').value);
+const dose=parseFloat(document.getElementById('d2uDose').value);
+const syringeMax=parseInt(document.getElementById('d2uSyringe').value);
+if(!pep||!water||!dose){alert('Remplissez tous les champs');return}
+const conc=pep/water;
+const volMl=dose/conc;
+const units=volMl*syringeMax;
+document.getElementById('d2uResult').style.display='block';
+document.getElementById('d2uOut').textContent=units.toFixed(1)+' U';
+document.getElementById('d2uExplain').textContent=`${dose} mg ÷ ${conc.toFixed(2)} mg/mL = ${volMl.toFixed(3)} mL = ${units.toFixed(1)} U (seringue ${syringeMax}U)`;
+drawSyringe(document.getElementById('d2uSyringe'),units/syringeMax,units,syringeMax,units.toFixed(1)+' U',false);
+}
+
+function calcUI2Dose(){
+const pep=parseFloat(document.getElementById('u2dPeptide').value);
+const water=parseFloat(document.getElementById('u2dWater').value);
+const units=parseFloat(document.getElementById('u2dUnits').value);
+const syringeMax=parseInt(document.getElementById('u2dSyringe').value);
+if(!pep||!water||!units){alert('Remplissez tous les champs');return}
+const conc=pep/water;
+const volMl=units/syringeMax;
+const doseMg=volMl*conc;
+document.getElementById('u2dResult').style.display='block';
+document.getElementById('u2dOut').textContent=doseMg.toFixed(3)+' mg';
+document.getElementById('u2dExplain').textContent=`${units} U ÷ ${syringeMax} = ${volMl.toFixed(3)} mL × ${conc.toFixed(2)} mg/mL = ${doseMg.toFixed(3)} mg`;
+}
+
+function convert(){
+const val=parseFloat(document.getElementById('convValue').value);
+const type=document.getElementById('convType').value;
+if(isNaN(val)){alert('Entrez une valeur');return}
+let result='';
+switch(type){
+case 'mg2mcg':result=(val*1000).toFixed(0)+' mcg';break;
+case 'mcg2mg':result=(val/1000).toFixed(4)+' mg';break;
+case 'ml2units':result=(val*100).toFixed(0)+' U (U-100)';break;
+case 'units2ml':result=(val/100).toFixed(3)+' mL';break;
+case 'mg2iu':result='Conversion variable selon le peptide. HGH: 1 mg ≈ 3 IU. HCG: 1 mg ≈ variable.';break;
+}
+document.getElementById('convResult').style.display='block';
+document.getElementById('convOut').textContent=result;
+}
+
+function toggleFaq(el){el.classList.toggle('open')}
+
+function printLabel(){
+const name=document.getElementById('calcName').value||'Peptide';
+const pep=document.getElementById('calcPeptide').value;
+const water=document.getElementById('calcWater').value;
+const dose=document.getElementById('calcDoseMg').value;
+const conc=(pep/water).toFixed(2);
+const d=new Date().toLocaleDateString('fr-FR');
+const w=window.open('','','width=400,height=250');
+w.document.write(`<html><head><style>body{font-family:Arial,sans-serif;padding:10px}
+.label{border:2px solid #000;width:40mm;height:20mm;padding:3mm;font-size:7pt;line-height:1.4;box-sizing:border-box}
+.name{font-weight:bold;font-size:9pt}.dose{color:#666}
+@media print{body{margin:0;padding:0}.label{border:1px solid #000}}</style></head>
+<body><div class="label"><div class="name">${name}</div>
+<div>${pep} mg / ${water} mL = ${conc} mg/mL</div>
+<div class="dose">Dose: ${dose} mg</div>
+<div>Reconst: ${d}</div>
+<div style="font-size:6pt;color:#999">NEXTORA PepsGuide</div>
+</div><script>setTimeout(()=>window.print(),200)<\/script></body></html>`);
+}
+
+// ========== NAV ==========
+function switchPage(id){
+document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'));
+document.getElementById(id).classList.add('active');
+document.querySelectorAll('.nav-item').forEach(n=>{
+n.classList.toggle('active',n.dataset.page===id);
+});
+currentPage=id;
+}
+
+document.querySelectorAll('.nav-item').forEach(item=>{
+item.addEventListener('click',()=>switchPage(item.dataset.page));
+});
+
+// ========== SEARCH ==========
+document.getElementById('searchInput').addEventListener('input',renderCards);
+
+// ========== INIT ==========
+renderCategories();
+renderCards();
+renderObjectives();
+
+// ========== PWA SERVICE WORKER ==========
+if('serviceWorker' in navigator){
+navigator.serviceWorker.register('sw.js').catch(()=>{});
+}
+</script>
+</body>
+</html>
